@@ -1,8 +1,23 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { parse } from "dotenv";
 import { describe, expect, it } from "vitest";
 
 import { loadConfig } from "../src/config.js";
 
 describe("loadConfig", () => {
+  // The manual install copies this file as is; an empty optional key in it
+  // stopped the first start.
+  it("accepts .env.example unchanged", () => {
+    const template = parse(
+      readFileSync(join(import.meta.dirname, "..", ".env.example")),
+    );
+    const config = loadConfig(template);
+    expect(config.RHAPSOD_TS3_CHANNEL_ID).toBeUndefined();
+    expect(config.RHAPSOD_PANEL_ENABLED).toBe(false);
+  });
+
   it("loads a minimal TeamSpeak configuration", () => {
     const config = loadConfig({ RHAPSOD_TS3_HOST: "ts.example.com" });
     expect(config).toMatchObject({
