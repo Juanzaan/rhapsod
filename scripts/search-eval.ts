@@ -9,11 +9,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import {
-  pickInnertubeCandidates,
-  searchInnertubeMusicVideos,
-  searchInnertubeVideos,
-} from "../src/media/youtube/innertube-search.js";
+import { findInnertubeCandidates } from "../src/media/youtube/innertube-search.js";
 import {
   evaluateSearch,
   formatSearchEval,
@@ -32,12 +28,8 @@ const DEFAULT_FIXTURE = join(
 async function record(queries: readonly string[]): Promise<void> {
   const cases: SearchEvalCase[] = [];
   for (const query of queries) {
-    const [results, musicResults] = await Promise.all([
-      searchInnertubeVideos(query),
-      searchInnertubeMusicVideos(query),
-    ]);
     cases.push({
-      candidates: pickInnertubeCandidates(results, musicResults) ?? [],
+      candidates: (await findInnertubeCandidates(query)) ?? [],
       expected: [],
       query,
       source: "recorded",

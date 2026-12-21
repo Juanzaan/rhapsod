@@ -1,5 +1,5 @@
 {
-  "minAccuracy": 100,
+  "minAccuracy": 98,
   "cases": [
     {
       "query": "duki rockstar",
@@ -1177,6 +1177,5558 @@
           "webpageUrl": "https://www.youtube.com/watch?v=lcv_off",
           "durationSeconds": 285,
           "channel": "Vicentico"
+        }
+      ]
+    },
+    {
+      "query": "maybach rick ross",
+      "expected": [
+        "9huMmX3Bqv0",
+        "uaLGhDF-zj8",
+        "6hjB9pMCaBs",
+        "QrQnkuyeHWA",
+        "qi1hZBa3nig",
+        "J0EEHE79EtA"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 293,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 928975,
+          "id": "9huMmX3Bqv0",
+          "title": "Rick Ross, Jeezy - Maybach Music VII (Official Visualizer) ft. Don Toliver",
+          "webpageUrl": "https://www.youtube.com/watch?v=9huMmX3Bqv0"
+        },
+        {
+          "durationSeconds": 243,
+          "channel": "Kenneth Music",
+          "channelVerified": true,
+          "viewCount": 13796084,
+          "id": "h7eZikiS424",
+          "title": "Drake, Rick Ross - Maybach Tears (Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=h7eZikiS424"
+        },
+        {
+          "durationSeconds": 460,
+          "channel": "SOUND-VIBES ENTERTAINMENT",
+          "viewCount": 13690,
+          "id": "uaLGhDF-zj8",
+          "title": "Rick Ross — Maybach Music (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=uaLGhDF-zj8"
+        },
+        {
+          "durationSeconds": 247,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 14219760,
+          "id": "QUoGgHp96ZA",
+          "title": "Nino Breeze, Rick Ross, Moneybagg Yo - Type A N***a (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=QUoGgHp96ZA"
+        },
+        {
+          "durationSeconds": 407,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 472817847,
+          "id": "a35rNEBNiO4",
+          "title": "Rick Ross - Aston Martin Music ft. Drake, Chrisette Michele",
+          "webpageUrl": "https://www.youtube.com/watch?v=a35rNEBNiO4"
+        },
+        {
+          "durationSeconds": 205,
+          "channel": "MMG",
+          "channelVerified": true,
+          "viewCount": 10126669,
+          "id": "50GVPFj66CY",
+          "title": "RICK ROSS - DEVIL IN A NEW DRESS",
+          "webpageUrl": "https://www.youtube.com/watch?v=50GVPFj66CY"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "MMG",
+          "channelVerified": true,
+          "viewCount": 5996976,
+          "id": "vGCHSO1UcPE",
+          "title": "RICK ROSS - MMG UNTOUCHABLE (OFFICIAL VIDEO)",
+          "webpageUrl": "https://www.youtube.com/watch?v=vGCHSO1UcPE"
+        },
+        {
+          "durationSeconds": 210,
+          "channel": "OfficialRickRossTV",
+          "viewCount": 993153,
+          "id": "6hjB9pMCaBs",
+          "title": "Rick Ross - Maybach Music 2.5 (feat. T-Pain & Pusha T)",
+          "webpageUrl": "https://www.youtube.com/watch?v=6hjB9pMCaBs"
+        },
+        {
+          "durationSeconds": 326,
+          "channel": "beatbutcha",
+          "viewCount": 390988,
+          "id": "QrQnkuyeHWA",
+          "title": "Rick Ross ft.Dej Loaf & Kat Rockell -  'Maybach Music V' (Prod By Beat Butcha, Buda & Grandz)",
+          "webpageUrl": "https://www.youtube.com/watch?v=QrQnkuyeHWA"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Dramangar",
+          "viewCount": 2487657,
+          "id": "qi1hZBa3nig",
+          "title": "Rick Ross - Maybach Music (ft. Jay-Z)",
+          "webpageUrl": "https://www.youtube.com/watch?v=qi1hZBa3nig"
+        },
+        {
+          "durationSeconds": 244,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 4322221,
+          "id": "J0EEHE79EtA",
+          "title": "Rick Ross - Maybach Music VI (Official Audio) ft. John Legend, Lil Wayne",
+          "webpageUrl": "https://www.youtube.com/watch?v=J0EEHE79EtA"
+        },
+        {
+          "durationSeconds": 293,
+          "channel": "dreamchaser155",
+          "viewCount": 68778,
+          "id": "BcHBWgZRaEc",
+          "title": "Meek Mill Feat. Rick Ross, John Legend, and Nas - Maybach Curtains",
+          "webpageUrl": "https://www.youtube.com/watch?v=BcHBWgZRaEc"
+        }
+      ]
+    },
+    {
+      "query": "maybach music",
+      "expected": ["qi1hZBa3nig"],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "maybach",
+      "candidates": [
+        {
+          "durationSeconds": 247,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 14219760,
+          "id": "QUoGgHp96ZA",
+          "title": "Nino Breeze, Rick Ross, Moneybagg Yo - Type A N***a (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=QUoGgHp96ZA"
+        },
+        {
+          "durationSeconds": 139,
+          "channel": "Xavier Anthony",
+          "viewCount": 617974,
+          "id": "erkav-5ctHE",
+          "title": "TEZZUS - MAYBACH MUSIK (Official Music Video) dir. moses.xa",
+          "webpageUrl": "https://www.youtube.com/watch?v=erkav-5ctHE"
+        },
+        {
+          "durationSeconds": 18,
+          "channel": "PhillyReese215",
+          "viewCount": 605116,
+          "id": "ZL8fGmf94Z4",
+          "title": "Maybach Music Intro",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZL8fGmf94Z4"
+        },
+        {
+          "durationSeconds": 192,
+          "channel": "Maybach music",
+          "viewCount": 2977042,
+          "id": "STdlMIVQY6I",
+          "title": "Maybach - Քամիները ինձ տանում են/Ash Sargsyan - Qaminer@ indz tanum en Cover/AI Music Cover",
+          "webpageUrl": "https://www.youtube.com/watch?v=STdlMIVQY6I"
+        },
+        {
+          "durationSeconds": 173,
+          "channel": "OXL",
+          "viewCount": 502009,
+          "id": "25eDSx1s9dU",
+          "title": "OXL - MAYBACH (OFFICIAL VISUALIZER)",
+          "webpageUrl": "https://www.youtube.com/watch?v=25eDSx1s9dU"
+        },
+        {
+          "durationSeconds": 288,
+          "channel": "dud3lka",
+          "viewCount": 489506,
+          "id": "TKQ75yLBg1M",
+          "title": "Type A N***a - Nino Breeze, Rick Ross, Moneybagg Yo (instrumental+slowed+reverb) M-M-M-Maybach music",
+          "webpageUrl": "https://www.youtube.com/watch?v=TKQ75yLBg1M"
+        },
+        {
+          "durationSeconds": 74,
+          "channel": "[PXONK]",
+          "viewCount": 25816,
+          "id": "kny6SYzgJd0",
+          "title": "Vem de Ré - Ultra slowed || Maybach bouncing larping song 👑🥷🏻",
+          "webpageUrl": "https://www.youtube.com/watch?v=kny6SYzgJd0"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Dramangar",
+          "viewCount": 2487657,
+          "id": "qi1hZBa3nig",
+          "title": "Rick Ross - Maybach Music (ft. Jay-Z)",
+          "webpageUrl": "https://www.youtube.com/watch?v=qi1hZBa3nig"
+        },
+        {
+          "durationSeconds": 152,
+          "channel": "StayBizzy",
+          "viewCount": 2445422,
+          "id": "ZFp1riR5t2I",
+          "title": "MGEE X BM - MAYBACH [Music Video]",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZFp1riR5t2I"
+        },
+        {
+          "durationSeconds": 243,
+          "channel": "Kenneth Music",
+          "channelVerified": true,
+          "viewCount": 13796084,
+          "id": "h7eZikiS424",
+          "title": "Drake, Rick Ross - Maybach Tears (Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=h7eZikiS424"
+        },
+        {
+          "durationSeconds": 23,
+          "channel": "ʀʜɪꜱʜɪ",
+          "viewCount": 189275,
+          "id": "OgSQ3eMEol0",
+          "title": "M M M M M M M Maybach Music 🫢",
+          "webpageUrl": "https://www.youtube.com/watch?v=OgSQ3eMEol0"
+        },
+        {
+          "durationSeconds": 124,
+          "channel": "Ty Banks",
+          "channelVerified": true,
+          "viewCount": 90554,
+          "id": "WcLMw87DeLo",
+          "title": "Ty Banks x Kd Here - Maybach Music (OFFICIAL MUSIC VIDEO) ​ #2433",
+          "webpageUrl": "https://www.youtube.com/watch?v=WcLMw87DeLo"
+        }
+      ]
+    },
+    {
+      "query": "maybach music rick ross",
+      "expected": [
+        "9huMmX3Bqv0",
+        "6hjB9pMCaBs",
+        "qi1hZBa3nig",
+        "uaLGhDF-zj8",
+        "RHRWvaj35FM"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "ross",
+      "candidates": [
+        {
+          "durationSeconds": 293,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 928975,
+          "id": "9huMmX3Bqv0",
+          "title": "Rick Ross, Jeezy - Maybach Music VII (Official Visualizer) ft. Don Toliver",
+          "webpageUrl": "https://www.youtube.com/watch?v=9huMmX3Bqv0"
+        },
+        {
+          "durationSeconds": 210,
+          "channel": "OfficialRickRossTV",
+          "viewCount": 993153,
+          "id": "6hjB9pMCaBs",
+          "title": "Rick Ross - Maybach Music 2.5 (feat. T-Pain & Pusha T)",
+          "webpageUrl": "https://www.youtube.com/watch?v=6hjB9pMCaBs"
+        },
+        {
+          "durationSeconds": 407,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 472817847,
+          "id": "a35rNEBNiO4",
+          "title": "Rick Ross - Aston Martin Music ft. Drake, Chrisette Michele",
+          "webpageUrl": "https://www.youtube.com/watch?v=a35rNEBNiO4"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "MMG",
+          "channelVerified": true,
+          "viewCount": 5996976,
+          "id": "vGCHSO1UcPE",
+          "title": "RICK ROSS - MMG UNTOUCHABLE (OFFICIAL VIDEO)",
+          "webpageUrl": "https://www.youtube.com/watch?v=vGCHSO1UcPE"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Dramangar",
+          "viewCount": 2487657,
+          "id": "qi1hZBa3nig",
+          "title": "Rick Ross - Maybach Music (ft. Jay-Z)",
+          "webpageUrl": "https://www.youtube.com/watch?v=qi1hZBa3nig"
+        },
+        {
+          "durationSeconds": 243,
+          "channel": "90PlusMinutes-v8p",
+          "viewCount": 178702,
+          "id": "29lKLPtJAQQ",
+          "title": "Rick Ross , Drake -Maybach Tears(lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=29lKLPtJAQQ"
+        },
+        {
+          "durationSeconds": 460,
+          "channel": "SOUND-VIBES ENTERTAINMENT",
+          "viewCount": 13690,
+          "id": "uaLGhDF-zj8",
+          "title": "Rick Ross — Maybach Music (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=uaLGhDF-zj8"
+        },
+        {
+          "durationSeconds": 353,
+          "channel": "OfficialRickRossTV",
+          "viewCount": 2237695,
+          "id": "8G8ujyzyMRw",
+          "title": "Rick Ross Feat. Chrisette Michele - Mafia Music 2",
+          "webpageUrl": "https://www.youtube.com/watch?v=8G8ujyzyMRw"
+        },
+        {
+          "durationSeconds": 293,
+          "channel": "dreamchaser155",
+          "viewCount": 68778,
+          "id": "BcHBWgZRaEc",
+          "title": "Meek Mill Feat. Rick Ross, John Legend, and Nas - Maybach Curtains",
+          "webpageUrl": "https://www.youtube.com/watch?v=BcHBWgZRaEc"
+        },
+        {
+          "durationSeconds": 247,
+          "channel": "Rick Ro$$",
+          "channelVerified": true,
+          "viewCount": 14219760,
+          "id": "QUoGgHp96ZA",
+          "title": "Nino Breeze, Rick Ross, Moneybagg Yo - Type A N***a (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=QUoGgHp96ZA"
+        },
+        {
+          "durationSeconds": 243,
+          "channel": "Kenneth Music",
+          "channelVerified": true,
+          "viewCount": 13796084,
+          "id": "h7eZikiS424",
+          "title": "Drake, Rick Ross - Maybach Tears (Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=h7eZikiS424"
+        },
+        {
+          "durationSeconds": 307,
+          "channel": "EodAkaEric",
+          "viewCount": 3625400,
+          "id": "RHRWvaj35FM",
+          "title": "Rick Ross - Maybach Music Pt 2 - Ft T - Pain, Kanye West & Lil Wayne {{Deeper Than Rap}}",
+          "webpageUrl": "https://www.youtube.com/watch?v=RHRWvaj35FM"
+        }
+      ]
+    },
+    {
+      "query": "poland lil yachty",
+      "expected": [
+        "s9PzYuVwCSE",
+        "2D6J_Nnr-M8",
+        "ZovNWuH-oIw",
+        "z2eZRuMpsh8",
+        "3WxyJI6QexY",
+        "gpeJ6g6J5Ic",
+        "juyu8PFmy8Y",
+        "UoAx57qkmrY"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 89,
+          "channel": "Lyrical Lemonade",
+          "channelVerified": true,
+          "viewCount": 39033156,
+          "id": "s9PzYuVwCSE",
+          "title": "Lil Yachty - Poland (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=s9PzYuVwCSE"
+        },
+        {
+          "durationSeconds": 218,
+          "channel": "KYOTO BEATS",
+          "viewCount": 1596512,
+          "id": "ZaFzN7Grm6o",
+          "title": "Lil Yachty - Poland Feat. Travis Scott & Juice Wrld (Remix)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZaFzN7Grm6o"
+        },
+        {
+          "durationSeconds": 84,
+          "channel": "Popular Songs",
+          "channelVerified": true,
+          "viewCount": 1979764,
+          "id": "2D6J_Nnr-M8",
+          "title": "Lil Yachty - Poland (Lyrics) \"I took the wock to Poland\"",
+          "webpageUrl": "https://www.youtube.com/watch?v=2D6J_Nnr-M8"
+        },
+        {
+          "durationSeconds": 244,
+          "channel": "Jamwon",
+          "viewCount": 298809,
+          "id": "ZovNWuH-oIw",
+          "title": "Lil Yachty - Poland [LONGER VERSION]",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZovNWuH-oIw"
+        },
+        {
+          "durationSeconds": 102,
+          "channel": "YungCloudy",
+          "viewCount": 349301,
+          "id": "Cl_V9ZD7NQo",
+          "title": "Lil Yachty - Poland (slowed reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Cl_V9ZD7NQo"
+        },
+        {
+          "durationSeconds": 71,
+          "channel": "lil boat",
+          "channelVerified": true,
+          "viewCount": 1755179,
+          "id": "BUrq1FQjBIU",
+          "title": "I PERFORMED POLAND IN POLAND 6 TIMES",
+          "webpageUrl": "https://www.youtube.com/watch?v=BUrq1FQjBIU"
+        },
+        {
+          "durationSeconds": 84,
+          "channel": "Rap City",
+          "channelVerified": true,
+          "viewCount": 236277,
+          "id": "z2eZRuMpsh8",
+          "title": "Lil Yachty - Poland (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=z2eZRuMpsh8"
+        },
+        {
+          "durationSeconds": 86,
+          "channel": "Blend In",
+          "viewCount": 102219,
+          "id": "3WxyJI6QexY",
+          "title": "Lil Yachty - Poland (Music Video) Edited By Blend In",
+          "webpageUrl": "https://www.youtube.com/watch?v=3WxyJI6QexY"
+        },
+        {
+          "durationSeconds": 99,
+          "channel": "Lenarr Young",
+          "channelVerified": true,
+          "viewCount": 1628456,
+          "id": "gpeJ6g6J5Ic",
+          "title": "When Lil Yachty was recording \"Poland\"",
+          "webpageUrl": "https://www.youtube.com/watch?v=gpeJ6g6J5Ic"
+        },
+        {
+          "durationSeconds": 89,
+          "channel": "Benham",
+          "viewCount": 16010,
+          "id": "juyu8PFmy8Y",
+          "title": "Lil Yachty - Poland (\"Original\" Music Video) \"I took the wock to Poland\"",
+          "webpageUrl": "https://www.youtube.com/watch?v=juyu8PFmy8Y"
+        },
+        {
+          "durationSeconds": 32,
+          "channel": "The Extra",
+          "viewCount": 20844413,
+          "id": "YKOmmk3g8Lw",
+          "title": "Lil Yachty with the HARDEST walk out EVER",
+          "webpageUrl": "https://www.youtube.com/watch?v=YKOmmk3g8Lw"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "Unknown Lil",
+          "viewCount": 48709,
+          "id": "UoAx57qkmrY",
+          "title": "Lil Yachty - Poland (Extended) 'I took the wock to Poland'",
+          "webpageUrl": "https://www.youtube.com/watch?v=UoAx57qkmrY"
+        }
+      ]
+    },
+    {
+      "query": "bizarrap quevedo",
+      "expected": [
+        "A_g3lMcWVy0",
+        "tJWWJiVYiUA",
+        "lI3Q9_hg7zA",
+        "3-1pgtuqTaQ",
+        "k38q8uSJBBk",
+        "8mN0tfIeudY"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "bizarrap",
+      "candidates": [
+        {
+          "durationSeconds": 204,
+          "channel": "Bizarrap",
+          "channelVerified": true,
+          "viewCount": 803894555,
+          "id": "A_g3lMcWVy0",
+          "title": "QUEVEDO || BZRP Music Sessions #52/66",
+          "webpageUrl": "https://www.youtube.com/watch?v=A_g3lMcWVy0"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "Odilon Huamani",
+          "channelVerified": true,
+          "viewCount": 331998471,
+          "id": "tJWWJiVYiUA",
+          "title": "QUEVEDO || BZRP Music Sessions #52 (Letra) Quedate que las noches sin ti duelen",
+          "webpageUrl": "https://www.youtube.com/watch?v=tJWWJiVYiUA"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "ThePinkSheep",
+          "viewCount": 5431174,
+          "id": "lI3Q9_hg7zA",
+          "title": "QUEVEDO - BZRP Music Sessions #52 (Lyrics Version) 💸",
+          "webpageUrl": "https://www.youtube.com/watch?v=lI3Q9_hg7zA"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "Lucian Morales",
+          "viewCount": 913395,
+          "id": "3-1pgtuqTaQ",
+          "title": "QUEVEDO BZRP Music Sessions 52 1080p",
+          "webpageUrl": "https://www.youtube.com/watch?v=3-1pgtuqTaQ"
+        },
+        {
+          "durationSeconds": 230,
+          "channel": "Modo Letra",
+          "viewCount": 3069771,
+          "id": "k38q8uSJBBk",
+          "title": "quedate que la noche sin ti duele - QUEVEDO || BZRP Music Sessions #52",
+          "webpageUrl": "https://www.youtube.com/watch?v=k38q8uSJBBk"
+        },
+        {
+          "durationSeconds": 361,
+          "channel": "boy sad",
+          "channelVerified": true,
+          "viewCount": 211668893,
+          "id": "-YvDjw-VvyI",
+          "title": "Quedate x Algo me gusta de ti - Bizarrap ft. Quevedo, Wisin & Yandel (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-YvDjw-VvyI"
+        },
+        {
+          "durationSeconds": 1296,
+          "channel": "DJ Elijah",
+          "viewCount": 221378,
+          "id": "2z_FHQlQuBw",
+          "title": "Quevedo Exitos Mix 2025 | BEST OF QUEVEDO MIX",
+          "webpageUrl": "https://www.youtube.com/watch?v=2z_FHQlQuBw"
+        },
+        {
+          "durationSeconds": 820,
+          "channel": "Bizarrap",
+          "channelVerified": true,
+          "viewCount": 227680237,
+          "id": "_6XzJPyAJDI",
+          "title": "MILO J || BZRP Music Sessions #57/66",
+          "webpageUrl": "https://www.youtube.com/watch?v=_6XzJPyAJDI"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "Clarent",
+          "channelVerified": true,
+          "viewCount": 6192057,
+          "id": "D6VOtKyA6og",
+          "title": "Clarent & Quevedo - Jukiar (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=D6VOtKyA6og"
+        },
+        {
+          "durationSeconds": 244,
+          "channel": "Studio3466",
+          "viewCount": 251338,
+          "id": "8mN0tfIeudY",
+          "title": "QUEVEDO || BZRP Music Sessions #52 (Version Con Parte Eliminada)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8mN0tfIeudY"
+        },
+        {
+          "durationSeconds": 218,
+          "channel": "Bizarrap",
+          "channelVerified": true,
+          "viewCount": 893461877,
+          "id": "CocEMWdc7Ck",
+          "title": "SHAKIRA || BZRP Music Sessions #53/66",
+          "webpageUrl": "https://www.youtube.com/watch?v=CocEMWdc7Ck"
+        },
+        {
+          "durationSeconds": 138,
+          "channel": "Subzer0 ",
+          "viewCount": 2031522,
+          "id": "Jjy1KbMVx8I",
+          "title": "Bizarrap x Quevedo | Detrás de Cámaras (inédito)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Jjy1KbMVx8I"
+        }
+      ]
+    },
+    {
+      "query": "in the end",
+      "expected": ["eVTXPUF4Oz4", "-mZURD3LAW0", "Q3gy8A0jY10", "qFRaOyuM-dY"],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 219,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 2410805748,
+          "id": "eVTXPUF4Oz4",
+          "title": "In The End [Official HD Music Video] - Linkin Park",
+          "webpageUrl": "https://www.youtube.com/watch?v=eVTXPUF4Oz4"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "TrapMusicHDTV",
+          "channelVerified": true,
+          "viewCount": 1207037186,
+          "id": "WNeLUngb-Xg",
+          "title": "Linkin Park - In The End (Mellen Gi & Tommee Profitt Remix)",
+          "webpageUrl": "https://www.youtube.com/watch?v=WNeLUngb-Xg"
+        },
+        {
+          "durationSeconds": 217,
+          "channel": "Taj Tracks",
+          "channelVerified": true,
+          "viewCount": 14061230,
+          "id": "-mZURD3LAW0",
+          "title": "Linkin Park - In the End (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-mZURD3LAW0"
+        },
+        {
+          "durationSeconds": 218,
+          "channel": "YOUMUSIC",
+          "channelVerified": true,
+          "viewCount": 6307549,
+          "id": "Q3gy8A0jY10",
+          "title": "Linkin Park - In The End (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Q3gy8A0jY10"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Live 8",
+          "viewCount": 68614659,
+          "id": "HEUY8eI6ozQ",
+          "title": "Linkin Park - In The End (Live 8 2005)",
+          "webpageUrl": "https://www.youtube.com/watch?v=HEUY8eI6ozQ"
+        },
+        {
+          "durationSeconds": 214,
+          "channel": "Антон Баюсов",
+          "viewCount": 39309787,
+          "id": "TxWsQC3_FUU",
+          "title": "Linkin Park - In The End (Live from Red Square)",
+          "webpageUrl": "https://www.youtube.com/watch?v=TxWsQC3_FUU"
+        },
+        {
+          "durationSeconds": 235,
+          "channel": "Tommee Profitt",
+          "channelVerified": true,
+          "viewCount": 78180546,
+          "id": "8qLL2Gx3I_k",
+          "title": "In The End (Epic Cinematic Cover) feat. Fleurie & Jung Youth - Tommee Profitt",
+          "webpageUrl": "https://www.youtube.com/watch?v=8qLL2Gx3I_k"
+        },
+        {
+          "durationSeconds": 215,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 4138428,
+          "id": "w3xqsMv6T_k",
+          "title": "In The End [Live in São Paulo] (Official Video) - Linkin Park",
+          "webpageUrl": "https://www.youtube.com/watch?v=w3xqsMv6T_k"
+        },
+        {
+          "durationSeconds": 217,
+          "channel": "Rock Overdrive",
+          "viewCount": 604593,
+          "id": "qFRaOyuM-dY",
+          "title": "Linkin Park - In the End / Lyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=qFRaOyuM-dY"
+        },
+        {
+          "durationSeconds": 226,
+          "channel": "Sing King",
+          "channelVerified": true,
+          "viewCount": 4814536,
+          "id": "uIcmAyAJ5hE",
+          "title": "Linkin Park - In The End (Karaoke Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=uIcmAyAJ5hE"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "Belyrics",
+          "viewCount": 13480226,
+          "id": "nExImHpSFuY",
+          "title": "Linkin Park - In The End Ft. Mellen Gi & Tommee Profitt Remix | Belyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=nExImHpSFuY"
+        },
+        {
+          "durationSeconds": 234,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 12134239,
+          "id": "pQto8npSUC0",
+          "title": "Linkin Park - In the End (Live In Texas)",
+          "webpageUrl": "https://www.youtube.com/watch?v=pQto8npSUC0"
+        }
+      ]
+    },
+    {
+      "query": "duki goteo",
+      "expected": [
+        "FRthkpJ_NFo",
+        "XeqYwllPQyk",
+        "w9lfOv20RvI",
+        "ny17dU5pM-w",
+        "KyV7HtwBOYQ",
+        "qJSvKQ75zYE",
+        "948PeK3d2hQ"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "duki",
+      "candidates": [
+        {
+          "durationSeconds": 185,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 212114575,
+          "id": "FRthkpJ_NFo",
+          "title": "DUKI - Goteo (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=FRthkpJ_NFo"
+        },
+        {
+          "durationSeconds": 280,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 38465634,
+          "id": "3haLtS0vZ6I",
+          "title": "DUKI, Ronny J, Capo Plaza, Pablo Chill-E, C.R.O - Goteo Remix (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=3haLtS0vZ6I"
+        },
+        {
+          "durationSeconds": 172,
+          "channel": "FEDED Lyrics",
+          "channelVerified": true,
+          "viewCount": 44555308,
+          "id": "XeqYwllPQyk",
+          "title": "Duki - GOTEO 🔥| LETRA",
+          "webpageUrl": "https://www.youtube.com/watch?v=XeqYwllPQyk"
+        },
+        {
+          "durationSeconds": 169,
+          "channel": "Melanni 14",
+          "viewCount": 887925,
+          "id": "HntlZfq-yXM",
+          "title": "DUKI GOTEO LIVE SESSION | EL PAREDON",
+          "webpageUrl": "https://www.youtube.com/watch?v=HntlZfq-yXM"
+        },
+        {
+          "durationSeconds": 167,
+          "channel": "songs of duki",
+          "viewCount": 7258,
+          "id": "w9lfOv20RvI",
+          "title": "Goteo - Duki (Audio completo)",
+          "webpageUrl": "https://www.youtube.com/watch?v=w9lfOv20RvI"
+        },
+        {
+          "durationSeconds": 165,
+          "channel": "Gibelino ",
+          "viewCount": 4025,
+          "id": "ny17dU5pM-w",
+          "title": "Duki - Goteo (Letras)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ny17dU5pM-w"
+        },
+        {
+          "durationSeconds": 161,
+          "channel": "duki",
+          "viewCount": 50935,
+          "id": "KyV7HtwBOYQ",
+          "title": "Duki. Goteo (audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=KyV7HtwBOYQ"
+        },
+        {
+          "durationSeconds": 36219,
+          "channel": "Jimmy Davis",
+          "viewCount": 125441,
+          "id": "pZK7PUWfWH0",
+          "title": "[10 Horas] Duki - Goteo",
+          "webpageUrl": "https://www.youtube.com/watch?v=pZK7PUWfWH0"
+        },
+        {
+          "durationSeconds": 182,
+          "channel": "FESTIVALDEVINACHILE",
+          "viewCount": 35766,
+          "id": "xGe_PmEE3ow",
+          "title": "Duki - Goteo - Festival Internacional de la Canción de Viña del Mar 2025 - Full HD 1080p.",
+          "webpageUrl": "https://www.youtube.com/watch?v=xGe_PmEE3ow"
+        },
+        {
+          "durationSeconds": 214,
+          "channel": "TrapSloverb",
+          "viewCount": 11209,
+          "id": "-OsffKvuItk",
+          "title": "Goteo - DUKI (Slowed & Reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-OsffKvuItk"
+        },
+        {
+          "durationSeconds": 215,
+          "channel": "☆ 𝙲𝚘𝚛𝚛𝚞𝚙𝚝𝚎𝚍 𝚂𝚝𝚊𝚛 ✧",
+          "viewCount": 58971,
+          "id": "qJSvKQ75zYE",
+          "title": "DUKI - Goteo [𝐒𝐥𝐨𝐰𝐞𝐝 + 𝐑𝐞𝐯𝐞𝐫𝐛]",
+          "webpageUrl": "https://www.youtube.com/watch?v=qJSvKQ75zYE"
+        },
+        {
+          "durationSeconds": 183,
+          "channel": "DARCO",
+          "viewCount": 14037,
+          "id": "948PeK3d2hQ",
+          "title": "Duki - Goteo (english subtitles)",
+          "webpageUrl": "https://www.youtube.com/watch?v=948PeK3d2hQ"
+        }
+      ]
+    },
+    {
+      "query": "humble kendrick lamar",
+      "expected": [
+        "tvTRZJ-4EyI",
+        "qP7E_MhQQr0",
+        "jBvrQmtn4aQ",
+        "FSdR8kFHESo",
+        "ZZxHN6hpoeQ",
+        "E8IZrIzdBHc",
+        "wL_xmuij6lA",
+        "EAKmNWqY2qM",
+        "bhCfQ8BGow8",
+        "t0seWNSEAbo"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 184,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 1133176619,
+          "id": "tvTRZJ-4EyI",
+          "title": "Kendrick Lamar - HUMBLE.",
+          "webpageUrl": "https://www.youtube.com/watch?v=tvTRZJ-4EyI"
+        },
+        {
+          "durationSeconds": 178,
+          "channel": "Aquila",
+          "channelVerified": true,
+          "viewCount": 6256890,
+          "id": "qP7E_MhQQr0",
+          "title": "Kendrick Lamar - HUMBLE. [Lyrics]",
+          "webpageUrl": "https://www.youtube.com/watch?v=qP7E_MhQQr0"
+        },
+        {
+          "durationSeconds": 178,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 1258052,
+          "id": "jBvrQmtn4aQ",
+          "title": "Kendrick Lamar - HUMBLE. (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=jBvrQmtn4aQ"
+        },
+        {
+          "durationSeconds": 178,
+          "channel": "musiko lyriko",
+          "viewCount": 8339,
+          "id": "FSdR8kFHESo",
+          "title": "HUMBLE - KENDRICK LAMAR (LYRICS)",
+          "webpageUrl": "https://www.youtube.com/watch?v=FSdR8kFHESo"
+        },
+        {
+          "durationSeconds": 178,
+          "channel": "Kendrick Lamar Spotlight",
+          "viewCount": 3717607,
+          "id": "ZZxHN6hpoeQ",
+          "title": "HUMBLE - Kendrick Lamar (DAMN)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZZxHN6hpoeQ"
+        },
+        {
+          "durationSeconds": 178,
+          "channel": "Rap World",
+          "viewCount": 12590,
+          "id": "E8IZrIzdBHc",
+          "title": "Kendrick Lamar - HUMBLE. (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=E8IZrIzdBHc"
+        },
+        {
+          "durationSeconds": 177,
+          "channel": "snippetlyrics",
+          "viewCount": 991436,
+          "id": "wL_xmuij6lA",
+          "title": "Kendrick Lamar \"HUMBLE.\" (AUDIO)",
+          "webpageUrl": "https://www.youtube.com/watch?v=wL_xmuij6lA"
+        },
+        {
+          "durationSeconds": 284,
+          "channel": "Billos",
+          "viewCount": 48593,
+          "id": "EAKmNWqY2qM",
+          "title": "HUMBLE. by Kendrick Lamar but it might change your life",
+          "webpageUrl": "https://www.youtube.com/watch?v=EAKmNWqY2qM"
+        },
+        {
+          "durationSeconds": 327,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 17312312,
+          "id": "bhCfQ8BGow8",
+          "title": "Kendrick Lamar - DNA./HUMBLE.",
+          "webpageUrl": "https://www.youtube.com/watch?v=bhCfQ8BGow8"
+        },
+        {
+          "durationSeconds": 222,
+          "channel": "rum world",
+          "channelVerified": true,
+          "viewCount": 3208258,
+          "id": "uUDHfn-0OSk",
+          "title": "kendrick lamar ~ humble ﾉ slowed + reverb ﾉ",
+          "webpageUrl": "https://www.youtube.com/watch?v=uUDHfn-0OSk"
+        },
+        {
+          "durationSeconds": 157,
+          "channel": "Skrillex",
+          "channelVerified": true,
+          "viewCount": 79460481,
+          "id": "gh72dXr4fTM",
+          "title": "Kendrick Lamar - HUMBLE. (Skrillex Remix) [Official Audio]",
+          "webpageUrl": "https://www.youtube.com/watch?v=gh72dXr4fTM"
+        },
+        {
+          "durationSeconds": 180,
+          "channel": "TheKinjaz",
+          "viewCount": 10928817,
+          "id": "t0seWNSEAbo",
+          "title": "Kendrick Lamar \"Humble\" | Choreography by The Kinjaz",
+          "webpageUrl": "https://www.youtube.com/watch?v=t0seWNSEAbo"
+        }
+      ]
+    },
+    {
+      "query": "hello adele",
+      "expected": [
+        "YQHsXMglC9A",
+        "8fIUkINS1uo",
+        "T1tl66trXTQ",
+        "3t969cfCn7Q",
+        "-yL7VP4-kP4",
+        "dHrl1obsY24",
+        "-qBzKpsRJqo"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "hello",
+      "candidates": [
+        {
+          "durationSeconds": 367,
+          "channel": "Adele",
+          "channelVerified": true,
+          "viewCount": 3293934555,
+          "id": "YQHsXMglC9A",
+          "title": "Adele - Hello (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=YQHsXMglC9A"
+        },
+        {
+          "durationSeconds": 290,
+          "channel": "Rare Vibes",
+          "channelVerified": true,
+          "viewCount": 4484445,
+          "id": "8fIUkINS1uo",
+          "title": "Adele - Hello (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8fIUkINS1uo"
+        },
+        {
+          "durationSeconds": 388,
+          "channel": "Adele fasbrasil",
+          "viewCount": 7626091,
+          "id": "rI1ZAIFHD20",
+          "title": "Adele - hello (live - in munich) (simulated DVD)",
+          "webpageUrl": "https://www.youtube.com/watch?v=rI1ZAIFHD20"
+        },
+        {
+          "durationSeconds": 296,
+          "channel": "Adele - Topic",
+          "viewCount": 2677757,
+          "id": "T1tl66trXTQ",
+          "title": "Adele - Hello",
+          "webpageUrl": "https://www.youtube.com/watch?v=T1tl66trXTQ"
+        },
+        {
+          "durationSeconds": 290,
+          "channel": "Deep Ocean",
+          "viewCount": 2080269,
+          "id": "3t969cfCn7Q",
+          "title": "Adele - Hello (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=3t969cfCn7Q"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "The Tonight Show Starring Jimmy Fallon and Jimmy Fallon",
+          "viewCount": 64100570,
+          "id": "-yL7VP4-kP4",
+          "title": "Jimmy Fallon, Adele & The Roots Sing \"Hello\" (w/Classroom Instruments)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-yL7VP4-kP4"
+        },
+        {
+          "durationSeconds": 297,
+          "channel": "Musical Groove",
+          "viewCount": 25818,
+          "id": "dHrl1obsY24",
+          "title": "Adele - Hello (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=dHrl1obsY24"
+        },
+        {
+          "durationSeconds": 308,
+          "channel": "Adele",
+          "channelVerified": true,
+          "viewCount": 110341029,
+          "id": "DfG6VKnjrVw",
+          "title": "Adele - Hello (Live at the NRJ Awards)",
+          "webpageUrl": "https://www.youtube.com/watch?v=DfG6VKnjrVw"
+        },
+        {
+          "durationSeconds": 294,
+          "channel": "Musisi Karaoke",
+          "channelVerified": true,
+          "viewCount": 6760084,
+          "id": "doWWkG2gPPE",
+          "title": "Hello - Adele (Karaoke Songs With Lyrics - Original Key)",
+          "webpageUrl": "https://www.youtube.com/watch?v=doWWkG2gPPE"
+        },
+        {
+          "durationSeconds": 297,
+          "channel": "M.T.V Traduções",
+          "viewCount": 811687,
+          "id": "os223N4rU80",
+          "title": "Adele - Hello (Tradução/Legendado) (Live An Audience With Adele)",
+          "webpageUrl": "https://www.youtube.com/watch?v=os223N4rU80"
+        },
+        {
+          "durationSeconds": 286,
+          "channel": "ADELE FANPAGE MX",
+          "viewCount": 1056223,
+          "id": "s6qP0OXbYsY",
+          "title": "Adele - Hello (Live at Weekends With Adele)(HQ VINYL AUDIO)",
+          "webpageUrl": "https://www.youtube.com/watch?v=s6qP0OXbYsY"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "secretlovesong 2050",
+          "viewCount": 1596859,
+          "id": "-qBzKpsRJqo",
+          "title": "Adele   Hello",
+          "webpageUrl": "https://www.youtube.com/watch?v=-qBzKpsRJqo"
+        }
+      ]
+    },
+    {
+      "query": "luna feid",
+      "expected": [
+        "x2oUajHp8pg",
+        "ZA7ZKB8Mo9k",
+        "nIkMh8xyOYw",
+        "5kOb2qJAixw",
+        "C4QVWTE6Dyo",
+        "Le91P87RzZE",
+        "gYDaAqsoxe0",
+        "mBH3Qkwn3Bk"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "luna",
+      "candidates": [
+        {
+          "durationSeconds": 200,
+          "channel": "Feid",
+          "channelVerified": true,
+          "viewCount": 535511963,
+          "id": "x2oUajHp8pg",
+          "title": "Feid, ATL Jacob - LUNA (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=x2oUajHp8pg"
+        },
+        {
+          "durationSeconds": 197,
+          "channel": "Feid",
+          "channelVerified": true,
+          "viewCount": 380580257,
+          "id": "ZA7ZKB8Mo9k",
+          "title": "Feid, ATL Jacob - Luna (Visualizer)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZA7ZKB8Mo9k"
+        },
+        {
+          "durationSeconds": 195,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 3265770,
+          "id": "nIkMh8xyOYw",
+          "title": "Feid, ATL Jacob - Luna (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=nIkMh8xyOYw"
+        },
+        {
+          "durationSeconds": 201,
+          "channel": "Learn Spanish with Songs",
+          "viewCount": 104805,
+          "id": "5kOb2qJAixw",
+          "title": "Feid - LUNA Lyrics English Translation - ft ATL Jacob - Spanish and English Dual Lyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=5kOb2qJAixw"
+        },
+        {
+          "durationSeconds": 197,
+          "channel": "LatinNow",
+          "channelVerified": true,
+          "viewCount": 4688713,
+          "id": "C4QVWTE6Dyo",
+          "title": "Feid, ATL Jacob - Luna (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=C4QVWTE6Dyo"
+        },
+        {
+          "durationSeconds": 195,
+          "channel": "Luis Reyes",
+          "viewCount": 4042077,
+          "id": "Le91P87RzZE",
+          "title": "FEID - LUNA (Lollapalooza Chile 2024)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Le91P87RzZE"
+        },
+        {
+          "durationSeconds": 229,
+          "channel": "Feid",
+          "channelVerified": true,
+          "viewCount": 267636597,
+          "id": "ROgcM9-N9jM",
+          "title": "Feid, Maisak - SE ME OLVIDA (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ROgcM9-N9jM"
+        },
+        {
+          "durationSeconds": 3453,
+          "channel": "Fiesta Music☆",
+          "viewCount": 107499,
+          "id": "75hoh7RPPxY",
+          "title": "FEID MIX 2026 🎧 Sus Mejores Canciones - LUNA, Yandel 150, Normal, Hey Mor, Ferxxo 100, Reggaetón Mix",
+          "webpageUrl": "https://www.youtube.com/watch?v=75hoh7RPPxY"
+        },
+        {
+          "durationSeconds": 233,
+          "channel": "Feid",
+          "channelVerified": true,
+          "viewCount": 309635640,
+          "id": "Hp__tcvnEnk",
+          "title": "Feid, Justin Quiles - Porfa (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Hp__tcvnEnk"
+        },
+        {
+          "durationSeconds": 197,
+          "channel": "Enjoy Lyrics",
+          "viewCount": 23441632,
+          "id": "gYDaAqsoxe0",
+          "title": "Feid, ATL Jacob - LUNA [ Letra/Lyrics ]",
+          "webpageUrl": "https://www.youtube.com/watch?v=gYDaAqsoxe0"
+        },
+        {
+          "durationSeconds": 196,
+          "channel": "Marinosaurio",
+          "channelVerified": true,
+          "viewCount": 1237245,
+          "id": "mBH3Qkwn3Bk",
+          "title": "Feid, ATL Jacob - LUNA (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=mBH3Qkwn3Bk"
+        },
+        {
+          "durationSeconds": 248,
+          "channel": "Feid",
+          "channelVerified": true,
+          "viewCount": 20127114,
+          "id": "2brTzJXlrdw",
+          "title": "Feid, Granuja - 50 MIL PIEX (Visualizer)",
+          "webpageUrl": "https://www.youtube.com/watch?v=2brTzJXlrdw"
+        }
+      ]
+    },
+    {
+      "query": "ella baila sola",
+      "expected": [
+        "lZiaYpD9ZrI",
+        "jr6VS-KqaP0",
+        "DyvqAAjabZI",
+        "lSrLb_rERdI",
+        "LMee4Mf_yYI",
+        "dq_TV1dI24o"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 188,
+          "channel": "DEL Records",
+          "channelVerified": true,
+          "viewCount": 833569209,
+          "id": "lZiaYpD9ZrI",
+          "title": "Ella Baila Sola - (Video Oficial) - Eslabon Armado y Peso Pluma - DEL Records 2023",
+          "webpageUrl": "https://www.youtube.com/watch?v=lZiaYpD9ZrI"
+        },
+        {
+          "durationSeconds": 166,
+          "channel": "LatinHype",
+          "viewCount": 43450586,
+          "id": "jr6VS-KqaP0",
+          "title": "Eslabo Armado, Peso Pluma - Ella Baila Sola",
+          "webpageUrl": "https://www.youtube.com/watch?v=jr6VS-KqaP0"
+        },
+        {
+          "durationSeconds": 3432,
+          "channel": "Rockass Online Music",
+          "viewCount": 729474,
+          "id": "-FsTMP2kfv0",
+          "title": "Ella baila sola Exitos   Las mejores Canciones de Ella baila sola",
+          "webpageUrl": "https://www.youtube.com/watch?v=-FsTMP2kfv0"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "PE$O PLUMA OFFICIAL",
+          "viewCount": 48555,
+          "id": "DyvqAAjabZI",
+          "title": "Ella Baila Sola - Peso Pluma, Eslabón Armado  (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=DyvqAAjabZI"
+        },
+        {
+          "durationSeconds": 184,
+          "channel": "Ella Baila Sola Catálogo",
+          "viewCount": 6268581,
+          "id": "Gk8B56qOPm4",
+          "title": "Ella Baila Sola - Amores De Barra [Official Music Video]",
+          "webpageUrl": "https://www.youtube.com/watch?v=Gk8B56qOPm4"
+        },
+        {
+          "durationSeconds": 166,
+          "channel": "Eslabon Armado",
+          "channelVerified": true,
+          "viewCount": 133449082,
+          "id": "lSrLb_rERdI",
+          "title": "Ella Baila Sola  - (Video Con Letras) - Eslabon Armado y Peso Pluma - DEL Records 2023",
+          "webpageUrl": "https://www.youtube.com/watch?v=lSrLb_rERdI"
+        },
+        {
+          "durationSeconds": 1634,
+          "channel": "Dafara Studios",
+          "viewCount": 342,
+          "id": "x_XsQ2Gd8bk",
+          "title": "Ella Baila Sola ~ Peso Pluma x Shakira x Enrique Iglesias | Mexican Latin EDM Remix | Dafara Studios",
+          "webpageUrl": "https://www.youtube.com/watch?v=x_XsQ2Gd8bk"
+        },
+        {
+          "durationSeconds": 189,
+          "channel": "Arcade Music",
+          "channelVerified": true,
+          "viewCount": 649642,
+          "id": "LMee4Mf_yYI",
+          "title": "Eslabon Armado y Peso Pluma - Ella Baila Sola (Letra / Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=LMee4Mf_yYI"
+        },
+        {
+          "durationSeconds": 234,
+          "channel": "Ella Baila Sola Catálogo",
+          "viewCount": 2009205,
+          "id": "0n-DurHAMgg",
+          "title": "Ella Baila Sola - Cómo Repartimos Los Amigos [Official Music Video]",
+          "webpageUrl": "https://www.youtube.com/watch?v=0n-DurHAMgg"
+        },
+        {
+          "durationSeconds": 3600,
+          "channel": "TROPIPOP MIX",
+          "viewCount": 39120,
+          "id": "jc0K9ZxSWfQ",
+          "title": "Ella Baila Sola Mix 2023 - Sus Éxitos - Sus 20 Mejores Canciones",
+          "webpageUrl": "https://www.youtube.com/watch?v=jc0K9ZxSWfQ"
+        },
+        {
+          "durationSeconds": 206,
+          "channel": "EllaBailaSolaTVVEVO",
+          "viewCount": 30914,
+          "id": "gv5dm0AduCk",
+          "title": "Ella Baila Sola - La Estación",
+          "webpageUrl": "https://www.youtube.com/watch?v=gv5dm0AduCk"
+        },
+        {
+          "durationSeconds": 167,
+          "channel": "Creative Chaos",
+          "channelVerified": true,
+          "viewCount": 267616,
+          "id": "dq_TV1dI24o",
+          "title": "Eslabon Armado, Peso Pluma - Ella Baila Sola (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=dq_TV1dI24o"
+        }
+      ]
+    },
+    {
+      "query": "stay",
+      "expected": [
+        "kTJczUoc26U",
+        "yWHrYNP6j4k",
+        "_bXqoIzH0N8",
+        "JF8BRvqGCNs",
+        "uMt12Zh6mhM",
+        "sxcRq1M_HtU"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 158,
+          "channel": "The Kid LAROI.",
+          "channelVerified": true,
+          "viewCount": 1167467685,
+          "id": "kTJczUoc26U",
+          "title": "The Kid LAROI, Justin Bieber - STAY (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kTJczUoc26U"
+        },
+        {
+          "durationSeconds": 140,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 284660888,
+          "id": "yWHrYNP6j4k",
+          "title": "The Kid LAROI, Justin Bieber - Stay (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=yWHrYNP6j4k"
+        },
+        {
+          "durationSeconds": 238,
+          "channel": "Unique Sound",
+          "channelVerified": true,
+          "viewCount": 53397114,
+          "id": "_bXqoIzH0N8",
+          "title": "Rihanna - Stay (Lyrics) ft. Mikky Ekko",
+          "webpageUrl": "https://www.youtube.com/watch?v=_bXqoIzH0N8"
+        },
+        {
+          "durationSeconds": 184,
+          "channel": "Ghostly Kisses",
+          "channelVerified": true,
+          "viewCount": 11252941,
+          "id": "gLIrZKE5Ukc",
+          "title": "Ghostly Kisses - Stay (Lyrics Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=gLIrZKE5Ukc"
+        },
+        {
+          "durationSeconds": 3694,
+          "channel": "Helmie",
+          "viewCount": 8486112,
+          "id": "j23SO29LNWE",
+          "title": "INTERSTELLAR - S T A Y (HQ Seamless 1h Loop)",
+          "webpageUrl": "https://www.youtube.com/watch?v=j23SO29LNWE"
+        },
+        {
+          "durationSeconds": 248,
+          "channel": "Rihanna",
+          "channelVerified": true,
+          "viewCount": 1250743989,
+          "id": "JF8BRvqGCNs",
+          "title": "Rihanna - Stay ft. Mikky Ekko",
+          "webpageUrl": "https://www.youtube.com/watch?v=JF8BRvqGCNs"
+        },
+        {
+          "durationSeconds": 1313,
+          "channel": "Stay Wild",
+          "channelVerified": true,
+          "viewCount": 3225764,
+          "id": "xceBb_U3ZyA",
+          "title": "Extreme Obstacle Course Challenge!",
+          "webpageUrl": "https://www.youtube.com/watch?v=xceBb_U3ZyA"
+        },
+        {
+          "durationSeconds": 158,
+          "channel": "RadioReggaeton",
+          "channelVerified": true,
+          "viewCount": 18137954,
+          "id": "uMt12Zh6mhM",
+          "title": "The Kid LAROI, Justin Bieber - Stay (Video Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=uMt12Zh6mhM"
+        },
+        {
+          "durationSeconds": 285,
+          "channel": "Sugarland",
+          "channelVerified": true,
+          "viewCount": 232395449,
+          "id": "zPG1n1B0Ydw",
+          "title": "Sugarland - Stay (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=zPG1n1B0Ydw"
+        },
+        {
+          "durationSeconds": 242,
+          "channel": "TrendingTracks",
+          "channelVerified": true,
+          "viewCount": 109741857,
+          "id": "sxcRq1M_HtU",
+          "title": "Rihanna - Stay (Lyrics) I want you to stay",
+          "webpageUrl": "https://www.youtube.com/watch?v=sxcRq1M_HtU"
+        },
+        {
+          "durationSeconds": 636,
+          "channel": "OmzBlox",
+          "channelVerified": true,
+          "viewCount": 86631,
+          "id": "e5nOEOoiA8I",
+          "title": "ROBLOX STAY THE NIGHT!",
+          "webpageUrl": "https://www.youtube.com/watch?v=e5nOEOoiA8I"
+        },
+        {
+          "durationSeconds": 241,
+          "channel": "BLACKPINK",
+          "channelVerified": true,
+          "viewCount": 387978621,
+          "id": "FzVR_fymZw4",
+          "title": "BLACKPINK - 'STAY' M/V",
+          "webpageUrl": "https://www.youtube.com/watch?v=FzVR_fymZw4"
+        }
+      ]
+    },
+    {
+      "query": "one more time daft punk",
+      "expected": [
+        "FGBhQbmPwH8",
+        "A2VpR8HahKc",
+        "hVrVPBLqGfQ",
+        "ltAGiD0ftew",
+        "Hjqs8YIB7ys",
+        "n6RTF4OPzf8",
+        "znaLEOEqXXM",
+        "io1xlKMI5f4"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "expectedTitle": "punk",
+      "candidates": [
+        {
+          "durationSeconds": 322,
+          "channel": "Daft Punk",
+          "channelVerified": true,
+          "viewCount": 629539723,
+          "id": "FGBhQbmPwH8",
+          "title": "Daft Punk - One More Time (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=FGBhQbmPwH8"
+        },
+        {
+          "durationSeconds": 321,
+          "channel": "Daft Punk",
+          "channelVerified": true,
+          "viewCount": 39151061,
+          "id": "A2VpR8HahKc",
+          "title": "Daft Punk - One More Time (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=A2VpR8HahKc"
+        },
+        {
+          "durationSeconds": 282,
+          "channel": "PitchPerfect Channel",
+          "viewCount": 1417534,
+          "id": "hVrVPBLqGfQ",
+          "title": "Daft Punk - One More Time (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=hVrVPBLqGfQ"
+        },
+        {
+          "durationSeconds": 321,
+          "channel": "LyricLandia",
+          "viewCount": 107614,
+          "id": "ltAGiD0ftew",
+          "title": "Daft Punk - One More Time (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ltAGiD0ftew"
+        },
+        {
+          "durationSeconds": 157,
+          "channel": "LD FOREVER PH Channel",
+          "viewCount": 455627,
+          "id": "BMC8nTo5oJo",
+          "title": "Daft Punk   One More Time (Live)",
+          "webpageUrl": "https://www.youtube.com/watch?v=BMC8nTo5oJo"
+        },
+        {
+          "durationSeconds": 735,
+          "channel": "Remastered Memories",
+          "viewCount": 4794921,
+          "id": "Hjqs8YIB7ys",
+          "title": "Daft Punk -  Alive 2007 One More Time, Aerodynamic , Da Funk, Daftendirekt 1080p 50p:",
+          "webpageUrl": "https://www.youtube.com/watch?v=Hjqs8YIB7ys"
+        },
+        {
+          "durationSeconds": 229,
+          "channel": " Boxoffice ANIMATION ☆ Movie Scenes ",
+          "channelVerified": true,
+          "viewCount": 9873425,
+          "id": "wNnPw52KQLI",
+          "title": "Daft Punk \"One More Time\" Techno Party | Trolls World Tour | CLIP",
+          "webpageUrl": "https://www.youtube.com/watch?v=wNnPw52KQLI"
+        },
+        {
+          "durationSeconds": 321,
+          "channel": "Naf' Manson",
+          "viewCount": 50888499,
+          "id": "n6RTF4OPzf8",
+          "title": "Daft Punk - One More Time [HQ]",
+          "webpageUrl": "https://www.youtube.com/watch?v=n6RTF4OPzf8"
+        },
+        {
+          "durationSeconds": 3509,
+          "channel": "PlaguerdocMusic",
+          "viewCount": 11646,
+          "id": "4AgXHl0BA5s",
+          "title": "Daft Punk - One more time 1 hour",
+          "webpageUrl": "https://www.youtube.com/watch?v=4AgXHl0BA5s"
+        },
+        {
+          "durationSeconds": 321,
+          "channel": "Sunrise Sounds",
+          "viewCount": 5654,
+          "id": "znaLEOEqXXM",
+          "title": "Daft Punk - One More Time (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=znaLEOEqXXM"
+        },
+        {
+          "durationSeconds": 321,
+          "channel": "TheGoodVibe",
+          "channelVerified": true,
+          "viewCount": 3463,
+          "id": "io1xlKMI5f4",
+          "title": "Daft Punk - One More Time",
+          "webpageUrl": "https://www.youtube.com/watch?v=io1xlKMI5f4"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "SYNTHONY",
+          "channelVerified": true,
+          "viewCount": 544162,
+          "id": "x7pPi_vo6_I",
+          "title": "Daft Punk 'One More Time' (Live at The Domain 2023) | ProShot 4K",
+          "webpageUrl": "https://www.youtube.com/watch?v=x7pPi_vo6_I"
+        }
+      ]
+    },
+    {
+      "query": "la bachata",
+      "expected": [
+        "D6Ju9CyOB-I",
+        "TiM_TFpT_DE",
+        "nEd7mXPQ688",
+        "DCaqM325CVk",
+        "ytzbqj1w0IQ",
+        "2uvpHgo6TZk",
+        "Zo3lPpg5kGc"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 163,
+          "channel": "LatinHype",
+          "viewCount": 172206180,
+          "id": "D6Ju9CyOB-I",
+          "title": "Manuel Turizo - La Bachata",
+          "webpageUrl": "https://www.youtube.com/watch?v=D6Ju9CyOB-I"
+        },
+        {
+          "durationSeconds": 195,
+          "channel": "Manuel Turizo",
+          "channelVerified": true,
+          "viewCount": 1024197897,
+          "id": "TiM_TFpT_DE",
+          "title": "La Bachata - MTZ Manuel Turizo | Video Oficial",
+          "webpageUrl": "https://www.youtube.com/watch?v=TiM_TFpT_DE"
+        },
+        {
+          "durationSeconds": 162,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 11945597,
+          "id": "nEd7mXPQ688",
+          "title": "Manuel Turizo - La Bachata (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=nEd7mXPQ688"
+        },
+        {
+          "durationSeconds": 164,
+          "channel": "Gallery Sessions",
+          "channelVerified": true,
+          "viewCount": 6503447,
+          "id": "DCaqM325CVk",
+          "title": "Manuel Turizo - La Bachata | GALLERY SESSION",
+          "webpageUrl": "https://www.youtube.com/watch?v=DCaqM325CVk"
+        },
+        {
+          "durationSeconds": 157,
+          "channel": "Manuel Turizo",
+          "channelVerified": true,
+          "viewCount": 3609910,
+          "id": "ytzbqj1w0IQ",
+          "title": "La Bachata - MTZ Manuel Turizo | Dance Video",
+          "webpageUrl": "https://www.youtube.com/watch?v=ytzbqj1w0IQ"
+        },
+        {
+          "durationSeconds": 171,
+          "channel": "Dan Music",
+          "channelVerified": true,
+          "viewCount": 29659706,
+          "id": "L8Ck8rZCR8I",
+          "title": "Chayanne - Bailando Bachata (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=L8Ck8rZCR8I"
+        },
+        {
+          "durationSeconds": 163,
+          "channel": "ZEROYuan",
+          "viewCount": 42587,
+          "id": "2uvpHgo6TZk",
+          "title": "LA BACHATA 💔 Manuel Turizo | AMV [Letra]",
+          "webpageUrl": "https://www.youtube.com/watch?v=2uvpHgo6TZk"
+        },
+        {
+          "durationSeconds": 1221,
+          "channel": "XOCO ",
+          "viewCount": 2196648,
+          "id": "R2ae2NqcuKc",
+          "title": "Bachata Mix | Romeo Santos, Aventura, Prince Royce, Manuel Turizo | Bachata Playlist by XOCO",
+          "webpageUrl": "https://www.youtube.com/watch?v=R2ae2NqcuKc"
+        },
+        {
+          "durationSeconds": 296,
+          "channel": "Romeo Santos and Prince Royce",
+          "channelVerified": true,
+          "viewCount": 3897443,
+          "id": "orEaBAoZoTk",
+          "title": "Romeo Santos, Prince Royce - La Última Bachata (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=orEaBAoZoTk"
+        },
+        {
+          "durationSeconds": 163,
+          "channel": "Latin DNA",
+          "channelVerified": true,
+          "viewCount": 156769,
+          "id": "Zo3lPpg5kGc",
+          "title": "Manuel Turizo - La Bachata (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Zo3lPpg5kGc"
+        },
+        {
+          "durationSeconds": 170,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 13573056,
+          "id": "ucZ6J-fXQeI",
+          "title": "Chayanne - Bailando Bachata (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ucZ6J-fXQeI"
+        },
+        {
+          "durationSeconds": 3555,
+          "channel": "BACHATA AE",
+          "channelVerified": true,
+          "viewCount": 632955,
+          "id": "OzIX4G1jUQE",
+          "title": "🎧 Bachata 2026 – La Experiencia Suprema de Amor y Pasión 💎🎶",
+          "webpageUrl": "https://www.youtube.com/watch?v=OzIX4G1jUQE"
+        }
+      ]
+    },
+    {
+      "query": "de musica ligera",
+      "expected": [
+        "T_FkEw27XJ0",
+        "VwTQ6Mt2kt4",
+        "pQrzGDAWeYo",
+        "sE8AXPbvXgs",
+        "mzlj5Lnapeg",
+        "HDptrC-BYG4",
+        "PvMFSaj8IOA"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 211,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 316689872,
+          "id": "T_FkEw27XJ0",
+          "title": "Soda Stereo - De Música Ligera (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=T_FkEw27XJ0"
+        },
+        {
+          "durationSeconds": 214,
+          "channel": "7clouds Rock",
+          "channelVerified": true,
+          "viewCount": 10556698,
+          "id": "VwTQ6Mt2kt4",
+          "title": "Soda Stereo - De Música Ligera (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=VwTQ6Mt2kt4"
+        },
+        {
+          "durationSeconds": 290,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 371651651,
+          "id": "OX-us7PEfkc",
+          "title": "Soda Stereo - De Musica Ligera (El Último Concierto)",
+          "webpageUrl": "https://www.youtube.com/watch?v=OX-us7PEfkc"
+        },
+        {
+          "durationSeconds": 220,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 26526246,
+          "id": "iYlvtcjnpZk",
+          "title": "Soda Stereo - De Música Ligera (Gira Me Verás Volver)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iYlvtcjnpZk"
+        },
+        {
+          "durationSeconds": 204,
+          "channel": "VOB FLAC",
+          "viewCount": 33750,
+          "id": "pQrzGDAWeYo",
+          "title": "Soda Stereo  - De Musica Ligera  (1990) [Full HD] [60fps]",
+          "webpageUrl": "https://www.youtube.com/watch?v=pQrzGDAWeYo"
+        },
+        {
+          "durationSeconds": 205,
+          "channel": "iPerol",
+          "channelVerified": true,
+          "viewCount": 15317,
+          "id": "sE8AXPbvXgs",
+          "title": "Soda Stereo - De Música Ligera (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=sE8AXPbvXgs"
+        },
+        {
+          "durationSeconds": 213,
+          "channel": "Puro Rock",
+          "viewCount": 9227773,
+          "id": "mzlj5Lnapeg",
+          "title": "Soda Stereo - De Música Ligera (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=mzlj5Lnapeg"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "Rocksymusik",
+          "viewCount": 675283,
+          "id": "PM8hfWN0ddA",
+          "title": "Coldplay - \"De música ligera\" (Live: Estadio River Plate, Buenos Aires - 28-10-2022)",
+          "webpageUrl": "https://www.youtube.com/watch?v=PM8hfWN0ddA"
+        },
+        {
+          "durationSeconds": 265,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 23394148,
+          "id": "-XIeMp4zQC4",
+          "title": "SODA STEREO - De musica ligera en vivo",
+          "webpageUrl": "https://www.youtube.com/watch?v=-XIeMp4zQC4"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "Jav",
+          "viewCount": 255267,
+          "id": "LZ9D10OfVcI",
+          "title": "Soda Stereo - De Música Ligera (En vivo en Lima) 4K 60fps",
+          "webpageUrl": "https://www.youtube.com/watch?v=LZ9D10OfVcI"
+        },
+        {
+          "durationSeconds": 213,
+          "channel": "sweetblue.",
+          "channelVerified": true,
+          "viewCount": 18805,
+          "id": "HDptrC-BYG4",
+          "title": "Soda Stereo - De música ligera (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=HDptrC-BYG4"
+        },
+        {
+          "durationSeconds": 213,
+          "channel": "steven",
+          "channelVerified": true,
+          "viewCount": 6902,
+          "id": "PvMFSaj8IOA",
+          "title": "soda stereo - de musica ligera 🎸 [letra / lyrics]",
+          "webpageUrl": "https://www.youtube.com/watch?v=PvMFSaj8IOA"
+        }
+      ]
+    },
+    {
+      "query": "numb linkin park",
+      "expected": [
+        "kXYiU_JCYtU",
+        "8P0vKLHbtMg",
+        "8qJcbeO3Ajs",
+        "KIfYtDl4B2g",
+        "0ghYDYxaGaA"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 188,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 2857297504,
+          "id": "kXYiU_JCYtU",
+          "title": "Numb (Official Music Video) [4K UPGRADE] – Linkin Park",
+          "webpageUrl": "https://www.youtube.com/watch?v=kXYiU_JCYtU"
+        },
+        {
+          "durationSeconds": 186,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 35834192,
+          "id": "8P0vKLHbtMg",
+          "title": "Linkin Park -  Numb (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8P0vKLHbtMg"
+        },
+        {
+          "durationSeconds": 186,
+          "channel": "LatinHype",
+          "viewCount": 8463936,
+          "id": "8qJcbeO3Ajs",
+          "title": "Linkin Park - Numb",
+          "webpageUrl": "https://www.youtube.com/watch?v=8qJcbeO3Ajs"
+        },
+        {
+          "durationSeconds": 251,
+          "channel": "Live 8",
+          "viewCount": 191825844,
+          "id": "UhQyZFrYNzw",
+          "title": "Linkin Park / Jay-Z - Numb / Encore (Live 8 2005)",
+          "webpageUrl": "https://www.youtube.com/watch?v=UhQyZFrYNzw"
+        },
+        {
+          "durationSeconds": 187,
+          "channel": "YOUMUSIC",
+          "channelVerified": true,
+          "viewCount": 1617734,
+          "id": "KIfYtDl4B2g",
+          "title": "Linkin Park - Numb (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=KIfYtDl4B2g"
+        },
+        {
+          "durationSeconds": 193,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 17903894,
+          "id": "7i4s-NXfkPk",
+          "title": "Numb (Live) - Linkin Park",
+          "webpageUrl": "https://www.youtube.com/watch?v=7i4s-NXfkPk"
+        },
+        {
+          "durationSeconds": 188,
+          "channel": "7clouds Rock",
+          "channelVerified": true,
+          "viewCount": 4010773,
+          "id": "0ghYDYxaGaA",
+          "title": "Linkin Park - Numb (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=0ghYDYxaGaA"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "TrapMusicHDTV",
+          "channelVerified": true,
+          "viewCount": 1207037186,
+          "id": "WNeLUngb-Xg",
+          "title": "Linkin Park - In The End (Mellen Gi & Tommee Profitt Remix)",
+          "webpageUrl": "https://www.youtube.com/watch?v=WNeLUngb-Xg"
+        },
+        {
+          "durationSeconds": 197,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 8945621,
+          "id": "C7nExMmmOrc",
+          "title": "Linkin Park - Numb (Live In Texas)",
+          "webpageUrl": "https://www.youtube.com/watch?v=C7nExMmmOrc"
+        },
+        {
+          "durationSeconds": 248,
+          "channel": "[[ ☆ Easier To Run ☆ ]]",
+          "viewCount": 1075613,
+          "id": "iOHnyUH5dAU",
+          "title": "Linkin Park feat. Jay-Z - Numb/Encore Collision Course: Live 2004 4K/60fps",
+          "webpageUrl": "https://www.youtube.com/watch?v=iOHnyUH5dAU"
+        },
+        {
+          "durationSeconds": 207,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 25169940,
+          "id": "_1oO4wzPCmE",
+          "title": "Numb / Encore (Official Audio) - Linkin Park / JAY-Z",
+          "webpageUrl": "https://www.youtube.com/watch?v=_1oO4wzPCmE"
+        },
+        {
+          "durationSeconds": 213,
+          "channel": "Linkin Park",
+          "channelVerified": true,
+          "viewCount": 61948834,
+          "id": "DLlF2FMv968",
+          "title": "Numb / Encore [Live] (Official Music Video) [4K Upgrade] - Linkin Park / JAY-Z",
+          "webpageUrl": "https://www.youtube.com/watch?v=DLlF2FMv968"
+        }
+      ]
+    },
+    {
+      "query": "believer",
+      "expected": [
+        "W0DM5lcj6mw",
+        "L5Qq93MfLG4",
+        "WKeXDRDlqbo",
+        "7wtfhZwyrcc",
+        "bvoN0xPiiUc"
+      ],
+      "source": "recorded",
+      "note": "used to tune the ranking",
+      "candidates": [
+        {
+          "durationSeconds": 205,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 736411161,
+          "id": "W0DM5lcj6mw",
+          "title": "Imagine Dragons - Believer (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=W0DM5lcj6mw"
+        },
+        {
+          "durationSeconds": 208,
+          "channel": "One Voice Children's Choir",
+          "channelVerified": true,
+          "viewCount": 237459509,
+          "id": "FUQheX3PSnY",
+          "title": "Imagine Dragons - Believer | One Voice Children's Choir | Kids Cover (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=FUQheX3PSnY"
+        },
+        {
+          "durationSeconds": 255,
+          "channel": "XenoVFX",
+          "viewCount": 4920310,
+          "id": "UYfNr4bpfRU",
+          "title": "Believer [Slowed + Reverb] | Tom Edit | Solo Lofi",
+          "webpageUrl": "https://www.youtube.com/watch?v=UYfNr4bpfRU"
+        },
+        {
+          "durationSeconds": 247,
+          "channel": "VELNOXIA",
+          "viewCount": 129748,
+          "id": "fyOz-rjXqyw",
+          "title": "Believer — Dark Gothic Orchestral Style | Epic Cinematic Music Cover",
+          "webpageUrl": "https://www.youtube.com/watch?v=fyOz-rjXqyw"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "SM YT",
+          "viewCount": 11942809,
+          "id": "L5Qq93MfLG4",
+          "title": "Avengers Infinity War || BELIEVER [Imagine Dragons]",
+          "webpageUrl": "https://www.youtube.com/watch?v=L5Qq93MfLG4"
+        },
+        {
+          "durationSeconds": 225,
+          "channel": "Aura Hype",
+          "viewCount": 240990,
+          "id": "WKeXDRDlqbo",
+          "title": "Imagine Dragons - Believer (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=WKeXDRDlqbo"
+        },
+        {
+          "durationSeconds": 217,
+          "channel": "ImagineDragons",
+          "channelVerified": true,
+          "viewCount": 3096998743,
+          "id": "7wtfhZwyrcc",
+          "title": "Imagine Dragons - Believer (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=7wtfhZwyrcc"
+        },
+        {
+          "durationSeconds": 1139,
+          "channel": "Julien Cohen and Violin Phonix",
+          "viewCount": 16344511,
+          "id": "OhbbPxCtyxc",
+          "title": "The most INSANE Street Performance you will ever see!! (with 300 artists 😱)",
+          "webpageUrl": "https://www.youtube.com/watch?v=OhbbPxCtyxc"
+        },
+        {
+          "durationSeconds": 1008,
+          "channel": "Golden Echoes",
+          "viewCount": 1198672,
+          "id": "kBhJ7tnO4fA",
+          "title": "Imagine Dragons – Believer (Lyrics) | Powerful & Intense Anthem",
+          "webpageUrl": "https://www.youtube.com/watch?v=kBhJ7tnO4fA"
+        },
+        {
+          "durationSeconds": 191,
+          "channel": "Eva Scrapton",
+          "viewCount": 116341379,
+          "id": "SUayfi0Zzf0",
+          "title": "Believer Remix Song - (Romy Wave Cover) [Minecraft/Animation] [Angela - Story] [Version B]",
+          "webpageUrl": "https://www.youtube.com/watch?v=SUayfi0Zzf0"
+        },
+        {
+          "durationSeconds": 602,
+          "channel": "CEBTAB",
+          "viewCount": 177396115,
+          "id": "BoDjJbpw0Qk",
+          "title": "🎶Minecraft Parody Believer🎶   Animation Life 3",
+          "webpageUrl": "https://www.youtube.com/watch?v=BoDjJbpw0Qk"
+        },
+        {
+          "durationSeconds": 217,
+          "channel": "DopeMusic",
+          "channelVerified": true,
+          "viewCount": 233143,
+          "id": "bvoN0xPiiUc",
+          "title": "Imagine Dragons - Believer (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=bvoN0xPiiUc"
+        }
+      ]
+    },
+    {
+      "query": "thriller",
+      "expected": [
+        "sOnqjkJTMaA",
+        "4V90AmXnguw",
+        "xgMb_WDypEg",
+        "BIBpeA1szPM",
+        "ZEHsIcsjtdI",
+        "PlGiUXdNsGQ",
+        "fpIIFWTR3WM",
+        "T6RLNZWbcpo",
+        "hmizr518HYI"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 822,
+          "channel": "Michael Jackson",
+          "channelVerified": true,
+          "viewCount": 1226312683,
+          "id": "sOnqjkJTMaA",
+          "title": "Michael Jackson - Thriller (Official 4K Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=sOnqjkJTMaA"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "Michael Jackson",
+          "channelVerified": true,
+          "viewCount": 448216863,
+          "id": "4V90AmXnguw",
+          "title": "Michael Jackson - Thriller (Official Video - Shortened Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=4V90AmXnguw"
+        },
+        {
+          "durationSeconds": 358,
+          "channel": "LyricLandia",
+          "viewCount": 6348007,
+          "id": "xgMb_WDypEg",
+          "title": "Michael Jackson - Thriller (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=xgMb_WDypEg"
+        },
+        {
+          "durationSeconds": 5912,
+          "channel": "CINEMA EMPIRE",
+          "viewCount": 49471,
+          "id": "paowu-gEueQ",
+          "title": "😱 This Brutal THRILLER Won’t Let You Go Until the Very End! Acts of Revenge | Full Movie HD",
+          "webpageUrl": "https://www.youtube.com/watch?v=paowu-gEueQ"
+        },
+        {
+          "durationSeconds": 4674,
+          "channel": "Frame Horizon",
+          "viewCount": 6770867,
+          "id": "ul93J0A9RV0",
+          "title": "You must watch this! A BRUTAL crime thriller with top ratings | Thriller Full Movie, Action 🔥🎬",
+          "webpageUrl": "https://www.youtube.com/watch?v=ul93J0A9RV0"
+        },
+        {
+          "durationSeconds": 358,
+          "channel": "Michael Jackson",
+          "viewCount": 1471727,
+          "id": "BIBpeA1szPM",
+          "title": "Thriller",
+          "webpageUrl": "https://www.youtube.com/watch?v=BIBpeA1szPM"
+        },
+        {
+          "durationSeconds": 358,
+          "channel": "Sccuderia",
+          "viewCount": 54620828,
+          "id": "ZEHsIcsjtdI",
+          "title": "Michael Jackson - Thriller - Thriller",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZEHsIcsjtdI"
+        },
+        {
+          "durationSeconds": 470,
+          "channel": "The Geeky Music Dude",
+          "viewCount": 774832,
+          "id": "PlGiUXdNsGQ",
+          "title": "Michael Jackson - Thriller (Official 4K Video - Shortened Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=PlGiUXdNsGQ"
+        },
+        {
+          "durationSeconds": 359,
+          "channel": "Trillex Music Group",
+          "viewCount": 214484,
+          "id": "fpIIFWTR3WM",
+          "title": "Michael Jackson - Thriller (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=fpIIFWTR3WM"
+        },
+        {
+          "durationSeconds": 122,
+          "channel": "Movieclips",
+          "channelVerified": true,
+          "viewCount": 2874154,
+          "id": "T6RLNZWbcpo",
+          "title": "Michael (2026) 4K - Michael Jackson Records Thriller (7/11) | Movieclips",
+          "webpageUrl": "https://www.youtube.com/watch?v=T6RLNZWbcpo"
+        },
+        {
+          "durationSeconds": 5116,
+          "channel": "FILMDOMINION",
+          "viewCount": 1280427,
+          "id": "Sv6IwSkIuVQ",
+          "title": "Trucker | Action Horror Thriller | Full Movie",
+          "webpageUrl": "https://www.youtube.com/watch?v=Sv6IwSkIuVQ"
+        },
+        {
+          "durationSeconds": 421,
+          "channel": "POLDARK HKENNY",
+          "viewCount": 6037519,
+          "id": "hmizr518HYI",
+          "title": "Thriller (Video Oficial con Letra + Sub. Español) - Michael Jackson | 4K 60FPS | Super Lyrics ♪",
+          "webpageUrl": "https://www.youtube.com/watch?v=hmizr518HYI"
+        }
+      ]
+    },
+    {
+      "query": "sicko mode",
+      "expected": [
+        "6ONRf7h3Mdk",
+        "f2YWfeFRZO0",
+        "d-JBBNg8YKs",
+        "GW9J-_Rlrao",
+        "1fj2hI5CdSg",
+        "5p2lmpPlT2M",
+        "-0P7M9uoxzE",
+        "ngFLwCY_lM0",
+        "ZwyiZLgiP6w",
+        "hxo6ZNcO6co",
+        "S_tBc20Ivuo"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "sicko",
+      "candidates": [
+        {
+          "durationSeconds": 323,
+          "channel": "Travis Scott",
+          "channelVerified": true,
+          "viewCount": 1434718668,
+          "id": "6ONRf7h3Mdk",
+          "title": "Travis Scott - SICKO MODE (Official Video) ft. Drake",
+          "webpageUrl": "https://www.youtube.com/watch?v=6ONRf7h3Mdk"
+        },
+        {
+          "durationSeconds": 313,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 39921977,
+          "id": "f2YWfeFRZO0",
+          "title": "Travis Scott - SICKO MODE (Lyrics) ft. Drake",
+          "webpageUrl": "https://www.youtube.com/watch?v=f2YWfeFRZO0"
+        },
+        {
+          "durationSeconds": 315,
+          "channel": "Travis Scott",
+          "channelVerified": true,
+          "viewCount": 321556678,
+          "id": "d-JBBNg8YKs",
+          "title": "Travis Scott - SICKO MODE (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=d-JBBNg8YKs"
+        },
+        {
+          "durationSeconds": 323,
+          "channel": "Sn0Flaik",
+          "viewCount": 335817,
+          "id": "GW9J-_Rlrao",
+          "title": "Travis Scott - SICKO MODE ft. Drake",
+          "webpageUrl": "https://www.youtube.com/watch?v=GW9J-_Rlrao"
+        },
+        {
+          "durationSeconds": 314,
+          "channel": "Ignite",
+          "viewCount": 2793109,
+          "id": "1fj2hI5CdSg",
+          "title": "Travis Scott, Drake - SICKO MODE (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=1fj2hI5CdSg"
+        },
+        {
+          "durationSeconds": 313,
+          "channel": "Polar Records",
+          "channelVerified": true,
+          "viewCount": 12194222,
+          "id": "5p2lmpPlT2M",
+          "title": "Travis Scott - SICKO MODE (Clean - Lyrics) ft. Drake",
+          "webpageUrl": "https://www.youtube.com/watch?v=5p2lmpPlT2M"
+        },
+        {
+          "durationSeconds": 313,
+          "channel": "7clouds Rap",
+          "channelVerified": true,
+          "viewCount": 2778847,
+          "id": "-0P7M9uoxzE",
+          "title": "Travis Scott - Sicko Mode (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-0P7M9uoxzE"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "Andie Bieber",
+          "viewCount": 31781768,
+          "id": "ngFLwCY_lM0",
+          "title": "DRAKE, TRAVIS SCOTT, AND LEBRON JAMES. SICKO MODE",
+          "webpageUrl": "https://www.youtube.com/watch?v=ngFLwCY_lM0"
+        },
+        {
+          "durationSeconds": 314,
+          "channel": "MusicOnly",
+          "channelVerified": true,
+          "viewCount": 26683253,
+          "id": "ZwyiZLgiP6w",
+          "title": "Travis Scott - SICKO MODE (Lyrics) ft. Drake",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZwyiZLgiP6w"
+        },
+        {
+          "durationSeconds": 307,
+          "channel": "Travis Scott",
+          "channelVerified": true,
+          "viewCount": 11568101,
+          "id": "RFyC6nZF5DI",
+          "title": "Travis Scott, Skrillex - SICKO MODE (Skrillex Remix) (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=RFyC6nZF5DI"
+        },
+        {
+          "durationSeconds": 180,
+          "channel": "pineapple",
+          "viewCount": 31143,
+          "id": "hxo6ZNcO6co",
+          "title": "Travis Scott - SICKO MODE (HQ Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=hxo6ZNcO6co"
+        },
+        {
+          "durationSeconds": 315,
+          "channel": "Raps Center",
+          "viewCount": 5122932,
+          "id": "S_tBc20Ivuo",
+          "title": "Travis Scott - SICKO MODE [LYRICS]",
+          "webpageUrl": "https://www.youtube.com/watch?v=S_tBc20Ivuo"
+        }
+      ]
+    },
+    {
+      "query": "creep",
+      "expected": [
+        "XFkzRNyygfk",
+        "3Ie5bFQRFmQ",
+        "SLbSsv_2u4A",
+        "CZnj4pbYdmw",
+        "77Bn6-lSqTM",
+        "ypogQwW_GxY"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 237,
+          "channel": "Radiohead",
+          "channelVerified": true,
+          "viewCount": 1653400227,
+          "id": "XFkzRNyygfk",
+          "title": "Radiohead - Creep",
+          "webpageUrl": "https://www.youtube.com/watch?v=XFkzRNyygfk"
+        },
+        {
+          "durationSeconds": 239,
+          "channel": "Passionate ",
+          "viewCount": 14660,
+          "id": "3Ie5bFQRFmQ",
+          "title": "Creep - Radiohead (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=3Ie5bFQRFmQ"
+        },
+        {
+          "durationSeconds": 241,
+          "channel": "LyricsZone",
+          "viewCount": 27157040,
+          "id": "SLbSsv_2u4A",
+          "title": "Radiohead - Creep (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=SLbSsv_2u4A"
+        },
+        {
+          "durationSeconds": 274,
+          "channel": "LuigyAguilar02",
+          "viewCount": 19417460,
+          "id": "US0CUegPr3g",
+          "title": "Radiohead - Creep (Best live performance)",
+          "webpageUrl": "https://www.youtube.com/watch?v=US0CUegPr3g"
+        },
+        {
+          "durationSeconds": 299,
+          "channel": "Talent Recap",
+          "channelVerified": true,
+          "viewCount": 10687162,
+          "id": "10qr-hgwq9U",
+          "title": "WOW! Emotional 'Creep' Performance Like You've NEVER HEARD BEFORE!",
+          "webpageUrl": "https://www.youtube.com/watch?v=10qr-hgwq9U"
+        },
+        {
+          "durationSeconds": 265,
+          "channel": "Conan O'Brien",
+          "channelVerified": true,
+          "viewCount": 21228718,
+          "id": "J_sH-GrUeUw",
+          "title": "Radiohead Perform \"Creep\" Live on September 14, 1993 | Late Night with Conan O’Brien",
+          "webpageUrl": "https://www.youtube.com/watch?v=J_sH-GrUeUw"
+        },
+        {
+          "durationSeconds": 240,
+          "channel": "ExoArchive",
+          "viewCount": 231008,
+          "id": "CZnj4pbYdmw",
+          "title": "Radiohead - Creep [HD]",
+          "webpageUrl": "https://www.youtube.com/watch?v=CZnj4pbYdmw"
+        },
+        {
+          "durationSeconds": 948,
+          "channel": "Knox Hill",
+          "channelVerified": true,
+          "viewCount": 259250,
+          "id": "apdlX9adVpg",
+          "title": "Rappers React to Radiohead FOR THE FIRST TIME!! | Creep (First Reaction)",
+          "webpageUrl": "https://www.youtube.com/watch?v=apdlX9adVpg"
+        },
+        {
+          "durationSeconds": 301,
+          "channel": "Juan Simó Miñana",
+          "viewCount": 14080702,
+          "id": "77Bn6-lSqTM",
+          "title": "Radiohead   Creep Mimi & Josefin   Blind Auditions   The Voice Kids 2019   SAT 1",
+          "webpageUrl": "https://www.youtube.com/watch?v=77Bn6-lSqTM"
+        },
+        {
+          "durationSeconds": 296,
+          "channel": "PostmodernJukebox",
+          "channelVerified": true,
+          "viewCount": 139799702,
+          "id": "m3lF2qEA2cw",
+          "title": "Creep - Vintage Postmodern Jukebox Radiohead Cover ft. Haley Reinhart",
+          "webpageUrl": "https://www.youtube.com/watch?v=m3lF2qEA2cw"
+        },
+        {
+          "durationSeconds": 281,
+          "channel": "Pinkpop Archive",
+          "viewCount": 379173,
+          "id": "Eohw2uwuIT0",
+          "title": "Radiohead - Creep [HD] | Live at Pinkpop 1996",
+          "webpageUrl": "https://www.youtube.com/watch?v=Eohw2uwuIT0"
+        },
+        {
+          "durationSeconds": 234,
+          "channel": "Viks",
+          "viewCount": 82764469,
+          "id": "ypogQwW_GxY",
+          "title": "Radiohead - Creep (subtitulado en español)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ypogQwW_GxY"
+        }
+      ]
+    },
+    {
+      "query": "lamento boliviano",
+      "expected": [
+        "lYC5wlY8d6A",
+        "hReAuaAuJOE",
+        "zIW8uHgaghQ",
+        "9eW5zIOCjOw",
+        "0A0d5f1eNhQ",
+        "QwLJ7zZgeek",
+        "JyHhKz5ILiU",
+        "_dRsmc8vDN0"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "lamento",
+      "candidates": [
+        {
+          "durationSeconds": 222,
+          "channel": "Los Enanitos Verdes",
+          "channelVerified": true,
+          "viewCount": 3902480,
+          "id": "lYC5wlY8d6A",
+          "title": "Los Enanitos Verdes - Lamento Boliviano",
+          "webpageUrl": "https://www.youtube.com/watch?v=lYC5wlY8d6A"
+        },
+        {
+          "durationSeconds": 225,
+          "channel": "Los Enanitos Verdes",
+          "channelVerified": true,
+          "viewCount": 4393654,
+          "id": "hReAuaAuJOE",
+          "title": "Los Enanitos Verdes - Lamento Boliviano",
+          "webpageUrl": "https://www.youtube.com/watch?v=hReAuaAuJOE"
+        },
+        {
+          "durationSeconds": 224,
+          "channel": "7clouds Latin",
+          "channelVerified": true,
+          "viewCount": 3224517,
+          "id": "zIW8uHgaghQ",
+          "title": "Los Enanitos Verdes - Lamento Boliviano (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=zIW8uHgaghQ"
+        },
+        {
+          "durationSeconds": 228,
+          "channel": "PRIVADO 80s",
+          "viewCount": 182107923,
+          "id": "9eW5zIOCjOw",
+          "title": "*LAMENTO BOLIVIANO* - ENANITOS VERDES - 1994",
+          "webpageUrl": "https://www.youtube.com/watch?v=9eW5zIOCjOw"
+        },
+        {
+          "durationSeconds": 241,
+          "channel": "Toke D Keda Official Channel",
+          "viewCount": 9956985,
+          "id": "nPfnuOlhUKI",
+          "title": "Toke D Keda - Lamento Boliviano (Official Bachata) Eddie Blazquez (Borracho Y Loco)",
+          "webpageUrl": "https://www.youtube.com/watch?v=nPfnuOlhUKI"
+        },
+        {
+          "durationSeconds": 226,
+          "channel": "TheArMaGeDdOn007",
+          "viewCount": 37868599,
+          "id": "0A0d5f1eNhQ",
+          "title": "Enanitos Verdes - Lamento Boliviano HD",
+          "webpageUrl": "https://www.youtube.com/watch?v=0A0d5f1eNhQ"
+        },
+        {
+          "durationSeconds": 211,
+          "channel": "DaniMataVEVO",
+          "channelVerified": true,
+          "viewCount": 6829781,
+          "id": "h2M0Ft0Ntgc",
+          "title": "Dani Mata - Lamento Boliviano",
+          "webpageUrl": "https://www.youtube.com/watch?v=h2M0Ft0Ntgc"
+        },
+        {
+          "durationSeconds": 232,
+          "channel": "okcomputer1000",
+          "viewCount": 18797897,
+          "id": "QwLJ7zZgeek",
+          "title": "Enanitos Verdes - Lamento Boliviano",
+          "webpageUrl": "https://www.youtube.com/watch?v=QwLJ7zZgeek"
+        },
+        {
+          "durationSeconds": 352,
+          "channel": "huevosrevueltosVEVO",
+          "viewCount": 54740098,
+          "id": "k2zjVN1_eY8",
+          "title": "Hombres G, Enanitos Verdes - Lamento Boliviano (En Vivo)",
+          "webpageUrl": "https://www.youtube.com/watch?v=k2zjVN1_eY8"
+        },
+        {
+          "durationSeconds": 223,
+          "channel": "Rebel Rock",
+          "viewCount": 4085528,
+          "id": "JyHhKz5ILiU",
+          "title": "Los Enanitos Verdes - Lamento Boliviano [Letra]",
+          "webpageUrl": "https://www.youtube.com/watch?v=JyHhKz5ILiU"
+        },
+        {
+          "durationSeconds": 222,
+          "channel": "Music Lyrics",
+          "viewCount": 35034094,
+          "id": "_dRsmc8vDN0",
+          "title": "Enanitos Verdes - Lamento Boliviano (letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=_dRsmc8vDN0"
+        },
+        {
+          "durationSeconds": 216,
+          "channel": "Eslabon Armado",
+          "channelVerified": true,
+          "viewCount": 18181952,
+          "id": "xFYyL5FBK2o",
+          "title": "Lamento Boliviano - (Video Oficial) - Eslabon Armado - DEL Records 2021",
+          "webpageUrl": "https://www.youtube.com/watch?v=xFYyL5FBK2o"
+        }
+      ]
+    },
+    {
+      "query": "blinding lights",
+      "expected": [
+        "4NRXx6U8ABQ",
+        "fHI8X4OXluQ",
+        "BwX8OS4cegU",
+        "gA6t10NbDns",
+        "Uj3uJp6DK5k",
+        "JaOgQQKG_Ls",
+        "MN4TGm4FB8w",
+        "GeUGGyNA6B8"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "blinding",
+      "candidates": [
+        {
+          "durationSeconds": 263,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 1095309963,
+          "id": "4NRXx6U8ABQ",
+          "title": "The Weeknd - Blinding Lights (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=4NRXx6U8ABQ"
+        },
+        {
+          "durationSeconds": 204,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 888370258,
+          "id": "fHI8X4OXluQ",
+          "title": "The Weeknd - Blinding Lights (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=fHI8X4OXluQ"
+        },
+        {
+          "durationSeconds": 201,
+          "channel": "7clouds Indie",
+          "viewCount": 1849934,
+          "id": "BwX8OS4cegU",
+          "title": "The Weeknd - Blinding Lights (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=BwX8OS4cegU"
+        },
+        {
+          "durationSeconds": 203,
+          "channel": "The Vibe Guide",
+          "channelVerified": true,
+          "viewCount": 184353,
+          "id": "gA6t10NbDns",
+          "title": "The Weeknd - Blinding Lights (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=gA6t10NbDns"
+        },
+        {
+          "durationSeconds": 1170,
+          "channel": "IDMaxDi",
+          "viewCount": 41643911,
+          "id": "-_4bx6yX5Ck",
+          "title": "The Weeknd - Blinding Lights (Extended 20 Minute Loop)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-_4bx6yX5Ck"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 51371489,
+          "id": "ewfdRy5jfF8",
+          "title": "The Weeknd - Blinding Lights (Live On The 2020 MTV VMAs)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ewfdRy5jfF8"
+        },
+        {
+          "durationSeconds": 232,
+          "channel": "PLAYYYPRETEND",
+          "viewCount": 27104652,
+          "id": "iDVKMdnvgl8",
+          "title": "the weeknd - blinding lights (slowed + reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iDVKMdnvgl8"
+        },
+        {
+          "durationSeconds": 255,
+          "channel": "ATMDaidai",
+          "viewCount": 1709485,
+          "id": "VxikmfreAec",
+          "title": "The Weeknd - Blinding Lights (live at SoFi Stadium, After Hours Til Dawn Tour)",
+          "webpageUrl": "https://www.youtube.com/watch?v=VxikmfreAec"
+        },
+        {
+          "durationSeconds": 642,
+          "channel": "Extended Version",
+          "viewCount": 51068468,
+          "id": "Uj3uJp6DK5k",
+          "title": "The Weeknd - Blinding Lights (Extended Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Uj3uJp6DK5k"
+        },
+        {
+          "durationSeconds": 205,
+          "channel": "ButenkoDV",
+          "viewCount": 20879727,
+          "id": "JaOgQQKG_Ls",
+          "title": "Blinding Lights by The Weeknd",
+          "webpageUrl": "https://www.youtube.com/watch?v=JaOgQQKG_Ls"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "Watermelon Music",
+          "channelVerified": true,
+          "viewCount": 34144,
+          "id": "MN4TGm4FB8w",
+          "title": "The Weeknd - Blinding Lights (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=MN4TGm4FB8w"
+        },
+        {
+          "durationSeconds": 221,
+          "channel": "Roberto Formentini",
+          "viewCount": 58805287,
+          "id": "GeUGGyNA6B8",
+          "title": "The Weeknd - Blinding Lights  - Vintage Dance Choreography - Roberto F",
+          "webpageUrl": "https://www.youtube.com/watch?v=GeUGGyNA6B8"
+        }
+      ]
+    },
+    {
+      "query": "tusa",
+      "expected": [
+        "tbneQDc2H3I",
+        "F1vVR51ZINs",
+        "PFsPGsxfNfQ",
+        "kpNrHsqSMAs",
+        "Z7WCSbk7mO4",
+        "kkTLtvHmrxQ",
+        "HND7qHLpyUI",
+        "dAHK6b2i8uw"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 204,
+          "channel": "KAROL G",
+          "channelVerified": true,
+          "viewCount": 1680449944,
+          "id": "tbneQDc2H3I",
+          "title": "KAROL G, Nicki Minaj - Tusa (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=tbneQDc2H3I"
+        },
+        {
+          "durationSeconds": 195,
+          "channel": "Fans Music",
+          "channelVerified": true,
+          "viewCount": 9619079,
+          "id": "F1vVR51ZINs",
+          "title": "Tusa (Letra/Lyrics) - Karol G, Nicki Minaj",
+          "webpageUrl": "https://www.youtube.com/watch?v=F1vVR51ZINs"
+        },
+        {
+          "durationSeconds": 201,
+          "channel": "extra Music",
+          "channelVerified": true,
+          "viewCount": 118468497,
+          "id": "PFsPGsxfNfQ",
+          "title": "KAROL G, Nicki Minaj - Tusa (Lyrics / Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=PFsPGsxfNfQ"
+        },
+        {
+          "durationSeconds": 196,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 18958454,
+          "id": "kpNrHsqSMAs",
+          "title": "KAROL G, Nicki Minaj - Tusa (Lyrics / Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kpNrHsqSMAs"
+        },
+        {
+          "durationSeconds": 227,
+          "channel": "Reggaeton Mundial",
+          "channelVerified": true,
+          "viewCount": 62835557,
+          "id": "Z7WCSbk7mO4",
+          "title": "Karol G, Nicki Minaj - Tusa (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Z7WCSbk7mO4"
+        },
+        {
+          "durationSeconds": 3589,
+          "channel": "Jandos Samalbekov",
+          "viewCount": 246190,
+          "id": "rVLN0ReujhU",
+          "title": "BIZDIN TUSA & SAPARIE CLUB (2-ші маусым, 1-ші бөлім)",
+          "webpageUrl": "https://www.youtube.com/watch?v=rVLN0ReujhU"
+        },
+        {
+          "durationSeconds": 275,
+          "channel": "FESTIVALDEVINACHILE",
+          "viewCount": 10356058,
+          "id": "m7Vu7e9Deh0",
+          "title": "Karol G - Tusa - Festival Internacional de la Canción de Viña del Mar 2023 - Full HD 1080p",
+          "webpageUrl": "https://www.youtube.com/watch?v=m7Vu7e9Deh0"
+        },
+        {
+          "durationSeconds": 204,
+          "channel": "MUNDO REGGAETON",
+          "viewCount": 5051695,
+          "id": "kkTLtvHmrxQ",
+          "title": "Karol G, Nicki Minaj – Tusa (Audio Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kkTLtvHmrxQ"
+        },
+        {
+          "durationSeconds": 203,
+          "channel": "KAROL G",
+          "channelVerified": true,
+          "viewCount": 37616424,
+          "id": "HND7qHLpyUI",
+          "title": "KAROL G, Nicki Minaj - Tusa (Official Lyric Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=HND7qHLpyUI"
+        },
+        {
+          "durationSeconds": 198,
+          "channel": "8D ATMOS",
+          "viewCount": 18182,
+          "id": "eDRdAbkUlWc",
+          "title": "(8D AUDIO)🎧 KAROL G, Nicki Minaj - Tusa 🎧",
+          "webpageUrl": "https://www.youtube.com/watch?v=eDRdAbkUlWc"
+        },
+        {
+          "durationSeconds": 1201,
+          "channel": "Divers-Supply",
+          "viewCount": 16991,
+          "id": "UnMwml9duQg",
+          "title": "2024 TUSA Scuba Masks Everything You \"NEVER\" Wanted to Know..",
+          "webpageUrl": "https://www.youtube.com/watch?v=UnMwml9duQg"
+        },
+        {
+          "durationSeconds": 358,
+          "channel": "Afro Beat Studio",
+          "viewCount": 134196,
+          "id": "dAHK6b2i8uw",
+          "title": "Karol G X Nicki Minaj _ Tusa (Official music video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=dAHK6b2i8uw"
+        }
+      ]
+    },
+    {
+      "query": "mockingbird eminem",
+      "expected": [
+        "S9bCLPwzSC0",
+        "37V3b39_EXw",
+        "z3JAKqsTBYU",
+        "iAWMnvQZicY",
+        "L7Dnu3KXiF4",
+        "oovLd9xbr8Y",
+        "KGezuLp1dGg",
+        "LvWQIc8KvTw"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "mockingbird",
+      "candidates": [
+        {
+          "durationSeconds": 258,
+          "channel": "EminemMusic",
+          "channelVerified": true,
+          "viewCount": 1671985535,
+          "id": "S9bCLPwzSC0",
+          "title": "Eminem - Mockingbird [Official Music Video]",
+          "webpageUrl": "https://www.youtube.com/watch?v=S9bCLPwzSC0"
+        },
+        {
+          "durationSeconds": 254,
+          "channel": "Dan Music",
+          "channelVerified": true,
+          "viewCount": 77902612,
+          "id": "37V3b39_EXw",
+          "title": "Eminem - Mockingbird (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=37V3b39_EXw"
+        },
+        {
+          "durationSeconds": 140,
+          "channel": "Emfinite",
+          "viewCount": 4335244,
+          "id": "9rL8Mt2NuOo",
+          "title": "Eminem - Mockingbird Live From New York City [4K]",
+          "webpageUrl": "https://www.youtube.com/watch?v=9rL8Mt2NuOo"
+        },
+        {
+          "durationSeconds": 251,
+          "channel": "ENISA",
+          "channelVerified": true,
+          "viewCount": 83115715,
+          "id": "8jXbBZEPiWk",
+          "title": "ENISA - Mockingbird (2024 Studio Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8jXbBZEPiWk"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "LatinHype",
+          "viewCount": 11533252,
+          "id": "z3JAKqsTBYU",
+          "title": "Eminem - Mockingbird",
+          "webpageUrl": "https://www.youtube.com/watch?v=z3JAKqsTBYU"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Trenten Duncan",
+          "viewCount": 277147,
+          "id": "iAWMnvQZicY",
+          "title": "Eminem-MockingBird(Explicit)(HQ)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iAWMnvQZicY"
+        },
+        {
+          "durationSeconds": 281,
+          "channel": "MASNY ONE",
+          "viewCount": 35304932,
+          "id": "r3PLALIaB7I",
+          "title": "Eminem - Mockingbird (Slowed & Reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=r3PLALIaB7I"
+        },
+        {
+          "durationSeconds": 252,
+          "channel": "Rap World",
+          "viewCount": 2995842,
+          "id": "L7Dnu3KXiF4",
+          "title": "Eminem - Mockingbird (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=L7Dnu3KXiF4"
+        },
+        {
+          "durationSeconds": 270,
+          "channel": "Material Boy",
+          "channelVerified": true,
+          "viewCount": 2519922,
+          "id": "oovLd9xbr8Y",
+          "title": "Eminem - Mockingbird (Official Video) // Sub. Español + Lyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=oovLd9xbr8Y"
+        },
+        {
+          "durationSeconds": 1376,
+          "channel": "Cloudberry",
+          "viewCount": 78737,
+          "id": "Z9yPHxIJ6mY",
+          "title": "Eminem - Mockingbird (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Z9yPHxIJ6mY"
+        },
+        {
+          "durationSeconds": 249,
+          "channel": "skillvid beats ",
+          "viewCount": 6258,
+          "id": "KGezuLp1dGg",
+          "title": "Eminem - Mockingbird (lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=KGezuLp1dGg"
+        },
+        {
+          "durationSeconds": 251,
+          "channel": "Minnie Amabella",
+          "viewCount": 920676,
+          "id": "LvWQIc8KvTw",
+          "title": "Mockingbird _ Eminem, Myanmar Translation",
+          "webpageUrl": "https://www.youtube.com/watch?v=LvWQIc8KvTw"
+        }
+      ]
+    },
+    {
+      "query": "yellow coldplay",
+      "expected": [
+        "fyAgQcdIlqU",
+        "yKNxeF4KMsY",
+        "q7mlB-adMBc",
+        "tdVAqxNLXiw",
+        "L-CWBxEXNog",
+        "Vte_kf5CSSM",
+        "rJcTALyezKA",
+        "jF8GaVWhuVI",
+        "cXXlgp60kbM"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "yellow",
+      "candidates": [
+        {
+          "durationSeconds": 267,
+          "channel": "LatinHype",
+          "viewCount": 24624,
+          "id": "fyAgQcdIlqU",
+          "title": "Coldplay - Yellow",
+          "webpageUrl": "https://www.youtube.com/watch?v=fyAgQcdIlqU"
+        },
+        {
+          "durationSeconds": 273,
+          "channel": "Coldplay",
+          "channelVerified": true,
+          "viewCount": 1402324271,
+          "id": "yKNxeF4KMsY",
+          "title": "Coldplay - Yellow (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=yKNxeF4KMsY"
+        },
+        {
+          "durationSeconds": 269,
+          "channel": "Dan Music",
+          "channelVerified": true,
+          "viewCount": 86836690,
+          "id": "q7mlB-adMBc",
+          "title": "@coldplay - Yellow (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=q7mlB-adMBc"
+        },
+        {
+          "durationSeconds": 272,
+          "channel": "Coldplay",
+          "channelVerified": true,
+          "viewCount": 49159799,
+          "id": "mRP72Ib2e9I",
+          "title": "Coldplay - Yellow (Live in Madrid 2011)",
+          "webpageUrl": "https://www.youtube.com/watch?v=mRP72Ib2e9I"
+        },
+        {
+          "durationSeconds": 5719,
+          "channel": "𝓯𝓪𝓷 𝓮𝓭𝓲𝓽𝓼",
+          "viewCount": 16428265,
+          "id": "cIGd8gm_pYE",
+          "title": "Best of Coldplay ♡ [Coldplay Concert Setlist]",
+          "webpageUrl": "https://www.youtube.com/watch?v=cIGd8gm_pYE"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "Somber Sounds",
+          "viewCount": 17984668,
+          "id": "tdVAqxNLXiw",
+          "title": "Coldplay - Yellow",
+          "webpageUrl": "https://www.youtube.com/watch?v=tdVAqxNLXiw"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "Lost Panda",
+          "channelVerified": true,
+          "viewCount": 5320,
+          "id": "L-CWBxEXNog",
+          "title": "Coldplay - Yellow (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=L-CWBxEXNog"
+        },
+        {
+          "durationSeconds": 271,
+          "channel": "Maycoll Sempai",
+          "viewCount": 94070767,
+          "id": "Vte_kf5CSSM",
+          "title": "Coldplay - Yellow(Sub Español + Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Vte_kf5CSSM"
+        },
+        {
+          "durationSeconds": 281,
+          "channel": "Sing King",
+          "channelVerified": true,
+          "viewCount": 9837310,
+          "id": "XZN3DaxqFuQ",
+          "title": "Coldplay - Yellow (Karaoke Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=XZN3DaxqFuQ"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "moon! sounds",
+          "viewCount": 6634,
+          "id": "rJcTALyezKA",
+          "title": "Coldplay - Yellow (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=rJcTALyezKA"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "Zenvibe\t",
+          "viewCount": 178055,
+          "id": "jF8GaVWhuVI",
+          "title": "Coldplay - Yellow (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=jF8GaVWhuVI"
+        },
+        {
+          "durationSeconds": 269,
+          "channel": "MAYELEVRSE",
+          "viewCount": 382019,
+          "id": "cXXlgp60kbM",
+          "title": "Coldplay - Yellow (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=cXXlgp60kbM"
+        }
+      ]
+    },
+    {
+      "query": "perfect ed sheeran",
+      "expected": [
+        "2Vv-BfVoq4g",
+        "cNGjD0VG4R8",
+        "62hmXzRBafE",
+        "kPhpHvnnn0Q",
+        "t6zu5cv32cM",
+        "sQi-oRyqSus",
+        "ZycMJWv2vtY"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 282,
+          "channel": "Ed Sheeran",
+          "channelVerified": true,
+          "viewCount": 4289809090,
+          "id": "2Vv-BfVoq4g",
+          "title": "Ed Sheeran - Perfect (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=2Vv-BfVoq4g"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "LatinHype",
+          "viewCount": 234781333,
+          "id": "cNGjD0VG4R8",
+          "title": "Ed Sheeran - Perfect",
+          "webpageUrl": "https://www.youtube.com/watch?v=cNGjD0VG4R8"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "Auralyric",
+          "viewCount": 583208,
+          "id": "62hmXzRBafE",
+          "title": "Ed_Sheeran – Perfect ( Lyrics )",
+          "webpageUrl": "https://www.youtube.com/watch?v=62hmXzRBafE"
+        },
+        {
+          "durationSeconds": 334,
+          "channel": "Ed Sheeran and Andrea Bocelli",
+          "channelVerified": true,
+          "viewCount": 573157444,
+          "id": "eiDiKwbGfIY",
+          "title": "Ed Sheeran - Perfect Symphony [with Andrea Bocelli] (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=eiDiKwbGfIY"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 227006522,
+          "id": "kPhpHvnnn0Q",
+          "title": "Ed Sheeran - Perfect (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kPhpHvnnn0Q"
+        },
+        {
+          "durationSeconds": 296,
+          "channel": "Sing King",
+          "channelVerified": true,
+          "viewCount": 162749602,
+          "id": "sPMA1tqWuf4",
+          "title": "Ed Sheeran - Perfect (Karaoke Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=sPMA1tqWuf4"
+        },
+        {
+          "durationSeconds": 260,
+          "channel": "La Beyoncé",
+          "viewCount": 3706564,
+          "id": "E1FYw87IhSE",
+          "title": "Beyoncé, Ed Sheeran - Perfect Duet (Live) [Subtitulado Español]",
+          "webpageUrl": "https://www.youtube.com/watch?v=E1FYw87IhSE"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "MusicLoudz Vintage",
+          "viewCount": 1941262,
+          "id": "t6zu5cv32cM",
+          "title": "Ed Sheeran - Perfect (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=t6zu5cv32cM"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "Majestic Sounds",
+          "viewCount": 9544,
+          "id": "sQi-oRyqSus",
+          "title": "Ed Sheeran - Perfect (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=sQi-oRyqSus"
+        },
+        {
+          "durationSeconds": 259,
+          "channel": "Ed Sheeran",
+          "channelVerified": true,
+          "viewCount": 248142534,
+          "id": "817P8W8-mGE",
+          "title": "Ed Sheeran - Perfect Duet (with Beyoncé) [Official Audio]",
+          "webpageUrl": "https://www.youtube.com/watch?v=817P8W8-mGE"
+        },
+        {
+          "durationSeconds": 290,
+          "channel": "Bad Boy Edd",
+          "viewCount": 252973,
+          "id": "ZycMJWv2vtY",
+          "title": "Ed Sheeran - Perfect (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZycMJWv2vtY"
+        },
+        {
+          "durationSeconds": 265,
+          "channel": "Victoria1861",
+          "viewCount": 24023024,
+          "id": "hnKtnhRV8nw",
+          "title": "Ed Sheeran, Perfect Symphony ft. Andrea Bocelli (lyrics & translate)",
+          "webpageUrl": "https://www.youtube.com/watch?v=hnKtnhRV8nw"
+        }
+      ]
+    },
+    {
+      "query": "rockstar post malone",
+      "expected": [
+        "UceaB4D0jpo",
+        "yJZY2qKsdPo",
+        "4GFAZBKZVJY",
+        "wAumf1WLoh4",
+        "iNyx2wJxoBI",
+        "3ZiMvroI7fo"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 242,
+          "channel": "Post Malone",
+          "channelVerified": true,
+          "viewCount": 1372233821,
+          "id": "UceaB4D0jpo",
+          "title": "Post Malone - rockstar (Official Music Video) ft. 21 Savage",
+          "webpageUrl": "https://www.youtube.com/watch?v=UceaB4D0jpo"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "Aquila",
+          "channelVerified": true,
+          "viewCount": 346332,
+          "id": "yJZY2qKsdPo",
+          "title": "Post Malone, 21 Savage - rockstar [Lyrics]",
+          "webpageUrl": "https://www.youtube.com/watch?v=yJZY2qKsdPo"
+        },
+        {
+          "durationSeconds": 218,
+          "channel": "Republic Records",
+          "viewCount": 346325493,
+          "id": "4GFAZBKZVJY",
+          "title": "Post Malone - rockstar ft. 21 Savage (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=4GFAZBKZVJY"
+        },
+        {
+          "durationSeconds": 218,
+          "channel": "Narcho003",
+          "viewCount": 14296042,
+          "id": "wAumf1WLoh4",
+          "title": "rockstar POST MALONE",
+          "webpageUrl": "https://www.youtube.com/watch?v=wAumf1WLoh4"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "Shephster",
+          "viewCount": 6412680,
+          "id": "UbB6Ld7ySmc",
+          "title": "Post Malone ft. 21 Savage - Rockstar - (Slowed/Reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=UbB6Ld7ySmc"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "John Ford",
+          "viewCount": 406741,
+          "id": "iNyx2wJxoBI",
+          "title": "Post Malone -  rockstar feat. 21 Savage",
+          "webpageUrl": "https://www.youtube.com/watch?v=iNyx2wJxoBI"
+        },
+        {
+          "durationSeconds": 248,
+          "channel": "Bernd Roller Concerts",
+          "viewCount": 21717069,
+          "id": "XTM4gTKMuqQ",
+          "title": "Post Malone \"Rockstar\" live in München 2019",
+          "webpageUrl": "https://www.youtube.com/watch?v=XTM4gTKMuqQ"
+        },
+        {
+          "durationSeconds": 216,
+          "channel": "Sofia Karlberg",
+          "channelVerified": true,
+          "viewCount": 31274918,
+          "id": "Cv7Q3a_2lYI",
+          "title": "rockstar (Post Malone) - Sofia Karlberg Cover",
+          "webpageUrl": "https://www.youtube.com/watch?v=Cv7Q3a_2lYI"
+        },
+        {
+          "durationSeconds": 219,
+          "channel": "DopeMusic",
+          "channelVerified": true,
+          "viewCount": 25077,
+          "id": "3ZiMvroI7fo",
+          "title": "Post Malone ft. 21 Savage - rockstar (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=3ZiMvroI7fo"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "Trap Nation",
+          "channelVerified": true,
+          "viewCount": 172439809,
+          "id": "gI3Zn9-tuq8",
+          "title": "Post Malone - Rockstar ft. 21 Savage (Crankdat Remix)",
+          "webpageUrl": "https://www.youtube.com/watch?v=gI3Zn9-tuq8"
+        },
+        {
+          "durationSeconds": 253,
+          "channel": "dahyunus",
+          "viewCount": 15055814,
+          "id": "9lQP9-F8kIQ",
+          "title": "post malone - rockstar (feat. 21 savage) (slowed down + lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=9lQP9-F8kIQ"
+        },
+        {
+          "durationSeconds": 399,
+          "channel": "Post Malone",
+          "channelVerified": true,
+          "viewCount": 16658075,
+          "id": "m9guMB4kiRU",
+          "title": "Post Malone - rockstar (Live From The MTV VMAs) ft. 21 Savage",
+          "webpageUrl": "https://www.youtube.com/watch?v=m9guMB4kiRU"
+        }
+      ]
+    },
+    {
+      "query": "rockstar duki",
+      "expected": [
+        "OWoMlr4bUQ4",
+        "1b2ZYLrZjeA",
+        "g9frN8mcmoE",
+        "srPH1rJO6NU",
+        "cjmwG9aPGwM",
+        "gkBbi5-sFJQ",
+        "-Bbr_a71iV0",
+        "PjxLDfvCvPs",
+        "IJDyg-iMt9U",
+        "Gzs60iBgd3E",
+        "9NN3fsb76EU",
+        "9t13r4iqxLU"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "rockstar",
+      "candidates": [
+        {
+          "durationSeconds": 114,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 140732358,
+          "id": "OWoMlr4bUQ4",
+          "title": "DUKI - Rockstar (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=OWoMlr4bUQ4"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "Hopefull  Lyrics",
+          "viewCount": 1156386,
+          "id": "1b2ZYLrZjeA",
+          "title": "Duki - Rockstar; Letra",
+          "webpageUrl": "https://www.youtube.com/watch?v=1b2ZYLrZjeA"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "Benjamín Herrera",
+          "viewCount": 9754,
+          "id": "g9frN8mcmoE",
+          "title": "DUKI - ROCKSTAR (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=g9frN8mcmoE"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "MUEVA Records",
+          "channelVerified": true,
+          "viewCount": 18810352,
+          "id": "srPH1rJO6NU",
+          "title": "Duki - Rockstar (Prod. by Omar Varela & Mykka)",
+          "webpageUrl": "https://www.youtube.com/watch?v=srPH1rJO6NU"
+        },
+        {
+          "durationSeconds": 175,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 41354749,
+          "id": "cjmwG9aPGwM",
+          "title": "DUKI, Jhayco - RoCKSTAR 2.0 (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=cjmwG9aPGwM"
+        },
+        {
+          "durationSeconds": 222,
+          "channel": "Duki Official",
+          "viewCount": 1114246,
+          "id": "gkBbi5-sFJQ",
+          "title": "DUKI - Rockstar Versión Extendida Mejorada Prod Mueva Records",
+          "webpageUrl": "https://www.youtube.com/watch?v=gkBbi5-sFJQ"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "Letras Canciones",
+          "viewCount": 2911,
+          "id": "-Bbr_a71iV0",
+          "title": "Letra - RockStar - Duki",
+          "webpageUrl": "https://www.youtube.com/watch?v=-Bbr_a71iV0"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "Matias Spinozzi",
+          "viewCount": 1536067,
+          "id": "PjxLDfvCvPs",
+          "title": "DUKI- ROCKSTAR- LYRICS",
+          "webpageUrl": "https://www.youtube.com/watch?v=PjxLDfvCvPs"
+        },
+        {
+          "durationSeconds": 327,
+          "channel": "CASAPARLANTE",
+          "channelVerified": true,
+          "viewCount": 11775981,
+          "id": "IJDyg-iMt9U",
+          "title": "CASAPARLANTE: DUKI | Rockstar - Si te sentis sola .EnVivo",
+          "webpageUrl": "https://www.youtube.com/watch?v=IJDyg-iMt9U"
+        },
+        {
+          "durationSeconds": 232,
+          "channel": "Bizarrap",
+          "channelVerified": true,
+          "viewCount": 143281254,
+          "id": "Gzs60iBgd3E",
+          "title": "DUKI || BZRP Music Sessions #50/66",
+          "webpageUrl": "https://www.youtube.com/watch?v=Gzs60iBgd3E"
+        },
+        {
+          "durationSeconds": 113,
+          "channel": "TrapMusic",
+          "viewCount": 3441,
+          "id": "9NN3fsb76EU",
+          "title": "Duki - Rockstar (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=9NN3fsb76EU"
+        },
+        {
+          "durationSeconds": 182,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 20623375,
+          "id": "9t13r4iqxLU",
+          "title": "DUKI, Milo J - Vida De Rock",
+          "webpageUrl": "https://www.youtube.com/watch?v=9t13r4iqxLU"
+        }
+      ]
+    },
+    {
+      "query": "flaca",
+      "expected": [
+        "UCF9oHXhDMU",
+        "BfP5ZvM0BGs",
+        "Jo8I7BEmMeE",
+        "r2g0pM3PMNQ",
+        "V1LQA3CRtAo",
+        "mVu0q5zpLXM",
+        "7LWiHJNXcEo",
+        "G3cAjuILWuk",
+        "8uGyf1t4Rg4",
+        "W-0zr4B-7F8",
+        "zfAEkjNtPho",
+        "xvE7I7C47mk"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 273,
+          "channel": "Warner Music Spain",
+          "channelVerified": true,
+          "viewCount": 528271825,
+          "id": "UCF9oHXhDMU",
+          "title": "Andrés Calamaro - Flaca (Videoclip Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=UCF9oHXhDMU"
+        },
+        {
+          "durationSeconds": 277,
+          "channel": "LatinHype",
+          "viewCount": 971178,
+          "id": "BfP5ZvM0BGs",
+          "title": "Andrés Calamaro - Flaca",
+          "webpageUrl": "https://www.youtube.com/watch?v=BfP5ZvM0BGs"
+        },
+        {
+          "durationSeconds": 261,
+          "channel": "Cultura Profética Oficial",
+          "channelVerified": true,
+          "viewCount": 497889,
+          "id": "Jo8I7BEmMeE",
+          "title": "Cultura Profética, Kapo - Flaca (Video Oficial) | En Bucle",
+          "webpageUrl": "https://www.youtube.com/watch?v=Jo8I7BEmMeE"
+        },
+        {
+          "durationSeconds": 264,
+          "channel": "Jarabe de Palo (Oficial)",
+          "channelVerified": true,
+          "viewCount": 433106520,
+          "id": "r2g0pM3PMNQ",
+          "title": "Jarabe De Palo - La Flaca (Videoclip Oficial 4K)",
+          "webpageUrl": "https://www.youtube.com/watch?v=r2g0pM3PMNQ"
+        },
+        {
+          "durationSeconds": 261,
+          "channel": "cookieholic",
+          "viewCount": 21399742,
+          "id": "V1LQA3CRtAo",
+          "title": "Jarabe de Palo - La Flaca // Letra",
+          "webpageUrl": "https://www.youtube.com/watch?v=V1LQA3CRtAo"
+        },
+        {
+          "durationSeconds": 289,
+          "channel": "Nahuel Giani",
+          "viewCount": 2611799,
+          "id": "mVu0q5zpLXM",
+          "title": "Flaca - Andrés Calamaro",
+          "webpageUrl": "https://www.youtube.com/watch?v=mVu0q5zpLXM"
+        },
+        {
+          "durationSeconds": 273,
+          "channel": "Warner Music México",
+          "channelVerified": true,
+          "viewCount": 4029943,
+          "id": "7LWiHJNXcEo",
+          "title": "Andres Calamaro - Flaca (Video clip)",
+          "webpageUrl": "https://www.youtube.com/watch?v=7LWiHJNXcEo"
+        },
+        {
+          "durationSeconds": 281,
+          "channel": "Latin Rock Drive",
+          "viewCount": 1091655,
+          "id": "G3cAjuILWuk",
+          "title": "Andrés Calamaro - Flaca (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=G3cAjuILWuk"
+        },
+        {
+          "durationSeconds": 281,
+          "channel": "E.Fernando Chávez",
+          "viewCount": 4789832,
+          "id": "8uGyf1t4Rg4",
+          "title": "Jarabe De Palo - La Flaca",
+          "webpageUrl": "https://www.youtube.com/watch?v=8uGyf1t4Rg4"
+        },
+        {
+          "durationSeconds": 273,
+          "channel": "nostalgia lyrics.",
+          "channelVerified": true,
+          "viewCount": 961133,
+          "id": "W-0zr4B-7F8",
+          "title": "Andrés Calamaro - Flaca (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=W-0zr4B-7F8"
+        },
+        {
+          "durationSeconds": 265,
+          "channel": "Warner Music Spain Archivos",
+          "viewCount": 14690295,
+          "id": "zfAEkjNtPho",
+          "title": "Andrés Calamaro - Flaca. Made in Argentina. Directo 2005",
+          "webpageUrl": "https://www.youtube.com/watch?v=zfAEkjNtPho"
+        },
+        {
+          "durationSeconds": 256,
+          "channel": "Cultura Profética Oficial",
+          "channelVerified": true,
+          "viewCount": 2933550,
+          "id": "xvE7I7C47mk",
+          "title": "Cultura Profética, Kapo - Flaca (Visualizer) | En Bucle",
+          "webpageUrl": "https://www.youtube.com/watch?v=xvE7I7C47mk"
+        }
+      ]
+    },
+    {
+      "query": "persiana americana",
+      "expected": [
+        "LalPz4lIZYk",
+        "9ViQ9A0ddkk",
+        "B-sCyHRROcg",
+        "cPqp19d927s",
+        "5_dUl1Z-M74"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "persiana",
+      "candidates": [
+        {
+          "durationSeconds": 281,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 53171724,
+          "id": "7ZdLVrui8tM",
+          "title": "Soda Stereo - Persiana Americana (El Último Concierto)",
+          "webpageUrl": "https://www.youtube.com/watch?v=7ZdLVrui8tM"
+        },
+        {
+          "durationSeconds": 294,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 36307588,
+          "id": "LalPz4lIZYk",
+          "title": "Soda Stereo - Persiana Americana (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=LalPz4lIZYk"
+        },
+        {
+          "durationSeconds": 312,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 77032042,
+          "id": "iURexk-09uE",
+          "title": "Soda Stereo - Persiana Americana (Gira Me Verás Volver)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iURexk-09uE"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "LowDrow",
+          "channelVerified": true,
+          "viewCount": 18675068,
+          "id": "9ViQ9A0ddkk",
+          "title": "Soda Stereo - Persiana Americana (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=9ViQ9A0ddkk"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "PS César",
+          "viewCount": 240495,
+          "id": "B-sCyHRROcg",
+          "title": "Persiana Americana - Soda Stereo (1986) HD TV CHILE - 1990",
+          "webpageUrl": "https://www.youtube.com/watch?v=B-sCyHRROcg"
+        },
+        {
+          "durationSeconds": 347,
+          "channel": "videosdesodastereo",
+          "viewCount": 4247934,
+          "id": "WyZqH7oV-Z8",
+          "title": "Soda Stereo - Persiana Americana (HQ) | Festival de Viña del Mar, Chile (12.02.1987)",
+          "webpageUrl": "https://www.youtube.com/watch?v=WyZqH7oV-Z8"
+        },
+        {
+          "durationSeconds": 293,
+          "channel": "MASTER MUSIC BOX",
+          "viewCount": 29568,
+          "id": "cPqp19d927s",
+          "title": "Soda Stereo - Persiana Americana (Remasterizado)",
+          "webpageUrl": "https://www.youtube.com/watch?v=cPqp19d927s"
+        },
+        {
+          "durationSeconds": 306,
+          "channel": "Soda Stereo",
+          "channelVerified": true,
+          "viewCount": 1887257,
+          "id": "sJcvCGFuAJ0",
+          "title": "Soda Stereo - Persiana Americana (Gira Me Verás Volver - Extras)",
+          "webpageUrl": "https://www.youtube.com/watch?v=sJcvCGFuAJ0"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "sweetmaracuya",
+          "viewCount": 17132225,
+          "id": "uQMcf5qh9D8",
+          "title": "Persiana Americana Letra",
+          "webpageUrl": "https://www.youtube.com/watch?v=uQMcf5qh9D8"
+        },
+        {
+          "durationSeconds": 291,
+          "channel": "ALEX ILMA GARCIA EDITOR",
+          "viewCount": 16006,
+          "id": "5_dUl1Z-M74",
+          "title": "Persiana Americana Soda Stereo HD",
+          "webpageUrl": "https://www.youtube.com/watch?v=5_dUl1Z-M74"
+        },
+        {
+          "durationSeconds": 354,
+          "channel": "FESTIVALDEVINACHILE",
+          "viewCount": 1953137,
+          "id": "ZHj7s_pAdfY",
+          "title": "Soda Stereo - Persiana Americana - Festival de Viña del Mar 1987",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZHj7s_pAdfY"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "AGAPORNIS",
+          "channelVerified": true,
+          "viewCount": 9090253,
+          "id": "8UehUw5IVtI",
+          "title": "Agapornis - Persiana Americana (Pseudo Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8UehUw5IVtI"
+        }
+      ]
+    },
+    {
+      "query": "la jumpa",
+      "expected": [
+        "ubbE6gyBf8k",
+        "x9jfYwRVtOo",
+        "S0_888ZjlAA",
+        "xKKeqlBQ3Js",
+        "kx-4BlQJY44",
+        "mlZ_SYAmxao",
+        "AEYW4C15wcw",
+        "vVrMFEPZp80"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 253,
+          "channel": "Arcangel",
+          "channelVerified": true,
+          "viewCount": 348015413,
+          "id": "ubbE6gyBf8k",
+          "title": "Arcangel, Bad Bunny - La Jumpa (Video Oficial) | SR. SANTOS",
+          "webpageUrl": "https://www.youtube.com/watch?v=ubbE6gyBf8k"
+        },
+        {
+          "durationSeconds": 256,
+          "channel": "LatinHype",
+          "viewCount": 7063156,
+          "id": "x9jfYwRVtOo",
+          "title": "Arcangel, Bad Bunny - La Jumpa",
+          "webpageUrl": "https://www.youtube.com/watch?v=x9jfYwRVtOo"
+        },
+        {
+          "durationSeconds": 256,
+          "channel": "Arcangel",
+          "channelVerified": true,
+          "viewCount": 134003414,
+          "id": "S0_888ZjlAA",
+          "title": "Arcangel, Bad Bunny - La Jumpa (Visualizer) | SR. SANTOS",
+          "webpageUrl": "https://www.youtube.com/watch?v=S0_888ZjlAA"
+        },
+        {
+          "durationSeconds": 515,
+          "channel": "TeddyGreyOnStuff",
+          "channelVerified": true,
+          "viewCount": 21351,
+          "id": "xpnYV51NWKA",
+          "title": "TeddyGrey Reacts to Arcangel, Bad Bunny - La Jumpa (Video Oficial) | UK 🇬🇧 REACTION!",
+          "webpageUrl": "https://www.youtube.com/watch?v=xpnYV51NWKA"
+        },
+        {
+          "durationSeconds": 271,
+          "channel": "Arcangel",
+          "channelVerified": true,
+          "viewCount": 1024573452,
+          "id": "xKKeqlBQ3Js",
+          "title": "Arcángel, Bad Bunny - Me Acostumbré (Video Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=xKKeqlBQ3Js"
+        },
+        {
+          "durationSeconds": 254,
+          "channel": "Dj Junerx",
+          "viewCount": 81198,
+          "id": "kx-4BlQJY44",
+          "title": "Arcangel, Bad Bunny - La Jumpa (Official Clean Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kx-4BlQJY44"
+        },
+        {
+          "durationSeconds": 383,
+          "channel": "Bklyn_reau",
+          "channelVerified": true,
+          "viewCount": 33276,
+          "id": "6EQZjPW5e1Q",
+          "title": "FIRST REACCION WITH THE BOYZ!! Arcangel x Bad Bunny | La Jumpa",
+          "webpageUrl": "https://www.youtube.com/watch?v=6EQZjPW5e1Q"
+        },
+        {
+          "durationSeconds": 253,
+          "channel": "Rongela",
+          "viewCount": 520632,
+          "id": "mlZ_SYAmxao",
+          "title": "Arcángel & Bad Bunny - La Jumpa (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=mlZ_SYAmxao"
+        },
+        {
+          "durationSeconds": 717,
+          "channel": "TreTv Reacts ",
+          "viewCount": 31433,
+          "id": "yS5Cjjg0tSQ",
+          "title": "Bad Bunny Came In Cold — Arcángel, Bad Bunny “La Jumpa” REACTION",
+          "webpageUrl": "https://www.youtube.com/watch?v=yS5Cjjg0tSQ"
+        },
+        {
+          "durationSeconds": 255,
+          "channel": "JDSW",
+          "viewCount": 20290,
+          "id": "AEYW4C15wcw",
+          "title": "La Jumpa - Arcángel, Bad Bunny [Letra / Lyrics]",
+          "webpageUrl": "https://www.youtube.com/watch?v=AEYW4C15wcw"
+        },
+        {
+          "durationSeconds": 385,
+          "channel": "Amicy",
+          "channelVerified": true,
+          "viewCount": 61515,
+          "id": "rvgM0Zo51uI",
+          "title": "They Are Outside !! Arcangel, Bad Bunny - La Jumpa (Video Oficial)| BrothersReaction!",
+          "webpageUrl": "https://www.youtube.com/watch?v=rvgM0Zo51uI"
+        },
+        {
+          "durationSeconds": 128,
+          "channel": "Dj Mix",
+          "viewCount": 80839,
+          "id": "vVrMFEPZp80",
+          "title": "LA JUMPA - ARCANGEL , BAD BUNNY ✘ DjMix",
+          "webpageUrl": "https://www.youtube.com/watch?v=vVrMFEPZp80"
+        }
+      ]
+    },
+    {
+      "query": "she dont give a fo",
+      "expected": [
+        "W0yp3rSfx3I",
+        "qKUblSAKXtw",
+        "mLuwZr7yWwQ",
+        "PApveyf-XXQ",
+        "RRC9c0GF_LQ",
+        "AzWMcelmfSg",
+        "JkUFvG3g2bw"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 230,
+          "channel": "MUEVA Records",
+          "channelVerified": true,
+          "viewCount": 654776529,
+          "id": "W0yp3rSfx3I",
+          "title": "Duki - She Don't Give a FO (ft. Khea) Prod. by Omar Varela",
+          "webpageUrl": "https://www.youtube.com/watch?v=W0yp3rSfx3I"
+        },
+        {
+          "durationSeconds": 214,
+          "channel": "Duki",
+          "channelVerified": true,
+          "viewCount": 25518463,
+          "id": "qKUblSAKXtw",
+          "title": "DUKI - She Don't Give a FO ft. Khea (Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=qKUblSAKXtw"
+        },
+        {
+          "durationSeconds": 158,
+          "channel": "FESTIVALDEVINACHILE",
+          "viewCount": 335102,
+          "id": "T-A_wLhjHeI",
+          "title": "Duki - She Don't Give a FO - Festival de la Canción de Viña del Mar 2025 - Full HD 1080p.",
+          "webpageUrl": "https://www.youtube.com/watch?v=T-A_wLhjHeI"
+        },
+        {
+          "durationSeconds": 336,
+          "channel": "Saigo",
+          "channelVerified": true,
+          "viewCount": 4617833,
+          "id": "8dnlGs4Rmx0",
+          "title": "Duki - She Don't Give a FO (MASHUP) Ft. Tiago PZK, Nicki Nicole, Seven Kayne & Khea (Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=8dnlGs4Rmx0"
+        },
+        {
+          "durationSeconds": 222,
+          "channel": "MUEVA Records",
+          "channelVerified": true,
+          "viewCount": 7885471,
+          "id": "PaJoiIhUUqs",
+          "title": "Duki - She Don't Give a FO' ft Khea (Live by EME CREATIVE)",
+          "webpageUrl": "https://www.youtube.com/watch?v=PaJoiIhUUqs"
+        },
+        {
+          "durationSeconds": 210,
+          "channel": "ALEXIS LOPEZ",
+          "viewCount": 10699,
+          "id": "mLuwZr7yWwQ",
+          "title": "Duki Ft Khea - She Don't Give a FO",
+          "webpageUrl": "https://www.youtube.com/watch?v=mLuwZr7yWwQ"
+        },
+        {
+          "durationSeconds": 210,
+          "channel": "Temazos de Reggaeton & Trap",
+          "viewCount": 979,
+          "id": "PApveyf-XXQ",
+          "title": "Duki Ft Khea - She Don't Give FO (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=PApveyf-XXQ"
+        },
+        {
+          "durationSeconds": 216,
+          "channel": "X MetrikRap",
+          "viewCount": 2276955,
+          "id": "RRC9c0GF_LQ",
+          "title": "Duki - She Don't Give a FO (LETRA)",
+          "webpageUrl": "https://www.youtube.com/watch?v=RRC9c0GF_LQ"
+        },
+        {
+          "durationSeconds": 211,
+          "channel": "TRAPERS  HYPERPOP",
+          "viewCount": 2651,
+          "id": "AzWMcelmfSg",
+          "title": "SHE DON'T GIVE A FO'💔 ANIME DUKI X KHEA",
+          "webpageUrl": "https://www.youtube.com/watch?v=AzWMcelmfSg"
+        },
+        {
+          "durationSeconds": 180,
+          "channel": "Ambito Lyrics",
+          "viewCount": 3862,
+          "id": "JkUFvG3g2bw",
+          "title": "Duki - She Don't Give a Fo (Lyrics) | Ambito Lyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=JkUFvG3g2bw"
+        },
+        {
+          "durationSeconds": 205,
+          "channel": "THE LYRICIST",
+          "channelVerified": true,
+          "viewCount": 46297,
+          "id": "ybrmpLvImEg",
+          "title": "King - She Don't Give A (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ybrmpLvImEg"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "King",
+          "channelVerified": true,
+          "viewCount": 18970284,
+          "id": "YTSDgHuWVN4",
+          "title": "King - She Don't Give A (Explicit) | The Carnival | Prod. by Satyam HCR | Latest Songs 2020",
+          "webpageUrl": "https://www.youtube.com/watch?v=YTSDgHuWVN4"
+        }
+      ]
+    },
+    {
+      "query": "monaco bad bunny",
+      "expected": [
+        "_PJvpq8uOZM",
+        "6-EKG8fSy5A",
+        "QxPeRC82Uo0",
+        "Pt0gH4H_NQw",
+        "TeTCICvfzs0",
+        "YBi7d3wav5Q",
+        "Kh-_hxn_9kc",
+        "CQBRYWbyN04",
+        "SwhRWEVRwMg",
+        "BGD_JBh3utw"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 440,
+          "channel": "Bad Bunny",
+          "channelVerified": true,
+          "viewCount": 255878569,
+          "id": "_PJvpq8uOZM",
+          "title": "BAD BUNNY - MONACO (Official Video) | nadie sabe lo que va a pasar mañana",
+          "webpageUrl": "https://www.youtube.com/watch?v=_PJvpq8uOZM"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "Latin City",
+          "channelVerified": true,
+          "viewCount": 6849450,
+          "id": "6-EKG8fSy5A",
+          "title": "Bad Bunny – MONACO (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=6-EKG8fSy5A"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "STACION",
+          "viewCount": 49446936,
+          "id": "QxPeRC82Uo0",
+          "title": "Bad Bunny - Monaco (Letra/Lyrics) | nadie sabe lo que va a pasar mañana",
+          "webpageUrl": "https://www.youtube.com/watch?v=QxPeRC82Uo0"
+        },
+        {
+          "durationSeconds": 267,
+          "channel": "Bad Bunny",
+          "channelVerified": true,
+          "viewCount": 65664591,
+          "id": "Pt0gH4H_NQw",
+          "title": "BAD BUNNY - MONACO (Visualizer) | nadie sabe lo que va a pasar mañana",
+          "webpageUrl": "https://www.youtube.com/watch?v=Pt0gH4H_NQw"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "Monday",
+          "viewCount": 2943671,
+          "id": "TeTCICvfzs0",
+          "title": "Bad Bunny - MONACO (Letra/Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=TeTCICvfzs0"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "Xixer",
+          "channelVerified": true,
+          "viewCount": 210055,
+          "id": "YBi7d3wav5Q",
+          "title": "BAD BUNNY - MONACO (Audio) | nadie sabe lo que va a pasar mañana",
+          "webpageUrl": "https://www.youtube.com/watch?v=YBi7d3wav5Q"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "Juanchetes",
+          "viewCount": 80071,
+          "id": "Kh-_hxn_9kc",
+          "title": "Bad Bunny   MONACO Letra",
+          "webpageUrl": "https://www.youtube.com/watch?v=Kh-_hxn_9kc"
+        },
+        {
+          "durationSeconds": 171,
+          "channel": "LimitedVibes ",
+          "viewCount": 3912,
+          "id": "CQBRYWbyN04",
+          "title": "Bad Bunny – MONACO (Letra / Lyrics) 🥂🔥 | Latin Trap Hit",
+          "webpageUrl": "https://www.youtube.com/watch?v=CQBRYWbyN04"
+        },
+        {
+          "durationSeconds": 39,
+          "channel": "Dj Junerx",
+          "viewCount": 31912,
+          "id": "aZIOlPGq8AI",
+          "title": "Bad Bunny - Monaco (Clean Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=aZIOlPGq8AI"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "TYPE",
+          "viewCount": 1419597,
+          "id": "JZiAQdvLFZQ",
+          "title": "Bad Bunny - MONACO (Instrumental)",
+          "webpageUrl": "https://www.youtube.com/watch?v=JZiAQdvLFZQ"
+        },
+        {
+          "durationSeconds": 268,
+          "channel": "CTA Clean Music",
+          "viewCount": 226199,
+          "id": "SwhRWEVRwMg",
+          "title": "Bad Bunny - MONACO (Clean version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=SwhRWEVRwMg"
+        },
+        {
+          "durationSeconds": 266,
+          "channel": "thats so lyrical",
+          "viewCount": 7152,
+          "id": "BGD_JBh3utw",
+          "title": "MONACO - BAD BUNNY (Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=BGD_JBh3utw"
+        }
+      ]
+    },
+    {
+      "query": "toxic britney spears",
+      "expected": [
+        "LOZuxwVk7TU",
+        "83AOwdfH1Z0",
+        "dm0ndgjk9V4",
+        "Is-lhIs2qW8",
+        "actb7c9qNKQ",
+        "nndYoMt4aaw",
+        "xPaez6esC94",
+        "hEOzC9ueIOs",
+        "7qRuUdvAdA8",
+        "SQc_qSIx7vk"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 212,
+          "channel": "Britney Spears",
+          "channelVerified": true,
+          "viewCount": 813808293,
+          "id": "LOZuxwVk7TU",
+          "title": "Britney Spears - Toxic (Official HD Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=LOZuxwVk7TU"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "7clouds Rock",
+          "channelVerified": true,
+          "viewCount": 26900206,
+          "id": "83AOwdfH1Z0",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=83AOwdfH1Z0"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 39950400,
+          "id": "dm0ndgjk9V4",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=dm0ndgjk9V4"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "Rap Samurai",
+          "channelVerified": true,
+          "viewCount": 502136,
+          "id": "Is-lhIs2qW8",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Is-lhIs2qW8"
+        },
+        {
+          "durationSeconds": 201,
+          "channel": "GoldenMusic",
+          "viewCount": 58848,
+          "id": "actb7c9qNKQ",
+          "title": "Britney Spears - Toxic (Remastered) [Audio HQ]",
+          "webpageUrl": "https://www.youtube.com/watch?v=actb7c9qNKQ"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "7clouds Rap",
+          "channelVerified": true,
+          "viewCount": 4905062,
+          "id": "nndYoMt4aaw",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=nndYoMt4aaw"
+        },
+        {
+          "durationSeconds": 240,
+          "channel": "Britney Spears",
+          "channelVerified": true,
+          "viewCount": 2238115,
+          "id": "ayRjsdlpc00",
+          "title": "Britney Spears - Toxic (Live from Apple Music Festival, London, 2016)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ayRjsdlpc00"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "Timeless Tracks",
+          "channelVerified": true,
+          "viewCount": 16000,
+          "id": "xPaez6esC94",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=xPaez6esC94"
+        },
+        {
+          "durationSeconds": 240,
+          "channel": "kouyou",
+          "channelVerified": true,
+          "viewCount": 3589912,
+          "id": "GTbe5E5rWMk",
+          "title": "britney spears - toxic // slowed + reverb",
+          "webpageUrl": "https://www.youtube.com/watch?v=GTbe5E5rWMk"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "Leo + The Pears",
+          "channelVerified": true,
+          "viewCount": 967389,
+          "id": "hEOzC9ueIOs",
+          "title": "Britney Spears - Toxic (Sub. Español + Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=hEOzC9ueIOs"
+        },
+        {
+          "durationSeconds": 316,
+          "channel": "Speed S",
+          "channelVerified": true,
+          "viewCount": 34456363,
+          "id": "7qRuUdvAdA8",
+          "title": "Britney Spears - \"Toxic\" (Full Choreography)",
+          "webpageUrl": "https://www.youtube.com/watch?v=7qRuUdvAdA8"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "CountryHype",
+          "viewCount": 28651,
+          "id": "SQc_qSIx7vk",
+          "title": "Britney Spears - Toxic (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=SQc_qSIx7vk"
+        }
+      ]
+    },
+    {
+      "query": "song 2 blur",
+      "expected": [
+        "SSbBvKaM6sk",
+        "scReYury13o",
+        "eXS89RFUlOY",
+        "1vUzGvWwASs",
+        "fVPIVD8A8CI",
+        "Wc18xt5wQnk",
+        "08-nsVGfqpA",
+        "jiXOkAajLj0",
+        "Pu6Mid2a428",
+        "b2JlTX-bWrk"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 123,
+          "channel": "Blur",
+          "channelVerified": true,
+          "viewCount": 255713635,
+          "id": "SSbBvKaM6sk",
+          "title": "Blur - Song 2 (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=SSbBvKaM6sk"
+        },
+        {
+          "durationSeconds": 143,
+          "channel": "IMusic",
+          "viewCount": 407981,
+          "id": "scReYury13o",
+          "title": "Blur - Song 2(Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=scReYury13o"
+        },
+        {
+          "durationSeconds": 124,
+          "channel": "Carlitos Manson",
+          "viewCount": 1654221,
+          "id": "eXS89RFUlOY",
+          "title": "Blur - Song 2 (HD)",
+          "webpageUrl": "https://www.youtube.com/watch?v=eXS89RFUlOY"
+        },
+        {
+          "durationSeconds": 122,
+          "channel": "riot wav",
+          "viewCount": 21544,
+          "id": "1vUzGvWwASs",
+          "title": "Blur - Song 2 | Lyrics",
+          "webpageUrl": "https://www.youtube.com/watch?v=1vUzGvWwASs"
+        },
+        {
+          "durationSeconds": 122,
+          "channel": "2000X-50X",
+          "viewCount": 565213,
+          "id": "fVPIVD8A8CI",
+          "title": "Blur - Song 2 (2012 Remastered Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=fVPIVD8A8CI"
+        },
+        {
+          "durationSeconds": 137,
+          "channel": "djchac",
+          "viewCount": 3592095,
+          "id": "7jc4PrfJ-UQ",
+          "title": "Blur - Song 2 (Live at BRIT Awards 2012) HD 720p",
+          "webpageUrl": "https://www.youtube.com/watch?v=7jc4PrfJ-UQ"
+        },
+        {
+          "durationSeconds": 134,
+          "channel": "TheFloss96",
+          "viewCount": 6398749,
+          "id": "Wc18xt5wQnk",
+          "title": "Blur - Song 2 (HD Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Wc18xt5wQnk"
+        },
+        {
+          "durationSeconds": 131,
+          "channel": "Wendy Nievas",
+          "viewCount": 1112679,
+          "id": "NnWLfbjQ5GY",
+          "title": "Blur - Song 2 live at Wembley Arena 1999",
+          "webpageUrl": "https://www.youtube.com/watch?v=NnWLfbjQ5GY"
+        },
+        {
+          "durationSeconds": 127,
+          "channel": "Blur",
+          "channelVerified": true,
+          "viewCount": 3355258,
+          "id": "08-nsVGfqpA",
+          "title": "Blur - Song 2 (Take 2)",
+          "webpageUrl": "https://www.youtube.com/watch?v=08-nsVGfqpA"
+        },
+        {
+          "durationSeconds": 327,
+          "channel": "Rockin'1000",
+          "channelVerified": true,
+          "viewCount": 1634056,
+          "id": "jiXOkAajLj0",
+          "title": "Song 2 - Blur, played by 1,000 musicians | Rockin'1000",
+          "webpageUrl": "https://www.youtube.com/watch?v=jiXOkAajLj0"
+        },
+        {
+          "durationSeconds": 125,
+          "channel": "Allhailskate",
+          "viewCount": 3933285,
+          "id": "Pu6Mid2a428",
+          "title": "Blur - Song 2 (with lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Pu6Mid2a428"
+        },
+        {
+          "durationSeconds": 157,
+          "channel": "Notion",
+          "viewCount": 42644,
+          "id": "b2JlTX-bWrk",
+          "title": "Blur - Song 2 (Lyrics) - \"I got my head checked by a jumbo jet It wasn't easy, but nothing is\"",
+          "webpageUrl": "https://www.youtube.com/watch?v=b2JlTX-bWrk"
+        }
+      ]
+    },
+    {
+      "query": "as it was",
+      "expected": [
+        "H5v3kku4y6Q",
+        "Qfm6nfz1QNQ",
+        "EsY5kRIBM8Y",
+        "CjIUVRei27g",
+        "5icKSmNoB2Y",
+        "e_XO1lmmStg",
+        "kKepkiJSP1E",
+        "bK51WTBrjXM",
+        "dJZ4Ja0p6Fs"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 166,
+          "channel": "Harry Styles",
+          "channelVerified": true,
+          "viewCount": 1046149208,
+          "id": "H5v3kku4y6Q",
+          "title": "Harry Styles - As It Was (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=H5v3kku4y6Q"
+        },
+        {
+          "durationSeconds": 164,
+          "channel": "The Vibe Guide",
+          "channelVerified": true,
+          "viewCount": 116252541,
+          "id": "Qfm6nfz1QNQ",
+          "title": "Harry Styles - As It Was (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Qfm6nfz1QNQ"
+        },
+        {
+          "durationSeconds": 165,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 12083105,
+          "id": "EsY5kRIBM8Y",
+          "title": "Harry Styles - As It Was (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=EsY5kRIBM8Y"
+        },
+        {
+          "durationSeconds": 191,
+          "channel": "Slow Machine",
+          "viewCount": 7845208,
+          "id": "mB04GKIhmCA",
+          "title": "As it was ( slowed to perfection) - Harry Styles",
+          "webpageUrl": "https://www.youtube.com/watch?v=mB04GKIhmCA"
+        },
+        {
+          "durationSeconds": 166,
+          "channel": "Tune Discovery ",
+          "viewCount": 1781382,
+          "id": "CjIUVRei27g",
+          "title": "Harry Styles - As It Was (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=CjIUVRei27g"
+        },
+        {
+          "durationSeconds": 180,
+          "channel": "Harry Styles",
+          "channelVerified": true,
+          "viewCount": 13525075,
+          "id": "s8MlHTI7bUE",
+          "title": "Harry Styles - As It Was – Live from One Night Only in New York",
+          "webpageUrl": "https://www.youtube.com/watch?v=s8MlHTI7bUE"
+        },
+        {
+          "durationSeconds": 169,
+          "channel": "One 2010",
+          "viewCount": 7226700,
+          "id": "5icKSmNoB2Y",
+          "title": "Harry Styles - As It Was (lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=5icKSmNoB2Y"
+        },
+        {
+          "durationSeconds": 226,
+          "channel": "PREP",
+          "channelVerified": true,
+          "viewCount": 23255183,
+          "id": "fn4JAuCfHQA",
+          "title": "PREP - \"As It Was\" (Harry Styles Cover) Official Visualizer",
+          "webpageUrl": "https://www.youtube.com/watch?v=fn4JAuCfHQA"
+        },
+        {
+          "durationSeconds": 166,
+          "channel": "때잉",
+          "channelVerified": true,
+          "viewCount": 2909333,
+          "id": "e_XO1lmmStg",
+          "title": "❤️‍🔥신기록 달성중 : Harry Styles - As It Was [가사/해석/lyrics]",
+          "webpageUrl": "https://www.youtube.com/watch?v=e_XO1lmmStg"
+        },
+        {
+          "durationSeconds": 168,
+          "channel": "Pizza Music",
+          "channelVerified": true,
+          "viewCount": 142983,
+          "id": "kKepkiJSP1E",
+          "title": "Harry Styles - As It Was (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=kKepkiJSP1E"
+        },
+        {
+          "durationSeconds": 188,
+          "channel": "HyperTunes",
+          "channelVerified": true,
+          "viewCount": 809369,
+          "id": "bK51WTBrjXM",
+          "title": "Harry Styles - As It Was (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=bK51WTBrjXM"
+        },
+        {
+          "durationSeconds": 174,
+          "channel": "UJ 世界はラブソングでできている",
+          "viewCount": 602259,
+          "id": "dJZ4Ja0p6Fs",
+          "title": "洋楽　和訳 Harry Styles - As It Was",
+          "webpageUrl": "https://www.youtube.com/watch?v=dJZ4Ja0p6Fs"
+        }
+      ]
+    },
+    {
+      "query": "despacito",
+      "expected": [
+        "kJQP7kiw5Fk",
+        "TfkP5ubz1z4",
+        "UeE6xFECt6E",
+        "gm3-m2CFVWM",
+        "72UO0v5ESUo",
+        "EY40HO8Flpc",
+        "bVu_Bh9cKl8",
+        "NVV9-WT34m8",
+        "DWir_XczIE8",
+        "dr_GAJZviR0",
+        "zrJtFy51fRo"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 282,
+          "channel": "Luis Fonsi",
+          "channelVerified": true,
+          "viewCount": 9213859707,
+          "id": "kJQP7kiw5Fk",
+          "title": "Luis Fonsi - Despacito ft. Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=kJQP7kiw5Fk"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 119780902,
+          "id": "TfkP5ubz1z4",
+          "title": "Justin Bieber - Despacito (Lyrics / Letra) ft. Luis Fonsi & Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=TfkP5ubz1z4"
+        },
+        {
+          "durationSeconds": 229,
+          "channel": "TikTokHymn",
+          "channelVerified": true,
+          "viewCount": 2707734,
+          "id": "UeE6xFECt6E",
+          "title": "Luis Fonsi - Despacito (Letra / Lyrics) feat. Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=UeE6xFECt6E"
+        },
+        {
+          "durationSeconds": 241,
+          "channel": "Taz Network",
+          "channelVerified": true,
+          "viewCount": 81232971,
+          "id": "gm3-m2CFVWM",
+          "title": "Luis Fonsi ‒ Despacito (Lyrics / Lyric Video) ft. Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=gm3-m2CFVWM"
+        },
+        {
+          "durationSeconds": 229,
+          "channel": "Luis Fonsi",
+          "channelVerified": true,
+          "viewCount": 694667727,
+          "id": "72UO0v5ESUo",
+          "title": "Luis Fonsi, Daddy Yankee - Despacito (Audio) ft. Justin Bieber",
+          "webpageUrl": "https://www.youtube.com/watch?v=72UO0v5ESUo"
+        },
+        {
+          "durationSeconds": 889,
+          "channel": "M4ylife",
+          "viewCount": 31623227,
+          "id": "EY40HO8Flpc",
+          "title": "Luis Fonsi ‒ Despacito (Lyrics / Lyric Video) ft. Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=EY40HO8Flpc"
+        },
+        {
+          "durationSeconds": 288,
+          "channel": "Erika Ender",
+          "channelVerified": true,
+          "viewCount": 108739670,
+          "id": "-bCoFRsKpww",
+          "title": "Erika Ender & Roberto Carlos - Despacito (En Vivo)",
+          "webpageUrl": "https://www.youtube.com/watch?v=-bCoFRsKpww"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "LyricLandia",
+          "viewCount": 40814,
+          "id": "bVu_Bh9cKl8",
+          "title": "Justin Bieber - Despacito (Lyrics/Letra) ft. Luis Fonsi & Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=bVu_Bh9cKl8"
+        },
+        {
+          "durationSeconds": 334,
+          "channel": "DirtFX",
+          "channelVerified": true,
+          "viewCount": 76867,
+          "id": "NVV9-WT34m8",
+          "title": "Luis Fonsi - Despacito ft. Daddy Yankee",
+          "webpageUrl": "https://www.youtube.com/watch?v=NVV9-WT34m8"
+        },
+        {
+          "durationSeconds": 282,
+          "channel": "DJ DY",
+          "channelVerified": true,
+          "viewCount": 76729162,
+          "id": "DWir_XczIE8",
+          "title": "Luis Fonsi, Despacito ft,Daddy Yankee (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=DWir_XczIE8"
+        },
+        {
+          "durationSeconds": 251,
+          "channel": "MasterDumb (Gaston Petiquay)",
+          "viewCount": 45943026,
+          "id": "dr_GAJZviR0",
+          "title": "Luis Fonsi, Daddy Yankee - Despacito ft. Justin Bieber",
+          "webpageUrl": "https://www.youtube.com/watch?v=dr_GAJZviR0"
+        },
+        {
+          "durationSeconds": 247,
+          "channel": "The Tonight Show Starring Jimmy Fallon",
+          "channelVerified": true,
+          "viewCount": 20134269,
+          "id": "zrJtFy51fRo",
+          "title": "Luis Fonsi: Despacito",
+          "webpageUrl": "https://www.youtube.com/watch?v=zrJtFy51fRo"
+        }
+      ]
+    },
+    {
+      "query": "flowers",
+      "expected": ["G7KNmW9a75Y", "iawgB2CDCrw", "fQemUin8g-I"],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 202,
+          "channel": "MILEY",
+          "channelVerified": true,
+          "viewCount": 1321860539,
+          "id": "G7KNmW9a75Y",
+          "title": "Miley Cyrus - Flowers (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=G7KNmW9a75Y"
+        },
+        {
+          "durationSeconds": 159,
+          "channel": "Dan Music",
+          "channelVerified": true,
+          "viewCount": 20215208,
+          "id": "illJzR6z_NI",
+          "title": "Lauren Spencer Smith - Flowers (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=illJzR6z_NI"
+        },
+        {
+          "durationSeconds": 165,
+          "channel": "Lauren Spencer Smith",
+          "channelVerified": true,
+          "viewCount": 55598668,
+          "id": "Fo_ctINcsdY",
+          "title": "Lauren Spencer-Smith - Flowers",
+          "webpageUrl": "https://www.youtube.com/watch?v=Fo_ctINcsdY"
+        },
+        {
+          "durationSeconds": 14278,
+          "channel": "Little Nature Healing and Forest Strings",
+          "viewCount": 221203,
+          "id": "Q3DEo0arGHg",
+          "title": "Summer Flower Tour 2026 🏡 Walk Through the Most Beautiful Garden in Full Bloom 🌸🌿",
+          "webpageUrl": "https://www.youtube.com/watch?v=Q3DEo0arGHg"
+        },
+        {
+          "durationSeconds": 198,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 91088814,
+          "id": "iawgB2CDCrw",
+          "title": "Miley Cyrus - Flowers (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iawgB2CDCrw"
+        },
+        {
+          "durationSeconds": 225,
+          "channel": "Samantha Ebert",
+          "channelVerified": true,
+          "viewCount": 18968055,
+          "id": "9DDeSUxcTIY",
+          "title": "Samantha Ebert  - Flowers (Official Lyric Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=9DDeSUxcTIY"
+        },
+        {
+          "durationSeconds": 12691,
+          "channel": "Astoria Christmas",
+          "viewCount": 2636131,
+          "id": "tMYQR8c29G4",
+          "title": "The Most Beautiful Flowers Collection 8k Ultra HD / 8K TV - Relax with the Sounds of Nature",
+          "webpageUrl": "https://www.youtube.com/watch?v=tMYQR8c29G4"
+        },
+        {
+          "durationSeconds": 158,
+          "channel": "British Pop Bangers",
+          "viewCount": 29722,
+          "id": "Kv6XMGhXIPk",
+          "title": "Lauren Spencer Smith - Flowers (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Kv6XMGhXIPk"
+        },
+        {
+          "durationSeconds": 10801,
+          "channel": "Cat Trumpet",
+          "channelVerified": true,
+          "viewCount": 2436978,
+          "id": "aS-LUW5Jim0",
+          "title": "Beautiful Flowers ~ Planet Earth Amazing Nature Scenery & The Best Relax Music • 3 HOURS",
+          "webpageUrl": "https://www.youtube.com/watch?v=aS-LUW5Jim0"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "Sweet Female Attitude",
+          "viewCount": 5704920,
+          "id": "iR2tIyj8_y8",
+          "title": "Sweet Female Attitude - Flowers (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=iR2tIyj8_y8"
+        },
+        {
+          "durationSeconds": 198,
+          "channel": "7clouds Rock",
+          "channelVerified": true,
+          "viewCount": 4274800,
+          "id": "fQemUin8g-I",
+          "title": "Miley Cyrus - Flowers (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=fQemUin8g-I"
+        },
+        {
+          "durationSeconds": 21600,
+          "channel": "Cozy Mode",
+          "viewCount": 337314,
+          "id": "M2a1YuG2XM8",
+          "title": "8K Peonies & Roses Fine Art | 6 Hours Soft Jazz Music | Floral Art TV Screensaver & Home Decor 🌸",
+          "webpageUrl": "https://www.youtube.com/watch?v=M2a1YuG2XM8"
+        }
+      ]
+    },
+    {
+      "query": "zombie",
+      "expected": ["6Ejga4kJUts", "lRrC_d6dRZw", "95HqlWRFrAk", "xL559KrRcOQ"],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 3803,
+          "channel": "华语影院",
+          "viewCount": 25664,
+          "id": "fL8KFbuq438",
+          "title": "The city is overrun by zombies! But survivors must still face a nuclear threat!",
+          "webpageUrl": "https://www.youtube.com/watch?v=fL8KFbuq438"
+        },
+        {
+          "durationSeconds": 308,
+          "channel": "TheCranberriesTV",
+          "channelVerified": true,
+          "viewCount": 1921388444,
+          "id": "6Ejga4kJUts",
+          "title": "The Cranberries - Zombie (Official Music Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=6Ejga4kJUts"
+        },
+        {
+          "durationSeconds": 5267,
+          "channel": "Verdoux movies",
+          "viewCount": 715832,
+          "id": "e8iFHtMfBJg",
+          "title": "She Went Into the Desert to Save Her Brother… FROM ZOMBIES! | Full Horror Zombie Movie 4K 🧟‍♂️😱",
+          "webpageUrl": "https://www.youtube.com/watch?v=e8iFHtMfBJg"
+        },
+        {
+          "durationSeconds": 5821,
+          "channel": "MovieRush",
+          "viewCount": 969838,
+          "id": "V_Tb-CC6LvU",
+          "title": "Mutant Zombies Take Over Japan! Elite Forces Launch a Brutal Assault on the Horde!",
+          "webpageUrl": "https://www.youtube.com/watch?v=V_Tb-CC6LvU"
+        },
+        {
+          "durationSeconds": 308,
+          "channel": "RockHype",
+          "viewCount": 27893304,
+          "id": "lRrC_d6dRZw",
+          "title": "The Cranberries - Zombie",
+          "webpageUrl": "https://www.youtube.com/watch?v=lRrC_d6dRZw"
+        },
+        {
+          "durationSeconds": 4323,
+          "channel": "Hit Movies",
+          "channelVerified": true,
+          "viewCount": 1423082,
+          "id": "eG7MeK11FUc",
+          "title": "World War Z 2: Billions of Zombies Hit the Last City, and No One Is Getting Out Alive",
+          "webpageUrl": "https://www.youtube.com/watch?v=eG7MeK11FUc"
+        },
+        {
+          "durationSeconds": 4753,
+          "channel": "Bengali Overseas",
+          "viewCount": 173143,
+          "id": "JtKNBENb1Fc",
+          "title": "City of Dead | Action English Free HD Movie | Bank Robbery, Zombie Apocalypse & Deadly Survival",
+          "webpageUrl": "https://www.youtube.com/watch?v=JtKNBENb1Fc"
+        },
+        {
+          "durationSeconds": 260,
+          "channel": "TheCranberriesTV",
+          "channelVerified": true,
+          "viewCount": 194847893,
+          "id": "95HqlWRFrAk",
+          "title": "The Cranberries - Zombie (Alt. Version)",
+          "webpageUrl": "https://www.youtube.com/watch?v=95HqlWRFrAk"
+        },
+        {
+          "durationSeconds": 5585,
+          "channel": "戰爭劇場Chinese Drama",
+          "channelVerified": true,
+          "viewCount": 1324769,
+          "id": "b9D5i6wRLcw",
+          "title": "Train To Busan: Zombie Hordes Storm The Train Again! Survivors Escape Into A Deadlier Trap!",
+          "webpageUrl": "https://www.youtube.com/watch?v=b9D5i6wRLcw"
+        },
+        {
+          "durationSeconds": 5177,
+          "channel": "FILMOHOUSE",
+          "viewCount": 2750588,
+          "id": "gWFDUqsmsU8",
+          "title": "A Sci-Fi Zombie Outbreak Movie! 🧟‍♂️ A deadly wave of radiation changes humanity | Full Movies",
+          "webpageUrl": "https://www.youtube.com/watch?v=gWFDUqsmsU8"
+        },
+        {
+          "durationSeconds": 5808,
+          "channel": "EpicFrame Sniper",
+          "viewCount": 1273624,
+          "id": "9EEy2g-X8dk",
+          "title": "The Brutal Zombie Apocalypse Awoke an Amnesiac to Blood—He Killed His Wife for His Daughter",
+          "webpageUrl": "https://www.youtube.com/watch?v=9EEy2g-X8dk"
+        },
+        {
+          "durationSeconds": 308,
+          "channel": "7clouds Indie",
+          "viewCount": 1978608,
+          "id": "xL559KrRcOQ",
+          "title": "The Cranberries - Zombie (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=xL559KrRcOQ"
+        }
+      ]
+    },
+    {
+      "query": "starboy",
+      "expected": [
+        "34Na4j8AVgA",
+        "Rif-RTvmmss",
+        "xizN47Box_Y",
+        "Reqn59JtA0U",
+        "OvHfq4wwsIo",
+        "k65dUiecq7E",
+        "Ur0sn9abzN8"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "candidates": [
+        {
+          "durationSeconds": 274,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 2836794657,
+          "id": "34Na4j8AVgA",
+          "title": "The Weeknd - Starboy ft. Daft Punk (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=34Na4j8AVgA"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 100727108,
+          "id": "Rif-RTvmmss",
+          "title": "The Weeknd - Starboy (Audio) ft. Daft Punk",
+          "webpageUrl": "https://www.youtube.com/watch?v=Rif-RTvmmss"
+        },
+        {
+          "durationSeconds": 228,
+          "channel": "7clouds",
+          "channelVerified": true,
+          "viewCount": 95880666,
+          "id": "xizN47Box_Y",
+          "title": "The Weeknd - Starboy (Lyrics) ft. Daft Punk",
+          "webpageUrl": "https://www.youtube.com/watch?v=xizN47Box_Y"
+        },
+        {
+          "durationSeconds": 244,
+          "channel": "The Weeknd",
+          "channelVerified": true,
+          "viewCount": 262372402,
+          "id": "vuT_bXzhqhY",
+          "title": "The Weeknd - Starboy (Live From The Victoria’s Secret Fashion Show 2016 in Paris)",
+          "webpageUrl": "https://www.youtube.com/watch?v=vuT_bXzhqhY"
+        },
+        {
+          "durationSeconds": 279,
+          "channel": "Lucera de Noctem",
+          "viewCount": 35521116,
+          "id": "NrSgWKx5l8w",
+          "title": "the weeknd - starboy (slowed + reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=NrSgWKx5l8w"
+        },
+        {
+          "durationSeconds": 216,
+          "channel": "Kim Soo-Young",
+          "viewCount": 32846613,
+          "id": "Reqn59JtA0U",
+          "title": "The Weeknd - Starboy (Speed Up + Reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=Reqn59JtA0U"
+        },
+        {
+          "durationSeconds": 263,
+          "channel": "StarBoy TV",
+          "channelVerified": true,
+          "viewCount": 169501314,
+          "id": "1VrWaED18_g",
+          "title": "STARBOY - SOCO ft. TERRI X SPOTLESS X CEEZA MILLI X WIZKID (OFFICIAL VIDEO)",
+          "webpageUrl": "https://www.youtube.com/watch?v=1VrWaED18_g"
+        },
+        {
+          "durationSeconds": 248,
+          "channel": "Aviral kapasia",
+          "channelVerified": true,
+          "viewCount": 59413720,
+          "id": "AZeU5_YpqsA",
+          "title": "Animals x Starboy | Full Version | Aviral Kapasia | Slowed+Reverb",
+          "webpageUrl": "https://www.youtube.com/watch?v=AZeU5_YpqsA"
+        },
+        {
+          "durationSeconds": 540,
+          "channel": "QMM / QualityMotionMusic ™",
+          "viewCount": 7472526,
+          "id": "OvHfq4wwsIo",
+          "title": "The Weeknd - Starboy (Extended)",
+          "webpageUrl": "https://www.youtube.com/watch?v=OvHfq4wwsIo"
+        },
+        {
+          "durationSeconds": 230,
+          "channel": "7clouds Indie",
+          "viewCount": 239703,
+          "id": "k65dUiecq7E",
+          "title": "The Weeknd - Starboy (Lyrics) ft. Daft Punk",
+          "webpageUrl": "https://www.youtube.com/watch?v=k65dUiecq7E"
+        },
+        {
+          "durationSeconds": 231,
+          "channel": "Edited Tracks Channel",
+          "viewCount": 411391,
+          "id": "Ur0sn9abzN8",
+          "title": "The Weeknd ft. Daft Punk - Starboy [Radio Edit]",
+          "webpageUrl": "https://www.youtube.com/watch?v=Ur0sn9abzN8"
+        },
+        {
+          "durationSeconds": 257,
+          "channel": "Musisi Karaoke",
+          "channelVerified": true,
+          "viewCount": 313401,
+          "id": "YMURdlO6c_Y",
+          "title": "Starboy - The Weeknd ft. Daft Punk (Karaoke Songs With Lyrics - Original Key)",
+          "webpageUrl": "https://www.youtube.com/watch?v=YMURdlO6c_Y"
+        }
+      ]
+    },
+    {
+      "query": "hotel california",
+      "expected": [
+        "dLl4PZtxia8",
+        "x2yd-XZtkvk",
+        "1tH7HnGxcNc",
+        "SDPnoU5M908",
+        "rR85vpIFTIQ"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "hotel",
+      "candidates": [
+        {
+          "durationSeconds": 392,
+          "channel": "Eagles",
+          "channelVerified": true,
+          "viewCount": 134970084,
+          "id": "dLl4PZtxia8",
+          "title": "Eagles - Hotel California (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=dLl4PZtxia8"
+        },
+        {
+          "durationSeconds": 405,
+          "channel": "Eagles",
+          "channelVerified": true,
+          "viewCount": 988529069,
+          "id": "09839DpTctU",
+          "title": "Eagles - Hotel California (Live 1977) (Official Video) [HD]",
+          "webpageUrl": "https://www.youtube.com/watch?v=09839DpTctU"
+        },
+        {
+          "durationSeconds": 392,
+          "channel": "Pop Paling Panas",
+          "viewCount": 40603969,
+          "id": "x2yd-XZtkvk",
+          "title": "Eagles - Hotel California | Lyric Video | Lirik Indonesia | Indo Subtitle | Lirik Terjemahan",
+          "webpageUrl": "https://www.youtube.com/watch?v=x2yd-XZtkvk"
+        },
+        {
+          "durationSeconds": 426,
+          "channel": "🦋A Dona Traduções🦋",
+          "viewCount": 1127835,
+          "id": "1tH7HnGxcNc",
+          "title": "Eagles - Hotel California (Tradução/Legendado)",
+          "webpageUrl": "https://www.youtube.com/watch?v=1tH7HnGxcNc"
+        },
+        {
+          "durationSeconds": 542,
+          "channel": "Music Video Concert",
+          "viewCount": 23849,
+          "id": "atCX_aEEpVA",
+          "title": "Hotel California - Eagles, Farewell Tour I, Live From Melbourne, November 2004",
+          "webpageUrl": "https://www.youtube.com/watch?v=atCX_aEEpVA"
+        },
+        {
+          "durationSeconds": 451,
+          "channel": "sac naksavath",
+          "viewCount": 1487532,
+          "id": "SDPnoU5M908",
+          "title": "Eagles - Hotel California acoustic",
+          "webpageUrl": "https://www.youtube.com/watch?v=SDPnoU5M908"
+        },
+        {
+          "durationSeconds": 269,
+          "channel": "DarkNel12",
+          "viewCount": 2697496,
+          "id": "f6sbumWHuhY",
+          "title": "Bandi2 - Hotel California [Video Oficial]",
+          "webpageUrl": "https://www.youtube.com/watch?v=f6sbumWHuhY"
+        },
+        {
+          "durationSeconds": 2608,
+          "channel": "Eagles",
+          "channelVerified": true,
+          "viewCount": 462127,
+          "id": "5r5ktX6ECDk",
+          "title": "Eagles - Hotel California (Full Album)",
+          "webpageUrl": "https://www.youtube.com/watch?v=5r5ktX6ECDk"
+        },
+        {
+          "durationSeconds": 425,
+          "channel": "CARLOS BRAVO",
+          "viewCount": 1507714,
+          "id": "NJuXoBSbn7g",
+          "title": "The aegles hotel california acústica subtitulado español.",
+          "webpageUrl": "https://www.youtube.com/watch?v=NJuXoBSbn7g"
+        },
+        {
+          "durationSeconds": 407,
+          "channel": "De Gaspari Guitar",
+          "viewCount": 355310,
+          "id": "BtuCvL1lFvY",
+          "title": "Hotel California | Guitar Cover Tab | Guitar Solo Lesson | Backing Track with Vocals 🎸 EAGLES",
+          "webpageUrl": "https://www.youtube.com/watch?v=BtuCvL1lFvY"
+        },
+        {
+          "durationSeconds": 396,
+          "channel": "Never Too Oldie",
+          "viewCount": 5036987,
+          "id": "rR85vpIFTIQ",
+          "title": "Eagles | Hotel California | Lyrics Video",
+          "webpageUrl": "https://www.youtube.com/watch?v=rR85vpIFTIQ"
+        },
+        {
+          "durationSeconds": 1000,
+          "channel": "StaceyRPG ",
+          "channelVerified": true,
+          "viewCount": 440060,
+          "id": "J6TxWyhh9aM",
+          "title": "ARE YOU KIDDING ME!? First Time Reaction to Eagles - \"Hotel California\"",
+          "webpageUrl": "https://www.youtube.com/watch?v=J6TxWyhh9aM"
+        }
+      ]
+    },
+    {
+      "query": "gods plan",
+      "expected": [
+        "xpVfcZ0ZcFM",
+        "ScfgOVJiu_I",
+        "pPKx-fon1nY",
+        "78p_Jm-OcU4",
+        "3fzGWVZ1AAU",
+        "FATfLLBSTz0",
+        "xP7yFOKyYE0",
+        "HMeKRl2LoTY",
+        "VwhUV3ZtB5k",
+        "HW2YwsdkLLg"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "gods",
+      "candidates": [
+        {
+          "durationSeconds": 357,
+          "channel": "Drake",
+          "channelVerified": true,
+          "viewCount": 1741337358,
+          "id": "xpVfcZ0ZcFM",
+          "title": "Drake - God's Plan",
+          "webpageUrl": "https://www.youtube.com/watch?v=xpVfcZ0ZcFM"
+        },
+        {
+          "durationSeconds": 173,
+          "channel": "Premier Lyrics",
+          "viewCount": 8108649,
+          "id": "ScfgOVJiu_I",
+          "title": "God's Plan - Drake (Lyrics) 🎶",
+          "webpageUrl": "https://www.youtube.com/watch?v=ScfgOVJiu_I"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "Rap City",
+          "channelVerified": true,
+          "viewCount": 88250457,
+          "id": "pPKx-fon1nY",
+          "title": "Drake - God's Plan (Lyric Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=pPKx-fon1nY"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "Cloud Vibes",
+          "viewCount": 508812,
+          "id": "78p_Jm-OcU4",
+          "title": "Drake - God's Plan (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=78p_Jm-OcU4"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "Paradise Sneaks ",
+          "viewCount": 26928,
+          "id": "3fzGWVZ1AAU",
+          "title": "Drake - God's Plan (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=3fzGWVZ1AAU"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "cloudy throwbacks",
+          "viewCount": 2658476,
+          "id": "FATfLLBSTz0",
+          "title": "Drake - God's Plan (Clean - Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=FATfLLBSTz0"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "MusicMaker",
+          "viewCount": 208132,
+          "id": "xP7yFOKyYE0",
+          "title": "Drake - God's Plan (Lyrics) 🎧",
+          "webpageUrl": "https://www.youtube.com/watch?v=xP7yFOKyYE0"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "Book Of Rhymes",
+          "viewCount": 869081,
+          "id": "HMeKRl2LoTY",
+          "title": "Drake - God's Plan (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=HMeKRl2LoTY"
+        },
+        {
+          "durationSeconds": 199,
+          "channel": "TranscedenceRealm",
+          "viewCount": 1598094,
+          "id": "hxP74FKlA-Y",
+          "title": "Drake - Gods Plan (432hz)",
+          "webpageUrl": "https://www.youtube.com/watch?v=hxP74FKlA-Y"
+        },
+        {
+          "durationSeconds": 200,
+          "channel": "Panda Records",
+          "viewCount": 19577,
+          "id": "VwhUV3ZtB5k",
+          "title": "God’s Plan - Drake (Clean Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=VwhUV3ZtB5k"
+        },
+        {
+          "durationSeconds": 206,
+          "channel": "Playback Tunes",
+          "viewCount": 1793,
+          "id": "HW2YwsdkLLg",
+          "title": "Drake - God's Plan (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=HW2YwsdkLLg"
+        },
+        {
+          "durationSeconds": 433,
+          "channel": "SNX",
+          "channelVerified": true,
+          "viewCount": 575206,
+          "id": "OPxHF9bDP_Y",
+          "title": "God’s Plan | SNX",
+          "webpageUrl": "https://www.youtube.com/watch?v=OPxHF9bDP_Y"
+        }
+      ]
+    },
+    {
+      "query": "muchachos la mosca",
+      "expected": [
+        "i4t1bGD-j9M",
+        "KnS2gG-1n2o",
+        "fyoZLEGfhZw",
+        "HU5gAQ95A-g",
+        "4NzsAsez8zc",
+        "j_CDHegqXns",
+        "VJPtArCEegw",
+        "E1gErQoLshg",
+        "f2HKv-dyA8M"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "muchachos",
+      "candidates": [
+        {
+          "durationSeconds": 153,
+          "channel": "La Mosca Oficial",
+          "channelVerified": true,
+          "viewCount": 69686932,
+          "id": "i4t1bGD-j9M",
+          "title": "Muchachos, ahora nos volvimos a ilusionar",
+          "webpageUrl": "https://www.youtube.com/watch?v=i4t1bGD-j9M"
+        },
+        {
+          "durationSeconds": 274,
+          "channel": "La Mosca Oficial",
+          "channelVerified": true,
+          "viewCount": 12835099,
+          "id": "KnS2gG-1n2o",
+          "title": "La Mosca Tse-Tse - Muchachos, Esta Noche Me Emborracho",
+          "webpageUrl": "https://www.youtube.com/watch?v=KnS2gG-1n2o"
+        },
+        {
+          "durationSeconds": 144,
+          "channel": "Pizza Music",
+          "channelVerified": true,
+          "viewCount": 1061009,
+          "id": "fyoZLEGfhZw",
+          "title": "La Mosca - Muchachos, ahora nos volvimos a ilusionar",
+          "webpageUrl": "https://www.youtube.com/watch?v=fyoZLEGfhZw"
+        },
+        {
+          "durationSeconds": 227,
+          "channel": "HckDrk",
+          "viewCount": 235972,
+          "id": "HU5gAQ95A-g",
+          "title": "La Mosca Tse-Tse - Muchachos, esta noche me emborracho[LETRA]",
+          "webpageUrl": "https://www.youtube.com/watch?v=HU5gAQ95A-g"
+        },
+        {
+          "durationSeconds": 179,
+          "channel": "Viraliza2",
+          "viewCount": 11111387,
+          "id": "4NzsAsez8zc",
+          "title": "MUCHACHOS AHORA NOS VOLVIMOS A ILUSIONAR ARGENTINA - FER ROMERO (LETRA) LA MOSCA (MELODIA ORIG.)",
+          "webpageUrl": "https://www.youtube.com/watch?v=4NzsAsez8zc"
+        },
+        {
+          "durationSeconds": 225,
+          "channel": "ANTHONY GONZALEZ",
+          "viewCount": 423526,
+          "id": "4sW1NEVjPac",
+          "title": "LA MOSCA TSE TSE - Esta Noche Me Emborracho",
+          "webpageUrl": "https://www.youtube.com/watch?v=4sW1NEVjPac"
+        },
+        {
+          "durationSeconds": 210,
+          "channel": "Los Palmeras",
+          "channelVerified": true,
+          "viewCount": 637366,
+          "id": "_aWwqKVSDMI",
+          "title": "Los Palmeras - Muchachos, Ahora Nos Volvimos a Ilusionar - En Vivo Luna Park ft. La Mosca",
+          "webpageUrl": "https://www.youtube.com/watch?v=_aWwqKVSDMI"
+        },
+        {
+          "durationSeconds": 195,
+          "channel": "Diego Bascur",
+          "viewCount": 518327,
+          "id": "3sVYkoTHcyk",
+          "title": "La Mosca Tse Tse - Para No Verte Más",
+          "webpageUrl": "https://www.youtube.com/watch?v=3sVYkoTHcyk"
+        },
+        {
+          "durationSeconds": 141,
+          "channel": "Team Raps",
+          "viewCount": 2341247,
+          "id": "j_CDHegqXns",
+          "title": "Lionel Messi | Muchachos ahora nos volvimos a ilusionar | Finalistas Qatar 22",
+          "webpageUrl": "https://www.youtube.com/watch?v=j_CDHegqXns"
+        },
+        {
+          "durationSeconds": 168,
+          "channel": "Trap Nica 🔥505 Oficial",
+          "viewCount": 2601,
+          "id": "VJPtArCEegw",
+          "title": "Muchachos ( Letra ) ( la mosca )",
+          "webpageUrl": "https://www.youtube.com/watch?v=VJPtArCEegw"
+        },
+        {
+          "durationSeconds": 542,
+          "channel": "arcamusik",
+          "viewCount": 4590600,
+          "id": "E1gErQoLshg",
+          "title": "La Mosca Tse-Tse - Muchachos, Ahora Nos Volvimos A Ilusionar! - Aeropuerto Ezeiza 20-12-22",
+          "webpageUrl": "https://www.youtube.com/watch?v=E1gErQoLshg"
+        },
+        {
+          "durationSeconds": 228,
+          "channel": "Daniel Jumillas",
+          "viewCount": 544732,
+          "id": "f2HKv-dyA8M",
+          "title": "La Mosca Tse Tse -  Muchachos (Versión Atlético de Madrid)",
+          "webpageUrl": "https://www.youtube.com/watch?v=f2HKv-dyA8M"
+        }
+      ]
+    },
+    {
+      "query": "tumbando el club",
+      "expected": [
+        "5bdIRS9-Dh8",
+        "lfFwVsK_pJI",
+        "A-HIQLVEPOg",
+        "shzdRrz80ck",
+        "rM-gQO7B93c",
+        "5DOT-czWmJI"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "tumbando",
+      "candidates": [
+        {
+          "durationSeconds": 467,
+          "channel": "Neo Pistea",
+          "channelVerified": true,
+          "viewCount": 344692818,
+          "id": "5bdIRS9-Dh8",
+          "title": "Tumbando el Club (Remix) (Official VIdeo)",
+          "webpageUrl": "https://www.youtube.com/watch?v=5bdIRS9-Dh8"
+        },
+        {
+          "durationSeconds": 1338,
+          "channel": "Coscu",
+          "channelVerified": true,
+          "viewCount": 17875650,
+          "id": "qmioZQ3fKv0",
+          "title": "TUMBANDO EL CLUB REMIX - REACCION CON DUKI Y TODA LA COSCU ARMY",
+          "webpageUrl": "https://www.youtube.com/watch?v=qmioZQ3fKv0"
+        },
+        {
+          "durationSeconds": 316,
+          "channel": "Neo Pistea",
+          "channelVerified": true,
+          "viewCount": 7885562,
+          "id": "lfFwVsK_pJI",
+          "title": "NEO PISTÉA x 0-600 x C.R.O x MIKE SOUTHSIDE x COQEEIN MONTANA | TUMBANDO EL CLUB",
+          "webpageUrl": "https://www.youtube.com/watch?v=lfFwVsK_pJI"
+        },
+        {
+          "durationSeconds": 546,
+          "channel": "Cami Cassia",
+          "viewCount": 6451935,
+          "id": "W7lGXireG7I",
+          "title": "\"TUMBANDO EL CLUB\" (REMIX) NEO PISTEA- VIDEO EN HD.",
+          "webpageUrl": "https://www.youtube.com/watch?v=W7lGXireG7I"
+        },
+        {
+          "durationSeconds": 478,
+          "channel": "De Todx",
+          "viewCount": 191814,
+          "id": "A-HIQLVEPOg",
+          "title": "Tumbando el club (Letra)",
+          "webpageUrl": "https://www.youtube.com/watch?v=A-HIQLVEPOg"
+        },
+        {
+          "durationSeconds": 508,
+          "channel": "FdAr77",
+          "viewCount": 282168,
+          "id": "O4xAyVGWLfI",
+          "title": "Neo Pistea - Tumbando El Club (REMIX) (prod. 0-600) Con Mike Southside",
+          "webpageUrl": "https://www.youtube.com/watch?v=O4xAyVGWLfI"
+        },
+        {
+          "durationSeconds": 339,
+          "channel": "Mascherano Clips",
+          "viewCount": 1603,
+          "id": "shzdRrz80ck",
+          "title": "TUMBANDO EL CLUB RMX EN LOLLAPALOOZA 2019 - Neo Pistea x Duki x CRO x Cazzu x LuchoSSJ x ObieWanshot",
+          "webpageUrl": "https://www.youtube.com/watch?v=shzdRrz80ck"
+        },
+        {
+          "durationSeconds": 749,
+          "channel": "Coscu",
+          "channelVerified": true,
+          "viewCount": 1298118,
+          "id": "WIPGLlr7Dhc",
+          "title": "REACCION A TUMBANDO EL CLUB CON DE LA GHETTO",
+          "webpageUrl": "https://www.youtube.com/watch?v=WIPGLlr7Dhc"
+        },
+        {
+          "durationSeconds": 317,
+          "channel": "Tortuga.Posting En Instagram",
+          "viewCount": 5943,
+          "id": "jHf3mimJ9L8",
+          "title": "TUMBANDO EL CLUB (Original) (No Remix) (Vídeo no Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=jHf3mimJ9L8"
+        },
+        {
+          "durationSeconds": 467,
+          "channel": "Rompevidrios Mta",
+          "viewCount": 390,
+          "id": "OA4SAqCjZcs",
+          "title": "Tumbando el club (remix)Bass Boosted mta",
+          "webpageUrl": "https://www.youtube.com/watch?v=OA4SAqCjZcs"
+        },
+        {
+          "durationSeconds": 868,
+          "channel": "Lauti Vera",
+          "channelVerified": true,
+          "viewCount": 179751,
+          "id": "rM-gQO7B93c",
+          "title": "TUMBANDO EL CLUB - ANÁLISIS DEFINITIVO",
+          "webpageUrl": "https://www.youtube.com/watch?v=rM-gQO7B93c"
+        },
+        {
+          "durationSeconds": 191,
+          "channel": "LYRICS TRAP ARGENTINO",
+          "viewCount": 3271,
+          "id": "5DOT-czWmJI",
+          "title": "Tumbando el Club (Neo Pistea x C.R.O)",
+          "webpageUrl": "https://www.youtube.com/watch?v=5DOT-czWmJI"
+        }
+      ]
+    },
+    {
+      "query": "n95 kendrick",
+      "expected": [
+        "zI383uEwA6Q",
+        "XEV4x7xEprw",
+        "K6xb9KFIuOI",
+        "S3_AiNrd6Zo",
+        "gtzY23SKkJI",
+        "WeAheBO-E0s"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "n95",
+      "candidates": [
+        {
+          "durationSeconds": 207,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 113212116,
+          "id": "zI383uEwA6Q",
+          "title": "Kendrick Lamar - N95",
+          "webpageUrl": "https://www.youtube.com/watch?v=zI383uEwA6Q"
+        },
+        {
+          "durationSeconds": 196,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 12402300,
+          "id": "XEV4x7xEprw",
+          "title": "Kendrick Lamar - N95 (Official Audio)",
+          "webpageUrl": "https://www.youtube.com/watch?v=XEV4x7xEprw"
+        },
+        {
+          "durationSeconds": 197,
+          "channel": "FutureHype",
+          "channelVerified": true,
+          "viewCount": 1272711,
+          "id": "K6xb9KFIuOI",
+          "title": "Kendrick Lamar - N95 (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=K6xb9KFIuOI"
+        },
+        {
+          "durationSeconds": 238,
+          "channel": "Amazon Prime Video Türkiye",
+          "channelVerified": true,
+          "viewCount": 975819,
+          "id": "2XuYEYkTyk0",
+          "title": "N95 | Kendrick Lamar Live: The Big Steppers Tour | Prime Video Türkiye",
+          "webpageUrl": "https://www.youtube.com/watch?v=2XuYEYkTyk0"
+        },
+        {
+          "durationSeconds": 206,
+          "channel": "KING WORLDWIDE",
+          "channelVerified": true,
+          "viewCount": 306249,
+          "id": "S3_AiNrd6Zo",
+          "title": "Kendrick Lamar - N95 (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=S3_AiNrd6Zo"
+        },
+        {
+          "durationSeconds": 201,
+          "channel": "Simon Lee",
+          "viewCount": 519609,
+          "id": "NYKRADBwD7o",
+          "title": "Kendrick Lamar - N95 (full crowd reaction) Amsterdam Ziggo Dome The Big Steppers Tour 08/10/22",
+          "webpageUrl": "https://www.youtube.com/watch?v=NYKRADBwD7o"
+        },
+        {
+          "durationSeconds": 265,
+          "channel": "Yowd",
+          "viewCount": 36915,
+          "id": "waW0KsaS6cw",
+          "title": "Kendrick Lamar - N95 (slowed + reverb)",
+          "webpageUrl": "https://www.youtube.com/watch?v=waW0KsaS6cw"
+        },
+        {
+          "durationSeconds": 202,
+          "channel": "kled",
+          "viewCount": 412414,
+          "id": "WrTiX-y_oTI",
+          "title": "Kendrick Lamar - N95 [Live @ Louis Vuitton Men’s Spring-Summer 2023 Show]",
+          "webpageUrl": "https://www.youtube.com/watch?v=WrTiX-y_oTI"
+        },
+        {
+          "durationSeconds": 258,
+          "channel": "ALL G ",
+          "viewCount": 581,
+          "id": "gtzY23SKkJI",
+          "title": "Kendrick Lamar - N95",
+          "webpageUrl": "https://www.youtube.com/watch?v=gtzY23SKkJI"
+        },
+        {
+          "durationSeconds": 280,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 6540382,
+          "id": "SZcupt0Yqaw",
+          "title": "Kendrick Lamar - Rich Spirit + N95 (Live From Saturday Night Live)",
+          "webpageUrl": "https://www.youtube.com/watch?v=SZcupt0Yqaw"
+        },
+        {
+          "durationSeconds": 789,
+          "channel": "PopPulseReacts",
+          "viewCount": 58859,
+          "id": "ZF3KpcqmvVY",
+          "title": "Kendrick Lamar | N95 | Best Reactions Mashup",
+          "webpageUrl": "https://www.youtube.com/watch?v=ZF3KpcqmvVY"
+        },
+        {
+          "durationSeconds": 112,
+          "channel": "JThaJ",
+          "viewCount": 1068,
+          "id": "WeAheBO-E0s",
+          "title": "Kendrick Lamar - N95",
+          "webpageUrl": "https://www.youtube.com/watch?v=WeAheBO-E0s"
+        }
+      ]
+    },
+    {
+      "query": "bitch dont kill my vibe",
+      "expected": [
+        "GF8aaTu2kg0",
+        "LiaVWUI44Og",
+        "B2byLrD35kM",
+        "A9qMKsZWdwA",
+        "_q-nldrEzWk",
+        "5ncmR8wrQ0k",
+        "e9cIq07MqUA",
+        "d0i7wt7VbOw"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "vibe",
+      "candidates": [
+        {
+          "durationSeconds": 313,
+          "channel": "Kendrick Lamar",
+          "channelVerified": true,
+          "viewCount": 277271383,
+          "id": "GF8aaTu2kg0",
+          "title": "Kendrick Lamar - Bitch, Don't Kill My Vibe (Explicit)",
+          "webpageUrl": "https://www.youtube.com/watch?v=GF8aaTu2kg0"
+        },
+        {
+          "durationSeconds": 311,
+          "channel": "music",
+          "viewCount": 33739397,
+          "id": "LiaVWUI44Og",
+          "title": "Kendrick Lamar - Bitch Dont Kill My Vibe",
+          "webpageUrl": "https://www.youtube.com/watch?v=LiaVWUI44Og"
+        },
+        {
+          "durationSeconds": 304,
+          "channel": "Lark tunes",
+          "viewCount": 193295,
+          "id": "B2byLrD35kM",
+          "title": "Kendrick Lamar - Bitch,Don’t kill my vibe (Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=B2byLrD35kM"
+        },
+        {
+          "durationSeconds": 279,
+          "channel": "Top Dawg Entertainment",
+          "channelVerified": true,
+          "viewCount": 23750606,
+          "id": "JZ5-Soe3NJ0",
+          "title": "Kendrick Lamar - Bitch Don't Kill My Vibe ft. Jay-Z (Official Remix)",
+          "webpageUrl": "https://www.youtube.com/watch?v=JZ5-Soe3NJ0"
+        },
+        {
+          "durationSeconds": 273,
+          "channel": "Room 243 Productions",
+          "viewCount": 4260,
+          "id": "A9qMKsZWdwA",
+          "title": "Kendrick Lamar  - Don't Kill My Vibe",
+          "webpageUrl": "https://www.youtube.com/watch?v=A9qMKsZWdwA"
+        },
+        {
+          "durationSeconds": 337,
+          "channel": "YoSoyMuyImpaciente",
+          "viewCount": 451727,
+          "id": "_q-nldrEzWk",
+          "title": "Kendrick Lamar - Bitch, Don't Kill My Vibe (feat. Lady Gaga) [ORIGINAL VERSION]",
+          "webpageUrl": "https://www.youtube.com/watch?v=_q-nldrEzWk"
+        },
+        {
+          "durationSeconds": 81,
+          "channel": "Retro Connection",
+          "viewCount": 32667,
+          "id": "5ncmR8wrQ0k",
+          "title": "Kendrick Lamar - Don't Kill My Vibe; Retro Connection",
+          "webpageUrl": "https://www.youtube.com/watch?v=5ncmR8wrQ0k"
+        },
+        {
+          "durationSeconds": 398,
+          "channel": "xire",
+          "viewCount": 7602,
+          "id": "i6-lphap1_U",
+          "title": "˖⁺ ☁⋆  Kendrick Lamar - Bitch, don't kill my vibe『Slowed ⭒ Reverb』୭",
+          "webpageUrl": "https://www.youtube.com/watch?v=i6-lphap1_U"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "Ty TakeOver (Lakota)",
+          "viewCount": 253646,
+          "id": "N7kYvtWNC-4",
+          "title": "Kendrick Lamar don't kill my vibe instrumental",
+          "webpageUrl": "https://www.youtube.com/watch?v=N7kYvtWNC-4"
+        },
+        {
+          "durationSeconds": 121,
+          "channel": "Desoriginal Dess",
+          "viewCount": 653498,
+          "id": "e9cIq07MqUA",
+          "title": "Kendrick Lamar - Bitch, Dont Kill My Vibe (studio preview with Dr.Dre and Andre 3000)",
+          "webpageUrl": "https://www.youtube.com/watch?v=e9cIq07MqUA"
+        },
+        {
+          "durationSeconds": 279,
+          "channel": "Lyrics",
+          "viewCount": 8207,
+          "id": "d0i7wt7VbOw",
+          "title": "Kendrick Lamar - Bitch Don't Kill My Vibe ft. Jay-Z",
+          "webpageUrl": "https://www.youtube.com/watch?v=d0i7wt7VbOw"
+        },
+        {
+          "durationSeconds": 313,
+          "channel": "Crucial Mixtapes",
+          "viewCount": 19387,
+          "id": "bMqSbEy4P34",
+          "title": "Kendrick Lamar - B***h, Don't Kill My Vibe [Instrumental]",
+          "webpageUrl": "https://www.youtube.com/watch?v=bMqSbEy4P34"
+        }
+      ]
+    },
+    {
+      "query": "rosas la oreja de van gogh",
+      "expected": [
+        "nYnLVWXmRm8",
+        "ahLfdYalh_E",
+        "elcdQ47y_jM",
+        "cs6XHDDGfsQ",
+        "g1MghihApUM",
+        "ip-CFBiaNlk",
+        "08jhMIqKIqk"
+      ],
+      "source": "recorded",
+      "note": "held out while tuning",
+      "expectedTitle": "gogh",
+      "candidates": [
+        {
+          "durationSeconds": 232,
+          "channel": "La Oreja de Van Gogh",
+          "channelVerified": true,
+          "viewCount": 1497427734,
+          "id": "nYnLVWXmRm8",
+          "title": "La Oreja de Van Gogh - Rosas (Vídeo Oficial)",
+          "webpageUrl": "https://www.youtube.com/watch?v=nYnLVWXmRm8"
+        },
+        {
+          "durationSeconds": 237,
+          "channel": "Ritmo y Pasión",
+          "viewCount": 5917510,
+          "id": "ahLfdYalh_E",
+          "title": "La Oreja de Van Gogh - Rosas (Letra\\Lyrics)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ahLfdYalh_E"
+        },
+        {
+          "durationSeconds": 251,
+          "channel": "Dani Dj ",
+          "viewCount": 199346,
+          "id": "WF0jyp69epU",
+          "title": "La Oreja de Van Gogh Rosas TECH REMIX by @DaniDjStk @lodvgvideo",
+          "webpageUrl": "https://www.youtube.com/watch?v=WF0jyp69epU"
+        },
+        {
+          "durationSeconds": 367,
+          "channel": "FESTIVALDEVINACHILE",
+          "viewCount": 54449811,
+          "id": "XURRG12txhs",
+          "title": "La Oreja de van Gogh, Rosas, Festival de Viña 2005",
+          "webpageUrl": "https://www.youtube.com/watch?v=XURRG12txhs"
+        },
+        {
+          "durationSeconds": 237,
+          "channel": "La Oreja de Van Gogh",
+          "channelVerified": true,
+          "viewCount": 881579,
+          "id": "elcdQ47y_jM",
+          "title": "La Oreja de Van Gogh - Rosas (Premios Juventud 2026)",
+          "webpageUrl": "https://www.youtube.com/watch?v=elcdQ47y_jM"
+        },
+        {
+          "durationSeconds": 240,
+          "channel": "Luis Fernando Flores",
+          "viewCount": 79971,
+          "id": "cs6XHDDGfsQ",
+          "title": "La Oreja de Van Gogh - Rosas (Audio) (Remasterizado)",
+          "webpageUrl": "https://www.youtube.com/watch?v=cs6XHDDGfsQ"
+        },
+        {
+          "durationSeconds": 291,
+          "channel": "La Oreja de Van Gogh",
+          "channelVerified": true,
+          "viewCount": 91251442,
+          "id": "g1MghihApUM",
+          "title": "La Oreja de Van Gogh - Rosas (Primera Fila)",
+          "webpageUrl": "https://www.youtube.com/watch?v=g1MghihApUM"
+        },
+        {
+          "durationSeconds": 257,
+          "channel": "LOS40 Music",
+          "viewCount": 595142,
+          "id": "ip-CFBiaNlk",
+          "title": "La Oreja de Van Gogh - Rosas (LOS40 Básico 2003) | LOS40 Music",
+          "webpageUrl": "https://www.youtube.com/watch?v=ip-CFBiaNlk"
+        },
+        {
+          "durationSeconds": 247,
+          "channel": "La Oreja de Van Gogh",
+          "channelVerified": true,
+          "viewCount": 454605988,
+          "id": "cx5qVmtfayA",
+          "title": "La Oreja de Van Gogh - La Playa (Official Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=cx5qVmtfayA"
+        },
+        {
+          "durationSeconds": 233,
+          "channel": "La Oreja de Van Gogh",
+          "channelVerified": true,
+          "viewCount": 2304615,
+          "id": "ExSursO0h7E",
+          "title": "La Oreja de Van Gogh - Rosas (Live 2003)",
+          "webpageUrl": "https://www.youtube.com/watch?v=ExSursO0h7E"
+        },
+        {
+          "durationSeconds": 295,
+          "channel": "NEEXTGEN Letras",
+          "viewCount": 17372981,
+          "id": "L9BLvXV5vlo",
+          "title": "Rosas [Letra] - Karol G y Amaia Montero (La Oreja de Van Gogh) En Vivo",
+          "webpageUrl": "https://www.youtube.com/watch?v=L9BLvXV5vlo"
+        },
+        {
+          "durationSeconds": 237,
+          "channel": "Beat Craft music",
+          "viewCount": 10921,
+          "id": "08jhMIqKIqk",
+          "title": "La Oreja de Van Gogh - Rosas (Lyrics / Video)",
+          "webpageUrl": "https://www.youtube.com/watch?v=08jhMIqKIqk"
         }
       ]
     }

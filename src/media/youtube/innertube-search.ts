@@ -2,9 +2,77 @@ import type { YoutubeSearchCandidate } from "./yt-dlp.js";
 
 export interface InnertubeSearchResult {
   readonly channel?: string;
+  readonly channelVerified?: boolean;
   readonly durationSeconds?: number;
   readonly id: string;
   readonly title: string;
+  readonly viewCount?: number;
+}
+
+// Deep in the list there is nearly always one "official" upload, even for a
+// query YouTube answers with car reviews.
+const TOP_RESULTS = 5;
+
+/** Whether a result list looks like songs rather than news, vlogs or films. */
+export function hasMusicResults(
+  results: readonly InnertubeSearchResult[],
+): boolean {
+  return results
+    .slice(0, TOP_RESULTS)
+    .some(
+      (r) =>
+        /official|audio|lyrics|topic/i.test(r.title) ||
+        /topic|official/i.test(r.channel ?? ""),
+    );
+}
+
+/**
+ * YouTube Music answers some queries with a single unrelated hit ("poland"
+ * gave a French football chant), so only results sharing a word with the
+ * query may replace the generic list.
+ */
+function sharesQueryWord(query: string, result: InnertubeSearchResult) {
+  const words = (value: string): string[] =>
+    value
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length > 0);
+  const wanted = new Set(words(query));
+  return words(`${result.title} ${result.channel ?? ""}`).some((word) =>
+    wanted.has(word),
+  );
+}
+
+export interface InnertubeSearches {
+  readonly videos: (query: string) => Promise<readonly InnertubeSearchResult[]>;
+  readonly music: (query: string) => Promise<readonly InnertubeSearchResult[]>;
+}
+
+/**
+ * Runs both searches at once but waits for the music one only when the
+ * generic list has no songs. When neither has any, one more generic search
+ * asks for the song by name.
+ */
+export async function findInnertubeCandidates(
+  query: string,
+  searches: InnertubeSearches = {
+    music: searchInnertubeMusicVideos,
+    videos: searchInnertubeVideos,
+  },
+): Promise<YoutubeSearchCandidate[] | undefined> {
+  const music = searches.music(query).catch(() => []);
+  const results = await searches.videos(query).catch(() => []);
+  if (hasMusicResults(results)) return pickInnertubeCandidates(results, []);
+  const musicResults = (await music).filter((result) =>
+    sharesQueryWord(query, result),
+  );
+  if (results.length > 0 && musicResults.length === 0) {
+    const songs = await searches.videos(`${query} song`).catch(() => []);
+    if (hasMusicResults(songs)) return pickInnertubeCandidates(songs, []);
+  }
+  return pickInnertubeCandidates(results, musicResults);
 }
 
 /**
@@ -23,17 +91,16 @@ export function pickInnertubeCandidates(
       ? {}
       : { durationSeconds: result.durationSeconds }),
     ...(result.channel === undefined ? {} : { channel: result.channel }),
+    ...(result.channelVerified === undefined
+      ? {}
+      : { channelVerified: result.channelVerified }),
+    ...(result.viewCount === undefined ? {} : { viewCount: result.viewCount }),
     id: result.id,
     title: result.title,
     webpageUrl: `https://www.youtube.com/watch?v=${result.id}`,
   });
   if (results.length > 0) {
-    const hasMusicLike = results.some(
-      (r) =>
-        /official|audio|lyrics|topic/i.test(r.title) ||
-        /topic|official/i.test(r.channel ?? ""),
-    );
-    if (!hasMusicLike && musicResults.length > 0) {
+    if (!hasMusicResults(results) && musicResults.length > 0) {
       return musicResults.map(toCandidate);
     }
     return results.map(toCandidate);
@@ -165,6 +232,7 @@ function parseInnertubeSearch(body: unknown): readonly InnertubeSearchResult[] {
       if (typeof id !== "string" || id.length === 0 || title.length === 0) {
         continue;
       }
+      const viewCount = viewCountOf(video);
       results.push({
         ...(channelOf(video) === undefined
           ? {}
@@ -172,6 +240,8 @@ function parseInnertubeSearch(body: unknown): readonly InnertubeSearchResult[] {
         ...(lengthSeconds(video.lengthText) === undefined
           ? {}
           : { durationSeconds: lengthSeconds(video.lengthText)! }),
+        ...(isVerifiedOwner(video) ? { channelVerified: true } : {}),
+        ...(viewCount === undefined ? {} : { viewCount }),
         id,
         title,
       });
@@ -416,6 +486,25 @@ function channelOf(video: Record<string, unknown>): string | undefined {
     if (typeof first === "string" && first.length > 0) return first;
   }
   return undefined;
+}
+
+function viewCountOf(video: Record<string, unknown>): number | undefined {
+  const match = /^([\d.,]+) views?$/.exec(textOf(video.viewCountText));
+  if (match === null) return undefined;
+  const count = Number(match[1]!.replace(/[.,]/g, ""));
+  return Number.isSafeInteger(count) && count > 0 ? count : undefined;
+}
+
+function isVerifiedOwner(video: Record<string, unknown>): boolean {
+  if (!Array.isArray(video.ownerBadges)) return false;
+  return (video.ownerBadges as unknown[]).some((badge) => {
+    const renderer = (badge as Record<string, unknown> | undefined)
+      ?.metadataBadgeRenderer as Record<string, unknown> | undefined;
+    return (
+      typeof renderer?.style === "string" &&
+      renderer.style.startsWith("BADGE_STYLE_TYPE_VERIFIED")
+    );
+  });
 }
 
 function lengthSeconds(value: unknown): number | undefined {

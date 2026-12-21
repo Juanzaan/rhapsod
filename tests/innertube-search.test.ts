@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { searchInnertubeVideos } from "../src/media/youtube/innertube-search.js";
+import {
+  findInnertubeCandidates,
+  searchInnertubeVideos,
+} from "../src/media/youtube/innertube-search.js";
 
 function jsonResponse(status: number, body: unknown): Response {
   return {
@@ -109,5 +112,100 @@ describe("searchInnertubeVideos", () => {
       throw new Error("network down");
     }) as unknown as typeof fetch;
     expect(await searchInnertubeVideos("q", { fetchImpl })).toEqual([]);
+  });
+});
+
+describe("search popularity fields", () => {
+  it("reads views and the verified badge", async () => {
+    const fetchImpl = (() =>
+      Promise.resolve(
+        Response.json({
+          contents: {
+            twoColumnSearchResultsRenderer: {
+              primaryContents: {
+                sectionListRenderer: {
+                  contents: [
+                    {
+                      itemSectionRenderer: {
+                        contents: [
+                          {
+                            videoRenderer: {
+                              ownerBadges: [
+                                {
+                                  metadataBadgeRenderer: {
+                                    style: "BADGE_STYLE_TYPE_VERIFIED_ARTIST",
+                                  },
+                                },
+                              ],
+                              title: { simpleText: "Song" },
+                              videoId: "a",
+                              viewCountText: { simpleText: "2,410,805 views" },
+                            },
+                          },
+                          {
+                            videoRenderer: {
+                              title: { simpleText: "Live now" },
+                              videoId: "b",
+                              viewCountText: {
+                                runs: [{ text: "53" }, { text: " watching" }],
+                              },
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      )) as unknown as typeof fetch;
+    expect(await searchInnertubeVideos("song", { fetchImpl })).toEqual([
+      { channelVerified: true, id: "a", title: "Song", viewCount: 2_410_805 },
+      { id: "b", title: "Live now" },
+    ]);
+  });
+});
+
+describe("findInnertubeCandidates", () => {
+  const song = { id: "song", title: "Lil Yachty - Poland (Official Video)" };
+  const vlog = { id: "vlog", title: "First time in Poland" };
+
+  it("does not wait for the music search when the first one has songs", async () => {
+    const found = await findInnertubeCandidates("poland lil yachty", {
+      music: () => new Promise(() => undefined),
+      videos: () => Promise.resolve([song]),
+    });
+    expect(found?.map(({ id }) => id)).toEqual(["song"]);
+  });
+
+  it("uses the music results when the first search has no songs", async () => {
+    const found = await findInnertubeCandidates("poland", {
+      music: () => Promise.resolve([song]),
+      videos: () => Promise.resolve([vlog]),
+    });
+    expect(found?.map(({ id }) => id)).toEqual(["song"]);
+  });
+
+  it("drops unrelated music results and asks for the song by name", async () => {
+    const queries: string[] = [];
+    const found = await findInnertubeCandidates("poland", {
+      music: () =>
+        Promise.resolve([{ id: "chant", title: "Ramenez la coupe" }]),
+      videos: (query) => {
+        queries.push(query);
+        return Promise.resolve(query === "poland" ? [vlog] : [song]);
+      },
+    });
+    expect(queries).toEqual(["poland", "poland song"]);
+    expect(found?.map(({ id }) => id)).toEqual(["song"]);
+  });
+
+  it("returns undefined when every search fails, so yt-dlp takes over", async () => {
+    const fail = () => Promise.reject(new Error("offline"));
+    expect(
+      await findInnertubeCandidates("poland", { music: fail, videos: fail }),
+    ).toBeUndefined();
   });
 });
