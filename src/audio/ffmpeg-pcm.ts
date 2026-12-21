@@ -308,8 +308,9 @@ export function isFfmpegExit(message: string): boolean {
 
 const PCM_BYTES_PER_SECOND = SAMPLE_RATE * CHANNELS * 2;
 
-const FFMPEG_403_RETRY_COUNT = 2;
-const FFMPEG_403_RETRY_DELAY_MS = 1_500;
+// Most CDN 403s clear at once, so the first retry comes early.
+const FFMPEG_403_RETRY_DELAYS_MS = [400, 1_000, 1_600];
+const FFMPEG_403_PROXY_DELAY_MS = 400;
 
 export function createFfmpegPcmStream(
   url: string,
@@ -401,9 +402,10 @@ export function createFfmpegPcmStream(
       // The player stays in "buffering" and receives audio when a retry succeeds.
       // After the direct retries are exhausted, one last attempt goes through
       // the configured proxy egress (e.g. Cloudflare WARP) when available.
-      if (isForbiddenResponse(stderr) && retries < FFMPEG_403_RETRY_COUNT) {
+      const retryDelayMs = FFMPEG_403_RETRY_DELAYS_MS[retries];
+      if (isForbiddenResponse(stderr) && retryDelayMs !== undefined) {
         retries++;
-        retryTimer = setTimeout(() => start(false), FFMPEG_403_RETRY_DELAY_MS);
+        retryTimer = setTimeout(() => start(false), retryDelayMs);
         retryTimer.unref();
         return;
       }
@@ -413,7 +415,7 @@ export function createFfmpegPcmStream(
         options.proxyUrl !== undefined &&
         options.proxyUrl.length > 0
       ) {
-        retryTimer = setTimeout(() => start(true), FFMPEG_403_RETRY_DELAY_MS);
+        retryTimer = setTimeout(() => start(true), FFMPEG_403_PROXY_DELAY_MS);
         retryTimer.unref();
         return;
       }

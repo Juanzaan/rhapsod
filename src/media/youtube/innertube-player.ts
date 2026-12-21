@@ -1,3 +1,5 @@
+import { firstUsable } from "../../lib/first-usable.js";
+
 export interface InnertubePlayerOptions {
   readonly fetchImpl?: typeof fetch;
   readonly signal?: AbortSignal;
@@ -84,6 +86,7 @@ const INNERTUBE_CLIENTS: readonly InnertubeClient[] = [
   },
 ];
 const DEFAULT_TIMEOUT_MS = 5_000;
+const CLIENT_HEDGE_MS = 400;
 
 export async function fetchInnertubePlayerAudioUrl(
   videoId: string,
@@ -123,33 +126,43 @@ export async function fetchInnertubePlayerTrack(
   };
 }
 
-// A client that answers without a usable URL moves on to the next one; a
-// timeout or abort ends the chain, so the worst case before the yt-dlp
-// fallback stays at one timeout.
-async function fetchPlayableResponse(
+type PlayableResponse = InnertubePlayerAudio & {
+  readonly body: InnertubePlayerResponse;
+};
+
+// Clients run one at a time while they answer promptly. One that has not
+// answered after CLIENT_HEDGE_MS gets company instead of the whole timeout,
+// and the first usable URL wins.
+function fetchPlayableResponse(
   videoId: string,
   options: InnertubePlayerOptions,
-): Promise<
-  | (InnertubePlayerAudio & { readonly body: InnertubePlayerResponse })
-  | undefined
-> {
-  for (const client of INNERTUBE_CLIENTS) {
-    const attempt = await fetchPlayerResponse(videoId, client, options);
-    if (attempt === "stop") return undefined;
-    const audioUrl =
-      attempt === undefined ? undefined : preferredAudioUrl(attempt);
-    if (attempt !== undefined && audioUrl !== undefined)
-      return { audioUrl, body: attempt, client: client.name };
-  }
-  return undefined;
+): Promise<PlayableResponse | undefined> {
+  const losers = new AbortController();
+  const signal =
+    options.signal === undefined
+      ? losers.signal
+      : AbortSignal.any([options.signal, losers.signal]);
+  return firstUsable(
+    INNERTUBE_CLIENTS.map((client) => async () => {
+      const body = await fetchPlayerResponse(videoId, client, {
+        ...options,
+        signal,
+      });
+      const audioUrl = body === undefined ? undefined : preferredAudioUrl(body);
+      return body === undefined || audioUrl === undefined
+        ? undefined
+        : { audioUrl, body, client: client.name };
+    }),
+    CLIENT_HEDGE_MS,
+  ).finally(() => losers.abort());
 }
 
 async function fetchPlayerResponse(
   videoId: string,
   client: InnertubeClient,
   options: InnertubePlayerOptions,
-): Promise<InnertubePlayerResponse | "stop" | undefined> {
-  if (options.signal?.aborted) return "stop";
+): Promise<InnertubePlayerResponse | undefined> {
+  if (options.signal?.aborted) return undefined;
   const fetchImpl = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const controller = new AbortController();
@@ -183,7 +196,7 @@ async function fetchPlayerResponse(
     const body = (await response.json()) as InnertubePlayerResponse;
     return body.playabilityStatus?.status === "OK" ? body : undefined;
   } catch {
-    return signal.aborted ? "stop" : undefined;
+    return undefined;
   } finally {
     clearTimeout(timer);
   }

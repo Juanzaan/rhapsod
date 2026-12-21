@@ -30,7 +30,7 @@ class FakeYoutubeDL:
         self.options = options
 
     def extract_info(self, url, download=False):
-        raise AssertionError("tests replace Daemon._extract or _head_status")
+        raise AssertionError("tests replace Daemon._extract or _proxied_status")
 
 
 sys.modules["yt_dlp"] = types.SimpleNamespace(YoutubeDL=FakeYoutubeDL)
@@ -62,6 +62,37 @@ class CookieOptionsTest(unittest.TestCase):
             self.assertEqual(
                 daemon_module.cookie_options(path), {"cookiefile": path}
             )
+
+
+class MemoryCacheTest(unittest.TestCase):
+    def test_keeps_only_the_latest_players(self):
+        cache = daemon_module.MemoryCache()
+        cache.store("challenge-solver", "core", {"code": "x"})
+        for number in range(daemon_module.MAX_PLAYER_ENTRIES + 2):
+            cache.store("challenge-solver", f"player:{number}", str(number))
+        self.assertIsNone(cache.load("challenge-solver", "player:0"))
+        self.assertIsNone(cache.load("challenge-solver", "player:1"))
+        self.assertEqual(cache.load("challenge-solver", "player:2"), "2")
+        self.assertEqual(
+            cache.load("challenge-solver", "core", min_ver="2025.01.01"),
+            {"code": "x"},
+        )
+        self.assertEqual(cache.load("other", "missing", default=7), 7)
+
+
+class DetailsTest(unittest.TestCase):
+    def test_live_streams_have_no_duration_to_report(self):
+        details = daemon_module.Daemon._details
+        self.assertEqual(
+            details({"title": "Song", "duration": 212}),
+            {"title": "Song", "duration": 212},
+        )
+        self.assertEqual(
+            details({"title": "Song", "duration": 212, "available_at": 9}),
+            {"title": "Song", "duration": 212, "available_at": 9},
+        )
+        self.assertEqual(details({"title": "Radio", "is_live": True}), {})
+        self.assertEqual(details({"title": "Radio", "duration": None}), {})
 
 
 class VideoIdTest(unittest.TestCase):
@@ -270,7 +301,7 @@ class CacheTest(unittest.TestCase):
                 return {"url": stream_url(later), "id": VIDEO, "format_id": "251"}
 
         self.daemon.ydl_embedded = Client()
-        self.daemon._head_status = lambda url, via_proxy: 200
+        self.daemon._proxied_status = lambda url: 200
         result = self.daemon.resolve(f"https://www.youtube.com/shorts/{VIDEO}")
         self.assertEqual(result["format_id"], "251")
         self.assertIn(VIDEO, self.daemon.cache)

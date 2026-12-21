@@ -6,6 +6,7 @@ import {
   ffmpegEgressArguments,
   ffmpegEnvironment,
 } from "../audio/ffmpeg-pcm.js";
+import { parseMediaInput } from "./media-input.js";
 import type { YoutubeTrackMetadata } from "./youtube/yt-dlp.js";
 import { isPublicHostname, safeFetch } from "../lib/ssrf.js";
 import { rhapsodUserAgent } from "../lib/version.js";
@@ -97,6 +98,10 @@ export class DirectUrlClient implements DirectUrlResolver {
   }
 
   async match(url: string): Promise<boolean> {
+    // Playback asks this for every track before resolving its audio. A page
+    // of a known platform is never an audio file, and finding that out with a
+    // request to YouTube delayed the start of every song.
+    if (parseMediaInput(url).kind !== "url") return false;
     const cached = this.#matchCache.get(url);
     if (cached !== undefined) return cached;
     const result = await this.#matchImpl(url);

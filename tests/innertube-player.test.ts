@@ -194,7 +194,7 @@ describe("fetchInnertubePlayerAudioUrl", () => {
     expect(urls[1]).not.toContain("key=");
   });
 
-  it("stops the client chain after a timeout", async () => {
+  it("gives up after one timeout when no client answers", async () => {
     const fetchImpl = vi.fn(
       (_input: string | URL, init?: RequestInit) =>
         new Promise<Response>((_resolve, reject) => {
@@ -209,7 +209,46 @@ describe("fetchInnertubePlayerAudioUrl", () => {
         timeoutMs: 10,
       }),
     ).toBeUndefined();
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks the second client while the first is still silent", async () => {
+    vi.useFakeTimers();
+    try {
+      const signals: AbortSignal[] = [];
+      const fetchImpl = vi.fn((_input: string | URL, init?: RequestInit) => {
+        signals.push(init!.signal!);
+        return signals.length === 1
+          ? new Promise<Response>(() => undefined)
+          : Promise.resolve(
+              Response.json({
+                playabilityStatus: { status: "OK" },
+                streamingData: {
+                  adaptiveFormats: [
+                    {
+                      itag: 251,
+                      mimeType: "audio/webm",
+                      url: "https://media.example/second",
+                    },
+                  ],
+                },
+              }),
+            );
+      });
+      const pending = fetchInnertubePlayerAudioUrl("abc", {
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+      });
+      await vi.advanceTimersByTimeAsync(399);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+      await expect(pending).resolves.toEqual({
+        audioUrl: "https://media.example/second",
+        client: "visionos",
+      });
+      expect(signals[0]?.aborted).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("ignores a non-HTTPS preferred audio URL", async () => {

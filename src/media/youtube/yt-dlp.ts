@@ -18,11 +18,9 @@ import {
   fetchInnertubePlayerTrack,
   type InnertubePlayerAudio,
 } from "./innertube-player.js";
-import {
-  pickInnertubeCandidates,
-  searchInnertubeMusicVideos,
-  searchInnertubeVideos,
-} from "./innertube-search.js";
+import { firstUsable } from "../../lib/first-usable.js";
+import { waitUntilServed } from "./audio-url-ready.js";
+import { findInnertubeCandidates } from "./innertube-search.js";
 
 const MAX_BUFFER_BYTES = 8 * 1024 * 1024;
 // The daemon serializes extractions behind one lock (by design: YouTube
@@ -34,7 +32,28 @@ const DAEMON_TIMEOUT_MS = 15_000;
 const SEARCH_CACHE_TTL_MS = 60 * 60 * 1000;
 const SEARCH_CACHE_MAX_ENTRIES = 500;
 const ABORT_GRACE_MS = 3_000;
-const AUDIO_FORMAT_SELECTOR = "251/bestaudio[acodec!=none]/bestaudio";
+// Some embedded responses list no audio-only format; 18 (360p MP4) and the
+// small HLS variants still carry the sound, and ffmpeg drops the picture.
+const AUDIO_FORMAT_SELECTOR =
+  "251/bestaudio[acodec!=none]/bestaudio/18/best[height<=480]/best";
+const FAST_PATH_HEDGE_MS = 1_200;
+const LOCAL_CLIENT_HEDGE_MS = 5_000;
+
+interface DaemonAnswer {
+  /** Until this time (ms) YouTube may refuse the URL; see audio-url-ready. */
+  readonly availableAtMs?: number;
+  readonly durationSeconds?: number;
+  readonly title?: string;
+  readonly url: string;
+}
+
+interface ResolvedAudio {
+  /** Which local yt-dlp client answered, counted by scripts/log-stats.mjs. */
+  readonly attemptCount?: number;
+  readonly availableAtMs?: number;
+  readonly url: string;
+  readonly winner: string;
+}
 
 export const YTDLP_ABORT_ERROR = "yt-dlp job aborted";
 
@@ -377,11 +396,13 @@ export class YoutubeResolver {
   readonly #daemonUrl: string | undefined;
   readonly #daemonFetch: typeof fetch;
   readonly #daemonHealth: YtDlpDaemonHealth | undefined;
+  readonly #audioFetch: typeof fetch;
 
   constructor(
     private readonly executor: YtDlpExecutor,
     logger?: MinimalLogger,
     options?: {
+      audioFetch?: typeof fetch;
       daemonFetch?: typeof fetch;
       daemonUrl?: string;
       onSearchMetrics?: (metrics: SearchMetrics) => void;
@@ -393,6 +414,7 @@ export class YoutubeResolver {
     this.#timeouts = options?.timeouts;
     this.#daemonUrl = options?.daemonUrl;
     this.#daemonFetch = options?.daemonFetch ?? fetch;
+    this.#audioFetch = options?.audioFetch ?? fetch;
     this.#daemonHealth =
       options?.daemonUrl === undefined
         ? undefined
@@ -422,6 +444,23 @@ export class YoutubeResolver {
         durationSeconds: fast.durationSeconds,
         id: resource.id,
         title: fast.title,
+        webpageUrl: youtubeUrl(resource.id),
+      };
+    }
+    const answer = await this.#tryDaemonResolve(youtubeUrl(resource.id));
+    if (answer?.title !== undefined && answer.durationSeconds !== undefined) {
+      this.#logger.info(
+        { winner: "yt-dlp-daemon", durationMs: Date.now() - startedAt },
+        "Track metadata resolved",
+      );
+      return {
+        // Not served yet: queue the track now, and the playback path waits.
+        ...((answer.availableAtMs ?? 0) > Date.now()
+          ? {}
+          : { audioUrl: answer.url }),
+        durationSeconds: answer.durationSeconds,
+        id: resource.id,
+        title: answer.title,
         webpageUrl: youtubeUrl(resource.id),
       };
     }
@@ -547,7 +586,7 @@ export class YoutubeResolver {
   ): Promise<readonly YoutubeTrackMetadata[]> {
     const searchStartedAt = Date.now();
     const candidates =
-      (await this.#searchViaInnertube(query)) ??
+      (await findInnertubeCandidates(query)) ??
       (await this.#searchViaYtDlp(query));
     const scored = rankYoutubeCandidatesScored(
       query,
@@ -592,20 +631,6 @@ export class YoutubeResolver {
       if (oldest !== undefined) this.#searchCache.delete(oldest);
     }
     return ranked;
-  }
-
-  async #searchViaInnertube(
-    query: string,
-  ): Promise<readonly YoutubeSearchCandidate[] | undefined> {
-    // Both searches run in parallel - the music branch used to wait behind the generic one,
-    // adding its full latency (up to 5s) whenever it was needed. Ranking is
-    // pure CPU over a handful of candidates, so the wider pool (30 results)
-    // costs nothing measurable and improves fallback choices.
-    const [results, musicResults] = await Promise.all([
-      searchInnertubeVideos(query).catch(() => []),
-      searchInnertubeMusicVideos(query).catch(() => []),
-    ]);
-    return pickInnertubeCandidates(results, musicResults);
   }
 
   async #searchViaYtDlp(
@@ -658,79 +683,131 @@ export class YoutubeResolver {
   async getAudioUrlFromUrl(url: string, signal?: AbortSignal): Promise<string> {
     const startedAt = Date.now();
 
-    const fastPath = await this.#tryInnertubeFastPath(url, signal);
-    if (fastPath !== undefined) {
+    const stop = new AbortController();
+    const running =
+      signal === undefined
+        ? stop.signal
+        : AbortSignal.any([signal, stop.signal]);
+    let lastError: unknown = new Error("yt-dlp did not return an audio URL");
+
+    // The daemon joins when the fast path is refused or slow. The local
+    // yt-dlp processes stay last: each one costs seconds of CPU, and starting
+    // them early would slow the daemon they compete with.
+    const quick = await firstUsable<ResolvedAudio>(
+      [
+        async () => {
+          const fast = await this.#tryInnertubeFastPath(url, running);
+          return fast === undefined
+            ? undefined
+            : { url: fast.audioUrl, winner: `innertube-${fast.client}` };
+        },
+        async () => {
+          const answer = await this.#tryDaemonResolve(url, running);
+          return answer === undefined
+            ? undefined
+            : {
+                url: answer.url,
+                winner: "yt-dlp-daemon",
+                ...(answer.availableAtMs === undefined
+                  ? {}
+                  : { availableAtMs: answer.availableAtMs }),
+              };
+        },
+      ],
+      FAST_PATH_HEDGE_MS,
+    );
+    // web_embedded first (least bot-checked from datacenter IPs, no PO token
+    // needed); web_safari covers videos that cannot be embedded.
+    const clients: YoutubePlayerClient[] = ["web_embedded", "web_safari"];
+    const resolved =
+      quick ??
+      (await firstUsable<ResolvedAudio>(
+        clients.map((playerClient, index) => async () => {
+          if (running.aborted) return undefined;
+          try {
+            return {
+              attemptCount: index + 1,
+              winner: playerClient,
+              ...(await this.#runLocalYtDlp(url, playerClient, running)),
+            };
+          } catch (error) {
+            lastError = error;
+            this.#logger.debug(
+              { playerClient, err: error },
+              "Audio URL attempt failed, trying next client",
+            );
+            return undefined;
+          }
+        }),
+        LOCAL_CLIENT_HEDGE_MS,
+      ));
+    stop.abort();
+    if (resolved !== undefined) {
+      // Outside the race, so the wait never starts another yt-dlp process.
+      const waited = await this.#waitForAudio(resolved, signal);
       this.#logger.info(
         {
-          winner: `innertube-${fastPath.client}`,
+          winner: resolved.winner,
           durationMs: Date.now() - startedAt,
+          ...(resolved.attemptCount === undefined
+            ? {}
+            : { attemptCount: resolved.attemptCount }),
+          ...waited,
         },
         "Audio URL resolved",
       );
-      return fastPath.audioUrl;
+      return resolved.url;
     }
-
-    const daemonUrl = await this.#tryDaemonResolve(url, signal);
-    if (daemonUrl !== undefined) {
-      this.#logger.info(
-        { winner: "yt-dlp-daemon", durationMs: Date.now() - startedAt },
-        "Audio URL resolved",
-      );
-      return daemonUrl;
-    }
-
-    // Try web_embedded first (least bot-checked from datacenter IPs, no PO token
-    // needed, no JS runtime for the n-challenge). Fall back to web_safari if the
-    // URL is not embeddable.
-    const clients: YoutubePlayerClient[] = ["web_embedded", "web_safari"];
-    let lastError: unknown = new Error("yt-dlp did not return an audio URL");
-
-    for (const playerClient of clients) {
-      if (signal?.aborted) break;
-      try {
-        const audioUrl = await this.executor
-          .run(
-            [
-              "--get-url",
-              "--format",
-              AUDIO_FORMAT_SELECTOR,
-              "--no-playlist",
-              "--no-warnings",
-              url,
-            ],
-            this.#timeouts?.audioUrl ?? 30_000,
-            "playback",
-            signal,
-            playerClient,
-          )
-          .then((output) => {
-            const trimmed = output.trim().split(/\r?\n/, 1)[0];
-            if (!trimmed || !trimmed.startsWith("https://"))
-              throw new Error("yt-dlp did not return an HTTPS audio URL");
-            return trimmed;
-          });
-        this.#logger.info(
-          {
-            winner: playerClient,
-            durationMs: Date.now() - startedAt,
-            attemptCount: clients.indexOf(playerClient) + 1,
-          },
-          "Audio URL resolved",
-        );
-        return audioUrl;
-      } catch (error) {
-        lastError = error;
-        this.#logger.debug(
-          { playerClient, err: error },
-          "Audio URL attempt failed, trying next client",
-        );
-      }
-    }
-
     if (signal?.aborted) {
       throw new Error(YTDLP_ABORT_ERROR);
     }
     throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  }
+
+  async #runLocalYtDlp(
+    url: string,
+    playerClient: YoutubePlayerClient,
+    signal: AbortSignal,
+  ): Promise<Pick<ResolvedAudio, "availableAtMs" | "url">> {
+    const output = await this.executor.run(
+      [
+        "--print",
+        "urls",
+        "--print",
+        "available_at",
+        "--format",
+        AUDIO_FORMAT_SELECTOR,
+        "--no-playlist",
+        "--no-warnings",
+        url,
+      ],
+      this.#timeouts?.audioUrl ?? 30_000,
+      "playback",
+      signal,
+      playerClient,
+    );
+    const [audioUrl, availableAt] = output.trim().split(/\r?\n/);
+    if (!audioUrl || !audioUrl.startsWith("https://"))
+      throw new Error("yt-dlp did not return an HTTPS audio URL");
+    // yt-dlp prints "NA" when the URL works right away.
+    const availableAtMs = Number(availableAt) * 1_000;
+    return {
+      url: audioUrl,
+      ...(Number.isFinite(availableAtMs) ? { availableAtMs } : {}),
+    };
+  }
+
+  async #waitForAudio(
+    { availableAtMs, url }: ResolvedAudio,
+    signal: AbortSignal | undefined,
+  ): Promise<{ readonly readyWaitMs?: number }> {
+    if (availableAtMs === undefined || availableAtMs <= Date.now()) return {};
+    return {
+      readyWaitMs: await waitUntilServed(url, availableAtMs, {
+        fetchImpl: this.#audioFetch,
+        ...(signal === undefined ? {} : { signal }),
+      }),
+    };
   }
 
   async #tryInnertubeFastPath(
@@ -750,7 +827,7 @@ export class YoutubeResolver {
   async #tryDaemonResolve(
     url: string,
     signal?: AbortSignal,
-  ): Promise<string | undefined> {
+  ): Promise<DaemonAnswer | undefined> {
     if (this.#daemonUrl === undefined || signal?.aborted) return undefined;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), DAEMON_TIMEOUT_MS);
@@ -766,7 +843,15 @@ export class YoutubeResolver {
         { signal: combinedSignal },
       );
       let body:
-        { readonly url?: unknown; readonly error?: unknown } | undefined;
+        | {
+            readonly available_at?: unknown;
+            readonly duration?: unknown;
+            readonly egress?: unknown;
+            readonly error?: unknown;
+            readonly title?: unknown;
+            readonly url?: unknown;
+          }
+        | undefined;
       try {
         body = (await response.json()) as typeof body;
       } catch {
@@ -783,7 +868,20 @@ export class YoutubeResolver {
       }
       if (typeof body?.url === "string" && /^https:\/\//i.test(body.url)) {
         health?.recordSuccess();
-        return body.url;
+        return {
+          // A URL resolved through WARP only works from that address, so
+          // asking for it from here would answer 403 forever.
+          ...(typeof body.available_at === "number" && body.egress !== "warp"
+            ? { availableAtMs: body.available_at * 1_000 }
+            : {}),
+          ...(typeof body.duration === "number" && body.duration > 0
+            ? { durationSeconds: Math.round(body.duration) }
+            : {}),
+          ...(typeof body.title === "string" && body.title.trim().length > 0
+            ? { title: body.title.trim() }
+            : {}),
+          url: body.url,
+        };
       }
       health?.recordFailure(
         typeof body?.error === "string" ? "daemon-error" : "invalid-response",

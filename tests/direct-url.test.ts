@@ -66,6 +66,18 @@ describe("DirectUrlResolver", () => {
     expect(audioFetch).not.toHaveBeenCalled();
   });
 
+  it("answers for platform pages without a request", async () => {
+    const resolver = new DirectUrlClient({ fetch: audioFetch });
+
+    for (const url of [
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "https://soundcloud.com/artist/song",
+    ]) {
+      await expect(resolver.match(url)).resolves.toBe(false);
+    }
+    expect(audioFetch).not.toHaveBeenCalled();
+  });
+
   it("rejects URLs with a non-audio extension", async () => {
     const resolver = new DirectUrlClient({ fetch: audioFetch });
 

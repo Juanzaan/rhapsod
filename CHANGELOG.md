@@ -12,11 +12,26 @@ for [Semantic Versioning](https://semver.org/).
   the browser's password prompt. Basic auth still works for scripts.
 - Queue tracks show when they start, how long they last and a button that
   moves them to the front.
+- `!seek` takes minutes (`1:30`) and moves relative to the current position
+  (`+30`, `-10`).
 
 ### Changed
 
+- Songs start sooner. The resolver no longer waits for one YouTube client to
+  time out before trying the next, the daemon keeps the parsed player in
+  memory, and YouTube links skip a request that looked for a loose audio file.
+- The bot waits for the moment YouTube starts serving an audio URL. Before, it
+  took the 403 of those first seconds for a dead link and started over.
+- Search weighs plays, verified channels and YouTube's own order, so short
+  titles such as "stay" or "zombie" reach the well-known song.
 - New design for every panel page: moving water that follows the song, one
   color per person and a title that melts into the next one.
+
+### Fixed
+
+- Videos that YouTube offers only with picture and sound together no longer
+  fail with "Requested format is not available".
+- An unrelated result from the music search no longer replaces a good list.
 
 ## [4.1.0] - 2026-10-03
 

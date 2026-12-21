@@ -8,10 +8,7 @@ import {
   fetchInnertubePlayerAudioUrl,
   fetchInnertubePlayerTrack,
 } from "../src/media/youtube/innertube-player.js";
-import {
-  searchInnertubeMusicVideos,
-  searchInnertubeVideos,
-} from "../src/media/youtube/innertube-search.js";
+import { findInnertubeCandidates } from "../src/media/youtube/innertube-search.js";
 import {
   buildYtDlpArguments,
   usableCookiesPath,
@@ -32,11 +29,10 @@ vi.mock("../src/media/youtube/innertube-player.js", () => ({
 }));
 
 vi.mock("../src/media/youtube/innertube-search.js", async (importOriginal) => ({
-  // The candidate selection is pure: keep the real one, stub only the network.
-  pickInnertubeCandidates: (await importOriginal<typeof InnertubeSearch>())
-    .pickInnertubeCandidates,
-  searchInnertubeVideos: vi.fn(() => Promise.resolve([])),
-  searchInnertubeMusicVideos: vi.fn(() => Promise.resolve([])),
+  ...(await importOriginal<typeof InnertubeSearch>()),
+  // Covered in innertube-search.test.ts; here only what the resolver does
+  // with the candidates matters.
+  findInnertubeCandidates: vi.fn(() => Promise.resolve(undefined)),
 }));
 
 class FakeExecutor implements YtDlpExecutor {
@@ -606,13 +602,18 @@ describe("YoutubeResolver", () => {
   });
 
   it("uses the Innertube search fast path and skips yt-dlp", async () => {
-    (searchInnertubeVideos as Mock).mockResolvedValueOnce([
+    (findInnertubeCandidates as Mock).mockResolvedValueOnce([
       {
         durationSeconds: 180,
         id: "fast1",
         title: "Duki Rockstar official video",
+        webpageUrl: "https://www.youtube.com/watch?v=fast1",
       },
-      { id: "fast2", title: "Unrelated podcast" },
+      {
+        id: "fast2",
+        title: "Unrelated podcast",
+        webpageUrl: "https://www.youtube.com/watch?v=fast2",
+      },
     ]);
     const executor = new FakeExecutor("{}");
     const resolver = new YoutubeResolver(executor);
@@ -636,28 +637,108 @@ describe("YoutubeResolver", () => {
     expect(executor.calls[0]).toContain("ytsearch5:duki rockstar");
   });
 
-  it("prefers music results when generic search returns nothing music-like", async () => {
-    // The "poland" case: generic search returns travel vlogs, and the music
-    // index has the actual track. Both branches now run in parallel.
-    (searchInnertubeVideos as Mock).mockResolvedValueOnce([
-      { durationSeconds: 600, id: "travel1", title: "Poland travel guide" },
-    ]);
-    (searchInnertubeMusicVideos as Mock).mockResolvedValueOnce([
-      {
-        durationSeconds: 184,
-        id: "music1",
-        title: "POLAND (Official Music Video)",
-        channel: "Lil Yachty - Topic",
-      },
-    ]);
-    const executor = new FakeExecutor("{}");
-    const resolver = new YoutubeResolver(executor);
+  it("does not wait out a slow fast path before asking the daemon", async () => {
+    vi.useFakeTimers();
+    try {
+      let fastSignal: AbortSignal | undefined;
+      (fetchInnertubePlayerAudioUrl as Mock).mockImplementationOnce(
+        (_id: string, options: { signal: AbortSignal }) => {
+          fastSignal = options.signal;
+          return new Promise(() => undefined);
+        },
+      );
+      const executor = new FakeExecutor("https://media.example/local");
+      const resolver = new YoutubeResolver(executor, undefined, {
+        daemonFetch: (() =>
+          Promise.resolve(
+            Response.json({ url: "https://daemon.example/audio" }),
+          )) as unknown as typeof fetch,
+        daemonUrl: "http://127.0.0.1:8765",
+      });
 
-    await expect(resolver.search("poland")).resolves.toMatchObject({
-      id: "music1",
+      const pending = resolver.getAudioUrlFromUrl(
+        "https://www.youtube.com/watch?v=abc",
+      );
+      await vi.advanceTimersByTimeAsync(1_200);
+
+      await expect(pending).resolves.toBe("https://daemon.example/audio");
+      expect(fastSignal?.aborted).toBe(true);
+      expect(executor.calls).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("reads a link's title and audio from the daemon in one request", async () => {
+    const daemonFetch = vi.fn(() =>
+      Promise.resolve(
+        Response.json({
+          duration: 212.4,
+          title: "Artist - Song",
+          url: "https://daemon.example/audio",
+        }),
+      ),
+    );
+    const executor = new FakeExecutor("{}");
+    const resolver = new YoutubeResolver(executor, undefined, {
+      daemonFetch: daemonFetch as unknown as typeof fetch,
+      daemonUrl: "http://127.0.0.1:8765",
+    });
+
+    await expect(
+      resolver.getTrack({ id: "dQw4w9WgXcQ", type: "video" }),
+    ).resolves.toEqual({
+      audioUrl: "https://daemon.example/audio",
+      durationSeconds: 212,
+      id: "dQw4w9WgXcQ",
+      title: "Artist - Song",
+      webpageUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     });
     expect(executor.calls).toHaveLength(0);
-    expect(searchInnertubeMusicVideos).toHaveBeenCalledWith("poland");
+  });
+
+  it("waits for the audio address without starting a local yt-dlp", async () => {
+    vi.useFakeTimers();
+    try {
+      const servedAt = Date.now() + 8_000;
+      const executor = new FakeExecutor("https://media.example/local");
+      const resolver = new YoutubeResolver(executor, undefined, {
+        audioFetch: (() =>
+          Promise.resolve(
+            new Response(null, { status: Date.now() < servedAt ? 403 : 206 }),
+          )) as unknown as typeof fetch,
+        daemonFetch: (() =>
+          Promise.resolve(
+            Response.json({
+              available_at: Date.now() / 1_000 + 10,
+              url: "https://daemon.example/audio",
+            }),
+          )) as unknown as typeof fetch,
+        daemonUrl: "http://127.0.0.1:8765",
+      });
+      let done = false;
+      const pending = resolver
+        .getAudioUrlFromUrl("https://www.youtube.com/watch?v=abc")
+        .finally(() => (done = true));
+      await vi.advanceTimersByTimeAsync(7_900);
+      expect(done).toBe(false);
+      await vi.advanceTimersByTimeAsync(400);
+      await expect(pending).resolves.toBe("https://daemon.example/audio");
+      expect(executor.calls).toHaveLength(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("accepts a format with picture when there is no audio-only one", async () => {
+    const executor = new FakeExecutor("https://media.example/audio");
+    await new YoutubeResolver(executor).getAudioUrlFromUrl(
+      "https://www.youtube.com/watch?v=abc",
+    );
+    const call = executor.calls[0]!;
+    expect(call[call.indexOf("--format") + 1]).toMatch(
+      /^251\/bestaudio.*\/18\//,
+    );
   });
 
   it("skips web_safari when web_embedded succeeds on first try", async () => {

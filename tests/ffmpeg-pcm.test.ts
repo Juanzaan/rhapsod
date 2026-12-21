@@ -361,11 +361,16 @@ describe("FFmpeg PCM source", () => {
       expect(spawns).toHaveLength(3);
       expect(spawns[2]).not.toContain("-http_proxy");
 
+      failWith403();
+      await vi.advanceTimersByTimeAsync(1_600);
+      expect(spawns).toHaveLength(4);
+      expect(spawns[3]).not.toContain("-http_proxy");
+
       // After the direct retries are exhausted, the last attempt uses proxy.
       failWith403();
       await vi.advanceTimersByTimeAsync(1_500);
-      expect(spawns).toHaveLength(4);
-      const proxyArgs = spawns[3] ?? [];
+      expect(spawns).toHaveLength(5);
+      const proxyArgs = spawns[4] ?? [];
       expect(proxyArgs).toContain("-http_proxy");
       expect(proxyArgs[proxyArgs.indexOf("-http_proxy") + 1]).toBe(
         "http://127.0.0.1:40000",
@@ -374,10 +379,10 @@ describe("FFmpeg PCM source", () => {
         proxyArgs.indexOf("-i"),
       );
 
-      // A 403 on the proxy attempt ends the stream: no fifth spawn.
+      // A 403 on the proxy attempt ends the stream: no sixth spawn.
       failWith403();
       await vi.advanceTimersByTimeAsync(1_500);
-      expect(spawns).toHaveLength(4);
+      expect(spawns).toHaveLength(5);
       ffmpeg.stop();
     } finally {
       errorSpy.mockRestore();

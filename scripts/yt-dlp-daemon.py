@@ -24,8 +24,11 @@ Environment:
 
 Endpoints:
   GET /resolve?url=<encoded youtube url>
-  -> {"url": "...", "id": "...", "format_id": "...", "cached": true?,
+  -> {"url": "...", "id": "...", "format_id": "...", "title": "..."?,
+      "duration": 123?, "available_at": 1790000000?, "cached": true?,
       "egress": "warp"?}
+     `available_at` is when YouTube starts serving the URL (Unix time); it
+     answers 403 until about then.
   or {"error": "..."}
   GET /invalidate?url=<encoded youtube url>
   -> {"invalidated": bool, "id": "..."} or {"error": "..."}
@@ -40,6 +43,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections import OrderedDict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
@@ -66,6 +70,11 @@ DEFAULT_TTL_S = 6 * 3600
 # before that point fails mid-song, so stop handing the URL out early.
 EXPIRY_MARGIN_S = 15 * 60
 MAX_CACHE_ENTRIES = 500
+# A processed player is about 5 MB, and YouTube serves one or two at a time.
+MAX_PLAYER_ENTRIES = 3
+# Public, embeddable and years old: resolving it once loads YouTube's player
+# before the first song asks for it.
+WARM_UP_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 
 def cookie_options(path):
@@ -99,6 +108,58 @@ BASE = {
         }
     },
 }
+
+
+class MemoryCache:
+    """yt-dlp's cache interface, kept in memory.
+
+    Solving YouTube's signature challenge spends most of its time parsing the
+    player's JavaScript, about 1.5 s per song. yt-dlp can reuse the parsed
+    player but ships with that off, because its disk cache never deletes the
+    5 MB files; this one is bounded and needs no writable home directory.
+    """
+
+    enabled = True
+
+    def __init__(self):
+        self._entries = OrderedDict()
+        self._lock = Lock()
+
+    def load(self, section, key, dtype="json", default=None, *, min_ver=None):
+        with self._lock:
+            if (section, key) not in self._entries:
+                return default
+            self._entries.move_to_end((section, key))
+            return self._entries[(section, key)]
+
+    def store(self, section, key, data, dtype="json"):
+        with self._lock:
+            self._entries[(section, key)] = data
+            self._entries.move_to_end((section, key))
+            players = [
+                entry for entry in self._entries if entry[1].startswith("player:")
+            ]
+            for entry in players[:-MAX_PLAYER_ENTRIES]:
+                del self._entries[entry]
+            while len(self._entries) > MAX_CACHE_ENTRIES:
+                self._entries.popitem(last=False)
+
+    def remove(self):
+        with self._lock:
+            self._entries.clear()
+
+
+def reuse_parsed_player():
+    """Turn on yt-dlp's parsed player cache. It is an internal switch, so a
+    version without it keeps working at the old speed."""
+    try:
+        from yt_dlp.extractor.youtube.jsc._builtin.ejs import EJSBaseJCP
+    except ImportError:
+        return False
+    if not hasattr(EJSBaseJCP, "_ENABLE_PREPROCESSED_PLAYER_CACHE"):
+        return False
+    EJSBaseJCP._ENABLE_PREPROCESSED_PLAYER_CACHE = True
+    return True
 
 
 class _Pending:
@@ -153,6 +214,16 @@ class Daemon:
         else:
             self.ydl_embedded_proxy = None
             self.ydl_safari_proxy = None
+        if reuse_parsed_player():
+            shared = MemoryCache()
+            for ydl in (
+                self.ydl_embedded,
+                self.ydl_safari,
+                self.ydl_embedded_proxy,
+                self.ydl_safari_proxy,
+            ):
+                if ydl is not None:
+                    ydl.cache = shared
         self.extract_lock = Lock()
         self.cache_lock = Lock()
         self.cache = {}
@@ -236,52 +307,40 @@ class Daemon:
             "url": entry["url"],
             "id": video_id,
             "format_id": entry["format_id"],
+            **entry["details"],
             "cached": True,
         }
 
     @staticmethod
-    def _head_status(test_url, via_proxy):
-        """HEAD-check a stream URL. Returns the HTTP status, or None when the
-        check itself is inconclusive (caller should still try the URL)."""
-        user_agent = (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-        )
-        if via_proxy:
-            if not CURL_BIN:
-                return None
-            try:
-                proc = subprocess.run(
-                    [
-                        CURL_BIN,
-                        "-s",
-                        "-o",
-                        "/dev/null",
-                        "-w",
-                        "%{http_code}",
-                        "-m",
-                        "8",
-                        "--proxy",
-                        WARP_PROXY,
-                        "-I",
-                        "-A",
-                        user_agent,
-                        test_url,
-                    ],
-                    capture_output=True,
-                    text=True,
-                    timeout=10,
-                )
-                code = int(proc.stdout.strip())
-                return code
-            except Exception:
-                return None
+    def _proxied_status(test_url):
+        """HEAD-check a stream URL through the proxy. Returns the HTTP status,
+        or None when the check itself is inconclusive (caller should still
+        try the URL)."""
+        if not CURL_BIN:
+            return None
         try:
-            import urllib.request
-
-            req = urllib.request.Request(test_url, method="HEAD")
-            req.add_header("User-Agent", user_agent)
-            with urllib.request.urlopen(req, timeout=3) as resp:
-                return resp.status
+            proc = subprocess.run(
+                [
+                    CURL_BIN,
+                    "-s",
+                    "-o",
+                    "/dev/null",
+                    "-w",
+                    "%{http_code}",
+                    "-m",
+                    "8",
+                    "--proxy",
+                    WARP_PROXY,
+                    "-I",
+                    "-A",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                    test_url,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            return int(proc.stdout.strip())
         except Exception:
             return None
 
@@ -302,9 +361,9 @@ class Daemon:
                 if not info.get("url"):
                     last_error = "no playable audio format found"
                     continue
-                # Validate URL is not 403 before caching (transient CDN 403)
-                status = self._head_status(info["url"], via_proxy)
-                if status == 403:
+                # Direct URLs are not checked: a fresh one answers 403 until
+                # `available_at`, which the bot waits for.
+                if via_proxy and self._proxied_status(info["url"]) == 403:
                     last_error = "Server returned 403 Forbidden (access denied)"
                     continue
                 self._cache(video_id, info)
@@ -312,6 +371,7 @@ class Daemon:
                     "url": info["url"],
                     "id": info.get("id"),
                     "format_id": info.get("format_id"),
+                    **self._details(info),
                 }
                 if via_proxy:
                     result["egress"] = "warp"
@@ -320,6 +380,11 @@ class Daemon:
                 last_error = str(error)
                 continue
         return {"error": last_error or "no playable audio format found"}
+
+    def warm_up(self):
+        result = self.resolve(WARM_UP_URL)
+        if "error" in result:
+            log_failure("warm-up", result["error"])
 
     def invalidate(self, url):
         """Drop a cached URL for a video so a 403'd host is re-resolved fresh."""
@@ -346,6 +411,20 @@ class Daemon:
             return ceiling
         return min(expire - EXPIRY_MARGIN_S, ceiling)
 
+    @staticmethod
+    def _details(info):
+        """When the URL starts working, plus title and duration, so the bot
+        does not start a yt-dlp process to read them. Live streams have no
+        duration and leave both out."""
+        details = {}
+        if info.get("available_at"):
+            details["available_at"] = info["available_at"]
+        title = info.get("title")
+        duration = info.get("duration")
+        if title and duration and not info.get("is_live"):
+            details.update(title=title, duration=duration)
+        return details
+
     def _cache(self, video_id, info):
         if not video_id or not info.get("url"):
             return
@@ -358,6 +437,7 @@ class Daemon:
                 "expire_ts": expire_ts,
                 "url": info["url"],
                 "format_id": info.get("format_id"),
+                "details": self._details(info),
             }
             if len(self.cache) > MAX_CACHE_ENTRIES:
                 oldest = min(self.cache, key=lambda k: self.cache[k]["expire_ts"])
@@ -417,7 +497,9 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     Handler.daemon = Daemon()
-    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    threading.Thread(target=Handler.daemon.warm_up, daemon=True).start()
+    server.serve_forever()
 
 
 if __name__ == "__main__":
