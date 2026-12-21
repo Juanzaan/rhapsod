@@ -30,7 +30,6 @@ function load() {
     });
 }
 
-var shownCount = -1;
 function hl(text, q) {
   var raw = String(text == null ? "" : text);
   if (!q) return esc(raw);
@@ -70,40 +69,30 @@ function render(list, q) {
     var g = order[gi];
     var items = groups[g];
     if (!items) continue;
-    h +=
-      '<div class="cd"><div class="ct"><span>' +
-      (gn[g] || g) +
-      '</span><span class="rv">' +
-      items.length +
-      "</span></div>";
+    h += '<section class="cd"><h2>' + (gn[g] || g) + '</h2><div class="cis">';
     for (var j = 0; j < items.length; j++) {
       var c = items[j];
       h +=
-        '<div class="ci" data-cmd="!' +
+        '<button type="button" class="ci" data-cmd="!' +
         esc(c.name) +
         '" title="Copiar !' +
         esc(c.name) +
-        '"><span class="copy-hint" aria-hidden="true">COPIAR</span>' +
-        '<div><span class="cn">!' +
+        '"><span class="cn">!' +
         hl(c.usage, q) +
         "</span>" +
-        (c.adminOnly ? '<span class="cg">admin</span>' : "") +
+        (c.adminOnly ? '<span class="cg">Solo admin</span>' : "") +
         (c.aliases.length
-          ? ' <span class="ca">(!' + hl(c.aliases.join(", !"), q) + ")</span>"
+          ? '<span class="ca">También !' +
+            hl(c.aliases.join(", !"), q) +
+            "</span>"
           : "") +
-        '</div><div class="cd2">' +
+        '<span class="cd2">' +
         hl(c.summary, q) +
-        "</div></div>";
+        "</span></button>";
     }
-    h += "</div>";
+    h += "</div></section>";
   }
   el.innerHTML = h;
-  if (document.querySelectorAll && list.length !== shownCount) {
-    var cards = document.querySelectorAll("#ls .cd");
-    if (shownCount === -1) fxReveal(cards);
-    else fxRise(cards, 40);
-  }
-  shownCount = list.length;
 }
 
 function filter() {
@@ -130,6 +119,7 @@ function filter() {
 }
 
 initAmbience();
+initLiquid();
 watchStatus();
 var commandList = document.getElementById("ls");
 if (commandList && commandList.addEventListener)

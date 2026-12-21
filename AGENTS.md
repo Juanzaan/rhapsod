@@ -94,7 +94,7 @@ src/
   audio/           Opus encoder, FFmpeg PCM, loudness, filters
   commands/        Command registry + handlers (!help is auto-generated)
   media/youtube/   yt-dlp wrapper, innertube search, ranking
-  panel/           Hono server + HTML templates (localhost-only, basic auth)
+  panel/           Hono server + HTML templates (localhost-only; login page, basic auth for scripts)
   observability/   pino logging, metrics
   lib/             query-parser, ssrf guard, shared utils
   domain/          state store
@@ -114,7 +114,7 @@ docs/              install, deployment, commands, roadmap, runbooks
   (reconnect, talk power) live here. Test before you trust.
 - The panel must stay bound to `127.0.0.1` (`RHAPSOD_PANEL_HOST`); it is
   reached through SSH tunnels, never exposed. Any change that weakens the
-  bind, the basic auth, or the env-write whitelist needs extra scrutiny.
+  bind, the sign-in, or the env-write whitelist needs extra scrutiny.
 - The version string is read from `package.json` at startup (dist expects it
   one directory up from `dist/main.js`). Don't reintroduce
   `process.env.npm_package_version`.

@@ -39,7 +39,8 @@ and disclosure once a patch is released.
   arguments directly; Rhapsod never invokes a shell. The binary paths are
   read-only from the panel.
 - **Panel**: bound to `127.0.0.1` and reached through an SSH tunnel, behind
-  basic auth. Writes must be same-origin JSON, the panel refuses to start
+  a sign-in: a session cookie (`HttpOnly`, `SameSite=Strict`, seven days)
+  for browsers and basic auth for scripts. Writes must be same-origin JSON, the panel refuses to start
   with a published default password, and it can only write known `RHAPSOD_*`
   keys, validated with the startup rules.
 - **Outbound fetches**: user-supplied URLs go through an SSRF guard that

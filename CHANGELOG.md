@@ -6,6 +6,18 @@ for [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A login page with a seven-day session and a sign-out button, in place of
+  the browser's password prompt. Basic auth still works for scripts.
+- Queue tracks show when they start, how long they last and a button that
+  moves them to the front.
+
+### Changed
+
+- New design for every panel page: moving water that follows the song, one
+  color per person and a title that melts into the next one.
+
 ## [4.1.0] - 2026-10-03
 
 The release that makes the bot report what is wrong with it and makes

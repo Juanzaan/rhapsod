@@ -7,6 +7,7 @@ import { panelScript } from "../src/panel/panel-scripts.js";
 import {
   renderCommandsPage,
   renderDashboard,
+  renderLoginPage,
   renderServerPage,
   renderSettingsPage,
   renderSetupWizard,
@@ -18,6 +19,7 @@ const PAGES: Readonly<Record<string, () => string>> = {
   commands: renderCommandsPage,
   dashboard: () =>
     renderDashboard({ connected: false, queueLength: 0, version: "0.0.0" }),
+  login: renderLoginPage,
   server: renderServerPage,
   settings: renderSettingsPage,
   setup: renderSetupWizard,
@@ -69,6 +71,15 @@ describe("panel browser scripts", () => {
     const settings = renderSettingsPage();
     expect(settings).toContain(panelScript("settings"));
     expect(settings).toContain(panelScript("ambience"));
+  });
+
+  it.each(Object.keys(PAGES))("start the water on the %s page", (name) => {
+    const html = PAGES[name]!();
+    expect(html).toContain(panelScript("early"));
+    expect(html).toContain(panelScript("liquid"));
+    expect(html.indexOf(panelScript("early"))).toBeLessThan(
+      html.indexOf("<body>"),
+    );
   });
 
   it.each(Object.keys(PAGES))(

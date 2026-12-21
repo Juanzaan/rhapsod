@@ -335,7 +335,7 @@ describe("panel-server", () => {
   it("serves the self-hosted fonts with a cache window and nothing else", async () => {
     const state = startTestPanel("", 23651);
     try {
-      const res = await fetch(`${state.baseUrl}/fonts/instrument-sans.woff2`, {
+      const res = await fetch(`${state.baseUrl}/fonts/archivo.woff2`, {
         headers: { authorization: state.auth },
       });
       expect(res.status).toBe(200);
@@ -362,9 +362,13 @@ describe("panel-server", () => {
         expect(miss.status).toBe(404);
         await miss.text();
       }
-      const anon = await fetch(`${state.baseUrl}/fonts/bricolage.woff2`);
-      expect(anon.status).toBe(401);
-      await anon.text();
+      // The login page needs the font before anyone signs in.
+      const anon = await fetch(`${state.baseUrl}/fonts/archivo.woff2`);
+      expect(anon.status).toBe(200);
+      await anon.arrayBuffer();
+      const unknown = await fetch(`${state.baseUrl}/fonts/other.woff2`);
+      expect(unknown.status).toBe(401);
+      await unknown.text();
     } finally {
       await state.close();
       rmSync(state.dir, { recursive: true, force: true });
@@ -412,7 +416,7 @@ describe("panel-server", () => {
       });
       expect(res.status).toBe(200);
       const html = await res.text();
-      expect(html).toContain("rhapsod<b");
+      expect(html).toContain('<a class="nb" href="/">rhapsod</a>');
     } finally {
       await state.close();
       rmSync(state.dir, { recursive: true, force: true });

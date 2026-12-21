@@ -173,6 +173,7 @@ function live() {
 
 (function init() {
   initAmbience();
+  initLiquid();
   watchStatus();
   if (document.readyState === "complete") live();
   else window.addEventListener("load", live);

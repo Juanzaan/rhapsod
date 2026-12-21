@@ -40,7 +40,8 @@ para la corrección y la divulgación una vez publicada.
   argumentos directamente; Rhapsod nunca invoca un shell. Las rutas de los
   binarios son de solo lectura desde el panel.
 - **Panel**: escucha en `127.0.0.1`, se accede por un túnel SSH y requiere
-  autenticación básica. Las escrituras deben ser JSON del mismo origen, el
+  iniciar sesión: una cookie de sesión (`HttpOnly`, `SameSite=Strict`, siete
+  días) para navegadores y autenticación básica para scripts. Las escrituras deben ser JSON del mismo origen, el
   panel no se inicia con una contraseña por defecto publicada y solo puede
   escribir claves `RHAPSOD_*` conocidas, validadas con las reglas de
   arranque.

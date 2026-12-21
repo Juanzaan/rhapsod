@@ -2,18 +2,17 @@ var H = { "content-type": "application/json" };
 var PP = "idle",
   POS = 0,
   DUR = 0,
+  LIVE = false,
   volDrag = false,
   lastTracks = -1,
   lastQ = "",
   lastE = "",
-  lastQLen = 0,
   lastC = "",
   lastS = "",
   lastN = "",
   fails = 0;
 var anchorPos = 0,
   anchorAt = 0,
-  lastTitle = null,
   lastChatLen = -1,
   lastBotCid = null,
   hereDue = false;
@@ -135,8 +134,8 @@ function rmQ(n, button) {
     ? fx(
         row,
         [
-          { opacity: 1, transform: "none" },
-          { opacity: 0, transform: "translateX(28px)" },
+          { minWidth: row.offsetWidth + "px", opacity: 1, flexGrow: 0 },
+          { minWidth: "0px", opacity: 0, flexGrow: 0 },
         ],
         { duration: 260, easing: "ease-in", fill: "forwards" },
       )
@@ -151,6 +150,17 @@ function rmQ(n, button) {
     })
     .catch(function (error) {
       if (exit) exit.cancel();
+      toast("Error: " + error.message);
+    });
+}
+
+function upQ(n) {
+  run("move " + n + " 1")
+    .then(function (message) {
+      toast(message);
+      refresh();
+    })
+    .catch(function (error) {
       toast("Error: " + error.message);
     });
 }
@@ -190,11 +200,11 @@ function renderServerCard(view) {
     return;
   }
   var built = serverTreeHtml(view, { interactive: false, collapsed: {} });
-  var n = 0;
-  var cls = view.clients || [];
-  for (var i = 0; i < cls.length; i++) {
-    n++;
-  }
+  var n = (view.clients || []).length;
+  var here = view.channels.filter(function (ch) {
+    return ch.cid === view.botChannelId;
+  })[0];
+  document.getElementById("chNow").textContent = here ? "En " + here.name : "";
   document.getElementById("srvCount").textContent =
     n + (n === 1 ? " usuario" : " usuarios");
   box.innerHTML = built.html;
@@ -259,11 +269,9 @@ function renderChat(msgs) {
   for (var i = 0; i < msgs.length; i++) {
     var m = msgs[i];
     var who = m.from || (m.outgoing ? "Rhapsod" : "?");
-    var tint = m.outgoing
-      ? ""
-      : ' style="color:hsl(' + nameHue(who) + ' 62% 76%)"';
+    var tint = m.outgoing ? "" : ' style="--c:' + personColor(who) + '"';
     h +=
-      '<li class="qi"><span class="qn">' +
+      '<li><span class="qn">' +
       esc(clock(m.ts)) +
       '</span><span class="' +
       (m.outgoing ? "cmB" : "cnm") +
@@ -345,21 +353,6 @@ function toast(m) {
   }, 3200);
 }
 
-function nameHue(name) {
-  return hashHue(String(name || "?").toLowerCase());
-}
-
-function avatar(name) {
-  var n = String(name || "?");
-  return (
-    '<span class="av" style="--h:' +
-    nameHue(n) +
-    '" aria-hidden="true">' +
-    esc(n.charAt(0).toUpperCase()) +
-    "</span>"
-  );
-}
-
 function livePos() {
   return PP === "playing" && DUR > 0
     ? Math.min(DUR, anchorPos + (Date.now() - anchorAt))
@@ -376,42 +369,15 @@ function setOffline(off) {
   var root = document.documentElement;
   if (root && root.setAttribute)
     root.setAttribute("data-offline", off ? "true" : "false");
-}
-
-function onTrackChange(title, first) {
-  setSongHue(title);
-  if (first) return;
-  var ease = "cubic-bezier(.2,.8,.2,1)";
-  fx(
-    document.getElementById("nt"),
-    [
-      { opacity: 0, transform: "translateY(18px)", filter: "blur(8px)" },
-      { opacity: 1, transform: "none", filter: "blur(0)" },
-    ],
-    { duration: 620, easing: ease },
-  );
-  fx(
-    document.getElementById("trackDetail"),
-    [
-      { opacity: 0, transform: "translateY(10px)" },
-      { opacity: 1, transform: "none" },
-    ],
-    { duration: 620, delay: 90, easing: ease, fill: "backwards" },
-  );
-  fx(
-    document.getElementById("record"),
-    [
-      { transform: "scale(.9)" },
-      { transform: "scale(1.04)" },
-      { transform: "scale(1)" },
-    ],
-    { duration: 700, easing: ease, composite: "add" },
-  );
+  if (off) water.playing = false;
 }
 
 function paintTime() {
-  document.getElementById("tcur").textContent = fmtT(POS);
-  document.getElementById("tdur").textContent = fmtT(DUR > 0 ? DUR : undefined);
+  document.getElementById("tcur").textContent =
+    DUR > 0 || LIVE ? fmtT(POS) : "";
+  document.getElementById("tdur").textContent =
+    DUR > 0 ? fmtT(DUR) : LIVE ? "en vivo" : "";
+  document.getElementById("tsep").textContent = DUR > 0 ? " de " : " ";
   var f = document.getElementById("seekf");
   var bar = document.getElementById("seek");
   bar.setAttribute(
@@ -435,38 +401,20 @@ function paintTime() {
   }
 }
 
-var lampState = null;
+var STATE_LABEL = {
+  playing: "Sonando",
+  buffering: "Cargando",
+  paused: "En pausa",
+};
 function setLamp(state) {
-  if (lampState !== null && lampState !== state)
-    fx(
-      document.getElementById("ppBtn"),
-      [{ transform: "scale(.78) rotate(-24deg)" }, { transform: "none" }],
-      { duration: 420, easing: "cubic-bezier(.2,1.4,.4,1)" },
-    );
-  lampState = state;
-  var lab = document.getElementById("nsState");
-  var pp = document.getElementById("ppBtn");
   document
     .getElementById("playerCard")
     .setAttribute("data-playing", String(state === "playing"));
   setLive(state === "playing");
-  pp.setAttribute(
-    "aria-label",
-    state === "playing" || state === "buffering" ? "Pausar" : "Reanudar",
-  );
-  if (state === "playing") {
-    lab.textContent = "SONANDO";
-    pp.innerHTML = "&#9208;";
-  } else if (state === "buffering") {
-    lab.textContent = "CARGANDO";
-    pp.innerHTML = "&#9208;";
-  } else if (state === "paused") {
-    lab.textContent = "EN PAUSA";
-    pp.innerHTML = "&#9654;";
-  } else {
-    lab.textContent = "EN ESPERA";
-    pp.innerHTML = "&#9654;";
-  }
+  document.getElementById("nsState").textContent =
+    STATE_LABEL[state] || "En espera";
+  document.getElementById("ppLabel").textContent =
+    state === "playing" || state === "buffering" ? "Pausar" : "Reanudar";
 }
 
 function syncSeg(id, attr, val) {
@@ -496,8 +444,7 @@ function checkYt(manual) {
         el.className = "sv am";
       } else {
         el.textContent = "FALLA";
-        el.className = "sv";
-        el.style.color = "var(--rd)";
+        el.className = "sv bad";
       }
     })
     .catch(function () {
@@ -524,27 +471,24 @@ function refresh() {
       anchorAt = Date.now();
       setLamp(PP);
       var titleNow = d.currentTitle || "";
-      if (titleNow !== lastTitle) {
-        onTrackChange(titleNow, lastTitle === null);
-        lastTitle = titleNow;
-      }
+      LIVE = titleNow !== "" && DUR <= 0;
+      // Measured before the queue is redrawn: the new song's color rises
+      // from the block it was waiting in.
+      followSong(d, queueBox(titleNow));
+      meltTitle(titleNow || "Elegí qué suena");
+      document.getElementById("nt").title = titleNow;
       paintTime();
-      document.getElementById("nt").textContent =
-        d.currentTitle || "Tu próxima pista empieza acá.";
-      var detail = document.getElementById("trackDetail");
-      if (d.currentArtist) detail.textContent = d.currentArtist;
-      else if (d.currentRequester)
-        detail.innerHTML = "Pedido por <b>" + esc(d.currentRequester) + "</b>";
-      else
-        detail.textContent = d.currentTitle
-          ? ""
-          : "Elegí una pista y compartí el momento.";
-      document.getElementById("nt").title = d.currentTitle || "";
-      fxCount(
-        document.getElementById("qc"),
-        d.queueLength,
-        d.queueLength === 1 ? " pista" : " pistas",
-      );
+      var by = titleNow ? d.currentRequester || "" : "";
+      document.getElementById("trackDetail").textContent = titleNow
+        ? d.currentArtist || ""
+        : "Agregá una canción y arranca la noche.";
+      document.getElementById("trackBy").innerHTML = by
+        ? "A pedido de <b>" + esc(by) + "</b>"
+        : "";
+      document.getElementById("nowTitle").textContent =
+        titleNow || "Nada todavía";
+      document.getElementById("nowBy").textContent = by;
+      fxCount(document.getElementById("qc"), d.queueLength, " en la cola");
       if (!volDrag && typeof d.volume === "number") {
         /** @type {HTMLInputElement} */ (document.getElementById("vol")).value =
           d.volume;
@@ -575,50 +519,9 @@ function refresh() {
       var qj = JSON.stringify(d.queue || []);
       if (qj !== lastQ) {
         lastQ = qj;
-        var list = document.getElementById("ql");
-        var empty = document.getElementById("qe");
-        var footer = document.getElementById("qf");
-        var none = !d.queue || d.queue.length === 0;
-        // Shuffle and clear do nothing on an empty queue.
-        if (footer) footer.hidden = none;
-        if (none) {
-          list.innerHTML = "";
-          empty.style.display = "block";
-        } else {
-          empty.style.display = "none";
-          var prevLen = lastQLen;
-          var grew = d.queue.length > prevLen;
-          lastQLen = d.queue.length;
-          var h = "";
-          for (var i = 0; i < d.queue.length; i++) {
-            var t = d.queue[i];
-            var title = t.title || "Sin titulo";
-            var by = t.requestedBy
-              ? ' <span class="qr">' +
-                avatar(t.requestedBy) +
-                esc(t.requestedBy) +
-                "</span>"
-              : "";
-            h +=
-              '<li class="qi"><span class="qn">' +
-              (i + 1) +
-              '</span><span class="qt" title="' +
-              esc(title) +
-              '">' +
-              esc(title) +
-              "</span>" +
-              by +
-              '<button class="qx" title="Quitar" aria-label="Quitar pista ' +
-              (i + 1) +
-              '" onclick="rmQ(' +
-              (i + 1) +
-              ',this)">&times;</button></li>';
-          }
-          list.innerHTML = h;
-          if (grew && list.children)
-            fxRise(Array.prototype.slice.call(list.children, prevLen), 45);
-        }
+        renderQueue(d.queue || []);
       }
+      paintStarts(d.queue || []);
       renderErrors(d.errors || { totalErrors: 0, byCategory: {}, recent: [] });
       renderNotices(d.notices || []);
       var cj = JSON.stringify(d.chat || []);
@@ -644,6 +547,143 @@ function refresh() {
     });
 }
 
+function queueBox(title) {
+  var list = document.getElementById("ql");
+  var rows = (list && list.children) || [];
+  for (var i = 0; i < rows.length; i++)
+    if (rows[i].getAttribute("data-title") === title)
+      return stageBox(rows[i].querySelector(".blk"));
+  return stageBox(document.getElementById("nowBlk"));
+}
+
+// Tracks carry no id, so the same song queued twice is told apart by count.
+function queueKeys(queue) {
+  var seen = {};
+  return queue.map(function (t) {
+    var key = (t.source || "") + "|" + t.title + "|" + (t.requestedBy || "");
+    seen[key] = (seen[key] || 0) + 1;
+    return key + "|" + seen[key];
+  });
+}
+
+function renderQueue(queue) {
+  var list = document.getElementById("ql");
+  var none = queue.length === 0;
+  // Shuffle and clear do nothing on an empty queue.
+  document.getElementById("qf").hidden = none;
+  document.getElementById("qe").style.display = none ? "flex" : "none";
+  var before = {};
+  var rows = list.children || [];
+  for (var r = 0; r < rows.length; r++)
+    before[rows[r].getAttribute("data-key")] =
+      rows[r].getBoundingClientRect().left;
+  var drawn = list.getAttribute("data-drawn") === "true";
+  var keys = queueKeys(queue);
+  var h = "";
+  for (var i = 0; i < queue.length; i++) {
+    var t = queue[i];
+    var title = esc(t.title || "Sin título");
+    var n = i + 1;
+    h +=
+      '<li class="qi" data-key="' +
+      esc(keys[i]) +
+      '" data-title="' +
+      title +
+      '" style="--c:' +
+      personColor(t.requestedBy) +
+      ";--d:" +
+      Math.round((t.durationMs || 210000) / 1000) +
+      '"><span class="at"></span><div class="blk"><strong class="qt" title="' +
+      title +
+      '">' +
+      title +
+      "</strong>" +
+      (t.requestedBy
+        ? '<span class="qr">' + esc(t.requestedBy) + "</span>"
+        : "") +
+      '<span class="qd">' +
+      (t.durationMs ? fmtT(t.durationMs) : "") +
+      '</span></div><div class="qa">' +
+      (i > 0
+        ? '<button type="button" class="ic" title="Poner primera" aria-label="Poner primera la pista ' +
+          n +
+          '" onclick="upQ(' +
+          n +
+          ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>'
+        : "") +
+      '<button type="button" class="ic qx" title="Quitar" aria-label="Quitar pista ' +
+      n +
+      '" onclick="rmQ(' +
+      n +
+      ',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></li>';
+  }
+  list.innerHTML = h;
+  list.setAttribute("data-drawn", "true");
+  // Emptied while scrolled along: the block that plays now would stay cut.
+  if (none) document.getElementById("strip").scrollLeft = 0;
+  if (drawn) settleQueue(list, before);
+}
+
+// Blocks that were already there slide to their place and overshoot a
+// little; new ones land like a drop.
+function settleQueue(list, before) {
+  var rows = list.children || [];
+  for (var i = 0; i < rows.length; i++) {
+    var left = before[rows[i].getAttribute("data-key")];
+    if (left === undefined) {
+      fx(
+        rows[i].querySelector(".blk"),
+        [
+          { transform: "translateY(-90px) scale(.25)", opacity: 0 },
+          { transform: "scale(1.14,.84)", opacity: 1, offset: 0.45 },
+          { transform: "scale(.94,1.08)", offset: 0.65 },
+          { transform: "scale(1.03,.98)", offset: 0.82 },
+          { transform: "none" },
+        ],
+        { duration: 520, easing: "ease-out" },
+      );
+      continue;
+    }
+    var dx = left - rows[i].getBoundingClientRect().left;
+    if (Math.abs(dx) < 2) continue;
+    fx(
+      rows[i],
+      [
+        { transform: "translateX(" + dx + "px)" },
+        { transform: "translateX(" + -dx * 0.06 + "px)", offset: 0.6 },
+        { transform: "translateX(" + dx * 0.025 + "px)", offset: 0.82 },
+        { transform: "none" },
+      ],
+      { duration: 620, easing: "cubic-bezier(.2,.8,.2,1)" },
+    );
+  }
+}
+
+function hourOf(ts) {
+  return new Date(ts).toLocaleTimeString("es", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+// When each song starts. Live radio and unknown lengths have no end, so
+// everything after one is only "después".
+function paintStarts(queue) {
+  var rows = document.getElementById("ql").children || [];
+  var at = PP === "idle" ? Date.now() : LIVE ? NaN : Date.now() + DUR - POS;
+  for (var i = 0; i < queue.length; i++) {
+    var slot =
+      rows[i] && rows[i].querySelector ? rows[i].querySelector(".at") : null;
+    if (slot) slot.textContent = isFinite(at) ? hourOf(at) : "Después";
+    at += queue[i].durationMs || NaN;
+  }
+  document.getElementById("qEnd").textContent =
+    isFinite(at) && at > Date.now() + 1000
+      ? ", música hasta las " + hourOf(at)
+      : "";
+}
+
 var SEVERITY_LABEL = {
   critical: "Crítico",
   error: "Error",
@@ -667,14 +707,18 @@ function renderNotices(list) {
   if (nj === lastN) return;
   lastN = nj;
   var card = document.getElementById("noticesCard");
+  var link = document.getElementById("noticesLink");
   if (!list.length) {
-    card.hidden = true;
+    card.hidden = link.hidden = true;
     return;
   }
   var active = list.filter(function (n) {
     return !n.ignored;
   });
   card.hidden = false;
+  link.hidden = active.length === 0;
+  link.textContent =
+    active.length + (active.length === 1 ? " aviso" : " avisos");
   card.setAttribute("data-worst", active.length ? active[0].severity : "none");
   var ignored = list.length - active.length;
   document.getElementById("noticesCount").textContent =
@@ -747,7 +791,7 @@ function renderErrors(e) {
   var ec = document.getElementById("ec");
   // At zero the empty state already says so.
   ec.textContent = e.totalErrors > 0 ? e.totalErrors + " total" : "";
-  ec.style.color = e.totalErrors > 0 ? "var(--rd)" : "";
+  ec.className = e.totalErrors > 0 ? "rv bad" : "rv";
   var k = document.getElementById("ek");
   var cats = e.byCategory || {};
   var names = Object.keys(cats);
@@ -773,7 +817,7 @@ function renderErrors(e) {
     var t = clock(r2.ts);
     var ti = r2.trackTitle || r2.trackId || "";
     h +=
-      '<li class="qi"><span class="qn">' +
+      '<li><span class="qn">' +
       esc(t) +
       '</span><span class="qt" title="' +
       esc(r2.message) +
@@ -790,6 +834,7 @@ function renderErrors(e) {
 
 (function init() {
   initAmbience();
+  initLiquid();
   initMore();
   var seek = document.getElementById("seek");
   seek.addEventListener("click", seekEv);
@@ -896,7 +941,7 @@ function paintMore(boxId, buttonId, units, frameSelector) {
 }
 function paintMores() {
   showHere();
-  paintMore("ql", "qlMore", [[":scope > li", "pista", "pistas"]]);
+  paintQueueMore();
   paintMore(
     "srvTree",
     "srvMore",
@@ -907,15 +952,39 @@ function paintMores() {
     ".chrow",
   );
 }
+// The queue runs sideways, so what does not fit is past the right edge.
+function paintQueueMore() {
+  var strip = document.getElementById("strip"),
+    btn = document.getElementById("qlMore");
+  if (!strip || !btn || !strip.querySelectorAll) return;
+  var edge = strip.getBoundingClientRect().right - 40,
+    rows = strip.querySelectorAll(".qi"),
+    hidden = 0;
+  for (var i = 0; i < rows.length; i++)
+    if (rows[i].getBoundingClientRect().left > edge) hidden++;
+  btn.hidden = hidden === 0 && strip.scrollLeft < 2;
+  btn.textContent =
+    hidden === 0
+      ? "Volver al principio"
+      : hidden + (hidden === 1 ? " pista más" : " pistas más");
+}
 function initMore() {
-  ["ql", "srvTree"].forEach(function (id, i) {
-    var btn = document.getElementById(i === 0 ? "qlMore" : "srvMore");
-    var box = document.getElementById(id);
-    if (!btn || !box || !btn.addEventListener) return;
-    btn.addEventListener("click", function () {
-      box.scrollBy({ top: box.clientHeight * 0.8, behavior: "smooth" });
+  var strip = document.getElementById("strip"),
+    next = document.getElementById("qlMore"),
+    tree = document.getElementById("srvTree"),
+    down = document.getElementById("srvMore");
+  if (next && strip && next.addEventListener)
+    next.addEventListener("click", function () {
+      var room = strip.scrollWidth - strip.clientWidth - strip.scrollLeft;
+      strip.scrollTo({
+        left: room < 2 ? 0 : strip.scrollLeft + strip.clientWidth * 0.8,
+        behavior: "smooth",
+      });
     });
-  });
+  if (down && tree && down.addEventListener)
+    down.addEventListener("click", function () {
+      tree.scrollBy({ top: tree.clientHeight * 0.8, behavior: "smooth" });
+    });
   if (document.addEventListener)
     document.addEventListener("scroll", paintMores, true);
   setInterval(paintMores, 1000);

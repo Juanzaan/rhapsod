@@ -1,5 +1,7 @@
-import { basicAuth } from "hono/basic-auth";
 import { Hono } from "hono";
+import { deleteCookie, setCookie } from "hono/cookie";
+import { auth as basicCredentials } from "hono/utils/basic-auth";
+import { parse as parseCookies } from "hono/utils/cookie";
 import { timingSafeEqual } from "hono/utils/buffer";
 import { serve } from "@hono/node-server";
 import type { Logger } from "pino";
@@ -30,7 +32,13 @@ import {
 import { FAVICON_SVG } from "./dashboard-design.js";
 import { isPanelFont, panelFont } from "./panel-fonts.js";
 import {
+  createPanelSessions,
+  SESSION_SECONDS,
+  sessionCookieName,
+} from "./panel-session.js";
+import {
   renderDashboard,
+  renderLoginPage,
   renderSetupWizard,
   renderCommandsPage,
   renderServerPage,
@@ -41,6 +49,8 @@ export interface QueueEntry {
   readonly title: string;
   readonly source: string;
   readonly requestedBy?: string;
+  /** Missing for live radio and tracks whose length is not known yet. */
+  readonly durationMs?: number;
 }
 
 export interface ServerViewChannel {
@@ -313,6 +323,22 @@ export function isAllowedPanelWrite(headers: {
   }
 }
 
+const PANEL_PAGES = new Set([
+  "/",
+  "/commands",
+  "/server",
+  "/settings",
+  "/setup",
+]);
+
+/** What the login page needs before anyone has signed in; nothing else. */
+function isOpenPanelRequest(method: string, path: string): boolean {
+  if (method === "POST") return path === "/api/login";
+  if (method !== "GET" && method !== "HEAD") return false;
+  if (path === "/login" || path === "/favicon.ico") return true;
+  return path.startsWith("/fonts/") && isPanelFont(path.slice(7));
+}
+
 function isEditableEnvKey(key: string): boolean {
   return isKnownEnvKey(key) && !READONLY_ENV_KEYS.has(key);
 }
@@ -348,23 +374,63 @@ export function createPanelServer(options: PanelOptions): {
 
   const failedLoginDelayMs =
     options.failedLoginDelayMs ?? FAILED_LOGIN_DELAY_MS;
+  const sessions = createPanelSessions(panelUser, panelPassword);
   // A tunnel user can still script password guesses; a pause per wrong
-  // password slows that down. verifyUser only runs when the request carries
-  // credentials, so the browser's first prompt answers at once.
-  app.use(
-    "*",
-    basicAuth({
-      verifyUser: async (username, password) => {
-        const matches = await Promise.all([
-          timingSafeEqual(panelUser, username),
-          timingSafeEqual(panelPassword, password),
-        ]);
-        if (matches.every(Boolean)) return true;
-        await new Promise((resolve) => setTimeout(resolve, failedLoginDelayMs));
-        return false;
-      },
-    }),
-  );
+  // password slows that down, through basic auth and the login form alike.
+  const verifyLogin = async (
+    username: string,
+    password: string,
+  ): Promise<boolean> => {
+    const matches = await Promise.all([
+      timingSafeEqual(panelUser, username),
+      timingSafeEqual(panelPassword, password),
+    ]);
+    if (matches.every(Boolean)) return true;
+    await new Promise((resolve) => setTimeout(resolve, failedLoginDelayMs));
+    return false;
+  };
+  const sessionToken = (request: Request): string | undefined => {
+    const name = sessionCookieName(request.headers.get("host") ?? undefined);
+    return parseCookies(request.headers.get("cookie") ?? "", name)[name];
+  };
+
+  // Basic auth stays the contract for scripts, deploy.sh, Prometheus and the
+  // desktop app. A browser signs in on /login instead and gets a session
+  // cookie, so a page without credentials goes there rather than to the
+  // browser's own password prompt.
+  app.use("*", async (c, next) => {
+    if (c.req.header("authorization") !== undefined) {
+      const given = basicCredentials(c.req.raw);
+      if (
+        given !== undefined &&
+        (await verifyLogin(given.username, given.password))
+      ) {
+        return next();
+      }
+    } else if (sessions.verify(sessionToken(c.req.raw))) {
+      return next();
+    }
+    if (isOpenPanelRequest(c.req.method, c.req.path)) return next();
+    const fetchMode = c.req.header("sec-fetch-mode");
+    if (
+      c.req.method === "GET" &&
+      PANEL_PAGES.has(c.req.path) &&
+      c.req.header("authorization") === undefined &&
+      (c.req.header("accept") ?? "").includes("text/html")
+    ) {
+      return c.redirect(
+        c.req.path === "/"
+          ? "/login"
+          : `/login?next=${encodeURIComponent(c.req.path)}`,
+      );
+    }
+    // The challenge would open the browser's prompt over the page when a
+    // poll outlives the session; the page goes to /login on its own.
+    if (fetchMode === undefined || fetchMode === "navigate") {
+      c.header("WWW-Authenticate", 'Basic realm="Secure Area"');
+    }
+    return c.text("Unauthorized", 401);
+  });
 
   // The panel is polled every few seconds at most, so keep-alive buys
   // nothing here — and reused sockets have been observed stalling responses
@@ -381,7 +447,7 @@ export function createPanelServer(options: PanelOptions): {
     // new endpoints (and old JS against new APIs), which surfaces as
     // breakage that only a hard refresh fixes.
     // Fonts are the exception: same bytes until a dependency bump, and
-    // refetching ~110 KB through the tunnel on every page change is waste.
+    // refetching 90 KB through the tunnel on every page change is waste.
     c.header(
       "Cache-Control",
       c.req.path.startsWith("/fonts/") ? "private, max-age=604800" : "no-store",
@@ -419,6 +485,41 @@ export function createPanelServer(options: PanelOptions): {
     // The dashboard is ~31KB of localhost traffic behind an SSH tunnel, so
     // compression buys little and cost a hang.
     return c.html(renderDashboard(status));
+  });
+
+  app.get("/login", (c) => {
+    if (sessions.verify(sessionToken(c.req.raw))) return c.redirect("/");
+    return c.html(renderLoginPage());
+  });
+
+  app.post("/api/login", async (c) => {
+    const body: unknown = await c.req.json().catch(() => undefined);
+    const { user, password } = (
+      typeof body === "object" && body !== null ? body : {}
+    ) as Record<string, unknown>;
+    if (typeof user !== "string" || typeof password !== "string") {
+      return c.json({ ok: false, error: "Faltan usuario y contraseña" }, 400);
+    }
+    if (!(await verifyLogin(user, password))) {
+      return c.json(
+        { ok: false, error: "Usuario o contraseña incorrectos" },
+        401,
+      );
+    }
+    // Not "Secure": the panel is plain HTTP on loopback by design.
+    setCookie(c, sessionCookieName(c.req.header("host")), sessions.issue(), {
+      httpOnly: true,
+      maxAge: SESSION_SECONDS,
+      path: "/",
+      sameSite: "Strict",
+    });
+    return c.json({ ok: true });
+  });
+
+  app.post("/api/logout", (c) => {
+    sessions.revoke(sessionToken(c.req.raw));
+    deleteCookie(c, sessionCookieName(c.req.header("host")), { path: "/" });
+    return c.json({ ok: true });
   });
 
   app.get("/setup", (c) => {

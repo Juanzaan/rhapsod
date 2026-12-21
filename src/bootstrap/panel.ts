@@ -165,6 +165,18 @@ export function createBotRenamer(
   };
 }
 
+/** The queue as the panel draws it; live streams have no duration. */
+export function panelQueue(tracks: readonly Track[]): QueueEntry[] {
+  return tracks.map((track) => ({
+    title: track.title ?? "Sin titulo",
+    source: track.source,
+    requestedBy: track.requestedBy,
+    ...(track.durationSeconds === undefined
+      ? {}
+      : { durationMs: track.durationSeconds * 1000 }),
+  }));
+}
+
 export function startConnectedPanel(
   options: ConnectedPanelOptions,
 ): { readonly close: () => Promise<void> } | undefined {
@@ -175,12 +187,7 @@ export function startConnectedPanel(
     envFilePath: config.RHAPSOD_ENV_FILE,
     logger,
     status: () => panelStatus(options),
-    queue: (): QueueEntry[] =>
-      playback.queue().map((track) => ({
-        title: track.title ?? "Sin titulo",
-        source: track.source,
-        requestedBy: track.requestedBy,
-      })),
+    queue: () => panelQueue(playback.queue()),
     errors: () => metrics.errorSummary(20),
     ...(options.commandContext.notices === undefined
       ? {}

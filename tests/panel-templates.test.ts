@@ -3,12 +3,17 @@ import { describe, expect, it } from "vitest";
 import {
   renderCommandsPage,
   renderDashboard,
+  renderLoginPage,
   renderServerPage,
   renderSettingsPage,
   renderSetupWizard,
 } from "../src/panel/panel-templates.js";
 import type { PanelStatus } from "../src/panel/panel-server.js";
-import { AMBIENCE_JS, songHue } from "../src/panel/dashboard-design.js";
+import {
+  AMBIENCE_JS,
+  IDLE_COLOR,
+  personColor,
+} from "../src/panel/dashboard-design.js";
 
 // The templates emit bare <script> tags; plain index lookups read them back
 // without a tag-matching regexp, which CodeQL flags as an incomplete HTML
@@ -127,10 +132,10 @@ describe("renderDashboard console", () => {
     ]) {
       expect(html).toContain(`id="${id}"`);
     }
-    expect(html).toContain("SONANDO");
+    expect(html).toContain(">Sonando<");
     expect(
       render({ currentTitle: "Song", currentRequester: "<Ana>" }),
-    ).toContain("Pedido por <b>&lt;Ana&gt;</b>");
+    ).toContain("A pedido de <b>&lt;Ana&gt;</b>");
     // Lists without scrollbars announce rows that do not fit.
     expect(html).toContain('id="qlMore"');
     expect(html).toContain('id="srvMore"');
@@ -141,8 +146,9 @@ describe("renderDashboard console", () => {
 
   it("renders standby state without position", () => {
     const html = render();
-    expect(html).toContain("EN ESPERA");
-    expect(html).toContain("--:--");
+    expect(html).toContain(">En espera<");
+    expect(html).toContain("Elegí qué suena");
+    expect(html).toContain('<span id="tdur"></span>');
     // Shuffle and clear on an empty queue were dead buttons, and the
     // footer overflowed the card's padding at 1440px.
     expect(html).toContain('<div class="queue-footer" id="qf" hidden>');
@@ -217,6 +223,7 @@ describe("renderDashboard console", () => {
       addEventListener(): void;
       scrollIntoView(): void;
       querySelectorAll(selector: string): FakeEl[];
+      getBoundingClientRect(): Record<string, number>;
     }
     const makeEl = (attrs: Record<string, string> = {}): FakeEl => ({
       textContent: "",
@@ -241,6 +248,14 @@ describe("renderDashboard console", () => {
       querySelectorAll(): FakeEl[] {
         return [];
       },
+      getBoundingClientRect: () => ({
+        bottom: 0,
+        height: 0,
+        left: 0,
+        right: 0,
+        top: 0,
+        width: 0,
+      }),
     });
     const loopButtons = ["off", "track", "queue"].map((v) =>
       makeEl({ "data-l": v }),
@@ -285,7 +300,10 @@ describe("renderDashboard console", () => {
       disconnects: { count: 2 },
       connected: true,
       version: "2.2.0",
-      queue: [{ title: "A", requestedBy: "Dj" }, { title: "B" }],
+      queue: [
+        { durationMs: 65_000, requestedBy: "Dj", title: "A" },
+        { title: "B" },
+      ],
       notices: [
         {
           key: "ts3.no-talk-power",
@@ -360,7 +378,7 @@ describe("renderDashboard console", () => {
     expect(getEl("nt").textContent).toBe("Test Song");
     expect(getEl("tcur").textContent).toBe("0:30");
     expect(getEl("tdur").textContent).toBe("3:20");
-    expect(getEl("nsState").textContent).toBe("SONANDO");
+    expect(getEl("nsState").textContent).toBe("Sonando");
     expect(getEl("lamp").className).toBe("status on");
     expect(getEl("stxt").textContent).toBe("Conectado");
     // Autoplay used to show neither button as active.
@@ -373,7 +391,7 @@ describe("renderDashboard console", () => {
       "true",
       "false",
     ]);
-    expect(getEl("ppBtn").innerHTML).toContain("9208");
+    expect(getEl("ppLabel").textContent).toBe("Pausar");
     expect(getEl("vol").value).toBe(25);
     expect(getEl("volv").textContent).toBe("25%");
     expect(
@@ -389,6 +407,11 @@ describe("renderDashboard console", () => {
     expect(getEl("uptime").textContent).toBe("activo 1 h · 2 cortes");
     expect(getEl("ql").innerHTML).toContain("rmQ(1,this)");
     expect(getEl("ql").innerHTML).toContain("rmQ(2,this)");
+    // The first one is already next; moving it up would do nothing.
+    expect(getEl("ql").innerHTML).not.toContain("upQ(1)");
+    expect(getEl("ql").innerHTML).toContain("upQ(2)");
+    expect(getEl("ql").innerHTML).toContain("1:05");
+    expect(getEl("ql").innerHTML).toContain(`--c:${personColor("Dj")}`);
     expect(getEl("ql").innerHTML).toContain('class="qr"');
     expect(getEl("ql").innerHTML).toContain("Dj");
     expect(getEl("chat").innerHTML).toContain("hola!");
@@ -423,24 +446,19 @@ describe("renderDashboard console", () => {
       renderCommandsPage(),
       renderSetupWizard(),
     ];
-    for (const html of pages) {
-      // Same tokens everywhere: no leftover amber or slate-blue theme.
-      expect(html).toContain("--ac:#5BD38A");
-      expect(html).toContain("--bl:#60A5FA");
-      expect(html).toContain("--wn:#FBBF24");
-      expect(html).toContain("--rd:#F87171");
-      expect(html).not.toContain("#38bdf8");
-      expect(html).not.toContain("#0f172a");
-      expect(html).not.toContain("#FFB000");
-      expect(html).not.toContain("#ff453a");
-      expect(html).not.toContain("#3ddc84");
-      expect(html).not.toContain("#8e8e93");
-      expect(html).not.toContain("--am:");
-      expect(html).not.toContain("--gn:");
+    // Same colors, water and typeface everywhere, the login included.
+    for (const html of [...pages, renderLoginPage()]) {
+      expect(html).toContain("--ink:#14203A");
+      expect(html).toContain('id="sea"');
+      expect(html).toContain('id="motionToggle"');
+      expect(html).toContain("url(/fonts/archivo.woff2)");
+      expect(html).toContain("scrollbar-width:none");
+      expect(html).not.toContain("@media(prefers-reduced-motion");
     }
-    // Same brand on every nav.
-    for (const html of pages.slice(0, 3)) {
-      expect(html).toContain('rhapsod<b aria-hidden="true"></b>');
+    for (const html of pages) {
+      expect(html).toContain('<a class="nb" href="/">rhapsod</a>');
+      expect(html).toContain('onclick="logOut()"');
+      expect(html).toContain("arriveUnderWater();");
     }
     // One connection pill with the same words on every page; the server
     // page used to say "EN VIVO" in its own style.
@@ -451,14 +469,6 @@ describe("renderDashboard console", () => {
     }
     for (const html of [pages[1], pages[2], renderServerPage()]) {
       expect(html).toContain("watchStatus();");
-    }
-    // Every page hides scrollbars and loads the self-hosted faces.
-    for (const html of pages) {
-      expect(html).toContain('<div class="intro" id="intro"');
-      expect(html).toContain('sessionStorage.getItem("rhapsod.intro")');
-      expect(html).not.toContain("@media(prefers-reduced-motion");
-      expect(html).toContain("scrollbar-width:none");
-      expect(html).toContain("url(/fonts/instrument-sans.woff2)");
     }
   });
 
@@ -1223,6 +1233,7 @@ describe("panel credentials", () => {
       renderCommandsPage(),
       renderSetupWizard(),
       renderServerPage(),
+      renderLoginPage(),
     ];
     for (const html of pages) {
       expect(html).not.toContain("btoa(");
@@ -1233,9 +1244,9 @@ describe("panel credentials", () => {
 
 describe("dashboard motion", () => {
   interface MotionApi {
-    hashHue(title: string): number;
-    setSongHue(title: string): number;
-    restoreSongHue(): void;
+    personColor(name?: string): string;
+    setSongColor(color: string): void;
+    songColor(): string;
     fx(el: unknown, frames: unknown, opts: unknown): unknown;
     fxPress(el: unknown): void;
     setHtml(el: unknown, html: string): boolean;
@@ -1243,10 +1254,8 @@ describe("dashboard motion", () => {
     setLive(on: boolean): void;
   }
 
-  function motionHarness(options: { paused?: boolean; inlineHue?: string }) {
+  function motionHarness(options: { paused?: boolean }) {
     const styles = new Map<string, string>();
-    if (options.inlineHue !== undefined)
-      styles.set("--song-h", options.inlineHue);
     const attrs = new Map<string, string>([
       ["data-motion", options.paused ? "paused" : "running"],
     ]);
@@ -1272,42 +1281,29 @@ describe("dashboard motion", () => {
     const factory = new Function(
       "window",
       "document",
-      `${AMBIENCE_JS};return {hashHue,setSongHue,restoreSongHue,fx,fxPress,setHtml,fxCount,setLive};`,
+      `${AMBIENCE_JS};return {personColor,setSongColor,songColor,fx,fxPress,setHtml,fxCount,setLive};`,
     ) as (window: unknown, document: unknown) => MotionApi;
     return { api: factory(window, document), attrs, styles, stored };
   }
 
-  it("colors each track the same way on the server and in the browser", () => {
+  it("colors each person the same way on the server and in the browser", () => {
     const { api } = motionHarness({});
-    for (const title of [
-      "Daft Punk - Something About Us",
-      "Khruangbin - María También",
-      "a",
-      "",
-    ]) {
-      expect(api.hashHue(title)).toBe(songHue(title));
+    for (const name of ["Ana", "Leo", "JOSÉ", "日本", "", undefined]) {
+      expect(api.personColor(name)).toBe(personColor(name));
     }
-    expect(songHue(undefined)).toBe(142);
-    const html = render({ currentTitle: "Bonobo - Kerala" });
-    expect(html).toContain(`style="--song-h:${songHue("Bonobo - Kerala")}"`);
+    expect(personColor("ANA")).toBe(personColor("ana"));
+    expect(
+      render({ currentTitle: "Bonobo - Kerala", currentRequester: "Ana" }),
+    ).toContain(`style="--song:${personColor("Ana")}"`);
+    expect(render()).toContain(`style="--song:${IDLE_COLOR}"`);
   });
 
-  it("stores the track color and reuses it on pages without a track", () => {
-    const dashboard = motionHarness({});
-    const hue = dashboard.api.setSongHue("Tycho - Awake");
-    expect(dashboard.styles.get("--song-h")).toBe(String(hue));
-    expect(dashboard.stored.get("rhapsod.hue")).toBe(String(hue));
-
-    const other = motionHarness({});
-    other.stored.set("rhapsod.hue", "210");
-    other.api.restoreSongHue();
-    expect(other.styles.get("--song-h")).toBe("210");
-
-    // A server-rendered color for the current track wins over the stored one.
-    const rendered = motionHarness({ inlineHue: "33" });
-    rendered.stored.set("rhapsod.hue", "210");
-    rendered.api.restoreSongHue();
-    expect(rendered.styles.get("--song-h")).toBe("33");
+  it("stores the song color for the next page", () => {
+    const { api, stored } = motionHarness({});
+    expect(api.songColor()).toBe(IDLE_COLOR);
+    api.setSongColor("#FF9466");
+    expect(api.songColor()).toBe("#FF9466");
+    expect(stored.get("rhapsod.color")).toBe("#FF9466");
   });
 
   it("skips script animations while motion is paused", () => {
@@ -1387,19 +1383,49 @@ describe("dashboard motion", () => {
     }
   });
 
-  it("renders the turntable, equalizer and local motion without a library", () => {
+  it("draws the water and the title without a library", () => {
     const html = render({ playerState: "playing", currentTitle: "Song" });
-    expect(html).toContain('class="tonearm"');
+    for (const id of ["stage", "hero", "tank", "wave", "morph", "ntOld"]) {
+      expect(html).toContain(`id="${id}"`);
+    }
     expect(html).toContain('class="eq"');
-    expect(html).toContain('class="orb"');
-    expect(html).not.toContain("gsap");
     for (const page of [
+      html,
       renderServerPage(),
       renderSettingsPage(),
       renderCommandsPage(),
+      renderSetupWizard(),
+      renderLoginPage(),
     ]) {
       expect(page).not.toContain("gsap");
       expect(page).toContain("function initMotion");
+    }
+  });
+
+  it("sizes the first title like the browser does for later ones", () => {
+    const styles = new Map<string, string>();
+    const el = {
+      style: {
+        setProperty: (key: string, value: string) =>
+          styles.set(key, String(value)),
+      },
+    };
+    const code = scriptBlocks(renderCommandsPage())[1]!;
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    const factory = new Function(
+      "document",
+      "window",
+      `${code};return sizeTitle;`,
+    ) as (...args: unknown[]) => (el: unknown, text: string) => void;
+    const sizeTitle = factory(
+      { getElementById: () => null, documentElement: {} },
+      {},
+    );
+    for (const title of ["Kerala", "QUEVEDO || BZRP Music Sessions #52", "a"]) {
+      sizeTitle(el, title);
+      expect(render({ currentTitle: title })).toContain(
+        `style="--word:${styles.get("--word")};--chars:${styles.get("--chars")}"`,
+      );
     }
   });
 });

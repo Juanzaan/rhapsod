@@ -1,9 +1,7 @@
 function setScene(value) {
   if (["aurora", "ember", "ocean", "off"].indexOf(value) < 0) value = "aurora";
-  var layer = document.getElementById
-    ? document.getElementById("ambient")
-    : null;
-  if (layer && layer.setAttribute) layer.setAttribute("data-scene", value);
+  var root = document.documentElement;
+  if (root && root.setAttribute) root.setAttribute("data-scene", value);
   var sel = /** @type {HTMLSelectElement|null} */ (
     document.getElementById ? document.getElementById("scene") : null
   );
@@ -15,7 +13,7 @@ function setScene(value) {
 }
 // The OS reduced-motion setting is ignored on purpose: Windows turns it on
 // with "Animation effects" off, which owners rarely know about, and the
-// owner asked for the turntable and meter to move regardless. This is an
+// owner asked for the panel to move regardless. This is an
 // owner console, not a public page; the button is the way to stop motion.
 var motionPref = null;
 function motionMode() {
@@ -59,21 +57,19 @@ function initAmbience() {
   applyMotion();
   if (document.addEventListener)
     document.addEventListener("visibilitychange", applyMotion);
-  restoreSongHue();
   initMotion();
   initScrollFade();
 }
-// Firefox and Safari lack scroll-driven animations, and with the bars
-// hidden a clipped list gave no hint there was more. Same fade, set by hand.
+// With the scrollbars hidden, a clipped list gives no hint there is more;
+// its cut edge fades instead.
 function initScrollFade() {
-  if (!window.CSS || !CSS.supports || !document.querySelectorAll) return;
-  if (CSS.supports("animation-timeline", "scroll()")) return;
+  if (!document.querySelectorAll || !window.addEventListener) return;
   var paint = function () {
-    var els = document.querySelectorAll("#srvTree,.ql,.dw");
+    var els = document.querySelectorAll("#srvTree,#chat,#el,.dw");
     for (var i = 0; i < els.length; i++) {
       var el = /** @type {HTMLElement} */ (els[i]);
       var rest = el.scrollHeight - el.clientHeight - el.scrollTop;
-      el.style.setProperty("--sf-top", el.scrollTop > 2 ? "40px" : "0px");
+      el.style.setProperty("--sf-top", el.scrollTop > 2 ? "28px" : "0px");
       el.style.setProperty("--sf-bot", rest > 2 ? "24px" : "0px");
     }
   };
@@ -125,37 +121,12 @@ function fxPress(el) {
     el,
     [
       { transform: "scale(1)" },
-      { transform: "scale(.92)" },
-      { transform: "scale(1.03)" },
+      { transform: "scale(1.05,.86)" },
+      { transform: "scale(.97,1.06)" },
       { transform: "scale(1)" },
     ],
     { duration: 380, easing: "ease-out" },
   );
-}
-function fxRipple(el, ev) {
-  if (!el.getBoundingClientRect || !document.createElement) return;
-  var r = el.getBoundingClientRect();
-  var size = Math.max(r.width, r.height) * 2.2;
-  var dot = document.createElement("span");
-  dot.className = "rp";
-  dot.style.width = size + "px";
-  dot.style.height = size + "px";
-  dot.style.left = ev.clientX - r.left - size / 2 + "px";
-  dot.style.top = ev.clientY - r.top - size / 2 + "px";
-  el.appendChild(dot);
-  var done = function () {
-    if (dot.parentNode) dot.parentNode.removeChild(dot);
-  };
-  var a = fxAlways(
-    dot,
-    [
-      { transform: "scale(0)", opacity: 0.3 },
-      { transform: "scale(1)", opacity: 0 },
-    ],
-    { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" },
-  );
-  if (a) a.onfinish = done;
-  else done();
 }
 function fxCount(el, to, suffix) {
   if (!el) return;
@@ -181,62 +152,51 @@ function fxCount(el, to, suffix) {
   }
   requestAnimationFrame(step);
 }
-function hashHue(title) {
-  if (!title) return 142;
+// Everyone gets one color, used for their songs, their messages and their
+// name in the channel list. dashboard-design.ts repeats this exact hash so
+// the server-rendered first paint and later updates agree.
+var PEOPLE_COLORS = [
+  "#FF9466",
+  "#FFD15C",
+  "#8FB8FF",
+  "#7FD6B4",
+  "#FF9EBB",
+  "#C4B0FF",
+  "#D3E36B",
+  "#7CD3E6",
+];
+function personColor(name) {
+  var text = String(name || "?").toLowerCase();
   var h = 2166136261;
-  for (var i = 0; i < title.length; i++) {
-    h ^= title.charCodeAt(i);
+  for (var i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return (h >>> 0) % 360;
+  return PEOPLE_COLORS[(h >>> 0) % PEOPLE_COLORS.length];
 }
-function setSongHue(title) {
+function setSongColor(color) {
   var root = document.documentElement;
-  var h = hashHue(title);
   if (root && root.style && root.style.setProperty)
-    root.style.setProperty("--song-h", String(h));
+    root.style.setProperty("--song", color);
   try {
     if (window.localStorage)
-      window.localStorage.setItem("rhapsod.hue", String(h));
+      window.localStorage.setItem("rhapsod.color", color);
   } catch (e) {}
-  return h;
 }
-function restoreSongHue() {
+function songColor() {
   var root = document.documentElement;
-  if (
-    !root ||
-    !root.style ||
-    !root.style.setProperty ||
-    !root.style.getPropertyValue
-  )
-    return;
-  if (root.style.getPropertyValue("--song-h")) return;
-  try {
-    var saved = window.localStorage
-      ? window.localStorage.getItem("rhapsod.hue")
-      : null;
-    if (saved && /^\d{1,3}$/.test(saved))
-      root.style.setProperty("--song-h", saved);
-  } catch (e) {}
+  var color =
+    root && root.style && root.style.getPropertyValue
+      ? root.style.getPropertyValue("--song").trim()
+      : "";
+  return /^#[0-9a-f]{6}$/i.test(color) ? color.toUpperCase() : "#8FB8FF";
 }
 function setLive(on) {
   var root = document.documentElement;
   if (root && root.setAttribute)
     root.setAttribute("data-live", on ? "true" : "false");
 }
-var FX_TARGETS = ".tb,.go,.ch,.sg button,.qx,.btn,.b,.scene-tools button";
-var spotEvent = null,
-  spotFrame = 0;
-function paintSpot() {
-  spotFrame = 0;
-  var ev = spotEvent,
-    t = ev && ev.target;
-  var card = t && t.closest ? t.closest(".cd") : null;
-  if (!card || !card.getBoundingClientRect) return;
-  var r = card.getBoundingClientRect();
-  card.style.setProperty("--mx", ev.clientX - r.left + "px");
-  card.style.setProperty("--my", ev.clientY - r.top + "px");
-}
+var FX_TARGETS = "button,.btn";
 function initMotion() {
   if (!document.addEventListener) return;
   document.addEventListener(
@@ -246,66 +206,10 @@ function initMotion() {
         b = /** @type {HTMLButtonElement|null} */ (
           t && t.closest ? t.closest(FX_TARGETS) : null
         );
-      if (!b || b.disabled) return;
-      fxPress(b);
-      fxRipple(b, ev);
+      if (b && !b.disabled) fxPress(b);
     },
     { passive: true },
   );
-  if (typeof requestAnimationFrame === "function") {
-    document.addEventListener(
-      "pointermove",
-      function (ev) {
-        spotEvent = ev;
-        if (!spotFrame) spotFrame = requestAnimationFrame(paintSpot);
-      },
-      { passive: true },
-    );
-  }
-  if (document.querySelectorAll) {
-    fxRise(
-      document.querySelectorAll(".page-intro,.page-heading,.setup-story"),
-      0,
-    );
-    fxReveal(document.querySelectorAll(".cd,.metric"));
-  }
-}
-// Cards on screen rise together; cards below the fold wait hidden and rise
-// as they scroll in, so long pages keep moving past the first screen.
-function fxReveal(nodes, step) {
-  if (!nodes) return;
-  var vh = window.innerHeight || 0,
-    now = [],
-    later = [];
-  for (var i = 0; i < nodes.length; i++) {
-    var n = nodes[i],
-      r = n.getBoundingClientRect ? n.getBoundingClientRect() : null;
-    if (r && vh && r.top > vh) later.push(n);
-    else now.push(n);
-  }
-  fxRise(now, step === undefined ? 55 : step);
-  if (
-    !later.length ||
-    typeof IntersectionObserver !== "function" ||
-    !motionOn()
-  )
-    return;
-  var io = new IntersectionObserver(
-    function (entries) {
-      for (var j = 0; j < entries.length; j++) {
-        var en = entries[j];
-        if (!en.isIntersecting) continue;
-        io.unobserve(en.target);
-        en.target.classList.remove("rv-wait");
-        fxRise([en.target], 0);
-      }
-    },
-    { rootMargin: "0px 0px 8% 0px" },
-  );
-  for (var k = 0; k < later.length; k++) {
-    later[k].classList.add("rv-wait");
-    io.observe(later[k]);
-  }
 }
 var copyToastTimer = 0;
 function copyText(text) {
@@ -373,6 +277,10 @@ function watchStatus() {
       })
       .then(function (d) {
         paintStatus(d.connected ? "on" : d.reconnecting ? "retry" : "off");
+        followSong(d);
+        var now = document.getElementById("nowLine");
+        if (now)
+          now.textContent = d.currentTitle ? "Suena " + d.currentTitle : "";
       })
       .catch(function () {
         paintStatus("retry");
@@ -382,4 +290,40 @@ function watchStatus() {
   setInterval(function () {
     if (!document.hidden) check();
   }, 5000);
+}
+
+// The session cookie can run out while a page is open. Every request goes
+// through here so the page moves to the login instead of failing in place.
+(function () {
+  if (typeof window.fetch !== "function") return;
+  var request = window.fetch;
+  var leaving = false;
+  window.fetch = function (input, init) {
+    return request.call(window, input, init).then(function (r) {
+      if (
+        r.status === 401 &&
+        !leaving &&
+        window.location.pathname !== "/login"
+      ) {
+        leaving = true;
+        window.location.assign(
+          "/login?next=" + encodeURIComponent(window.location.pathname),
+        );
+      }
+      return r;
+    });
+  };
+})();
+function logOut() {
+  fetch("/api/logout", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: "{}",
+  })
+    .then(function () {
+      window.location.assign("/login");
+    })
+    .catch(function () {
+      paintStatus("retry");
+    });
 }

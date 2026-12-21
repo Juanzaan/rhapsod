@@ -2,29 +2,39 @@
 
 [English](dashboard.md)
 
-Abrir el panel autenticado en `http://127.0.0.1:8080/`. Para un servidor remoto, usar el túnel SSH de [despliegue](deployment.es.md). El panel reúne reproducción, cola, sonido, radio, usuarios del servidor, chat y diagnóstico.
+Abrir el panel en `http://127.0.0.1:8080/`. Para un servidor remoto, usar el túnel SSH de [despliegue](deployment.es.md). La consola reúne reproducción, cola, sonido, radio, usuarios del servidor, chat y diagnóstico.
 
-## Reproducción y descubrimiento
+## Inicio de sesión
+
+El panel abre en su propia página de ingreso y pide `RHAPSOD_PANEL_USER` y `RHAPSOD_PANEL_PASSWORD`. Al ingresar se guarda una cookie de sesión por siete días. La sesión se mantiene tras reiniciar el bot, y cambiar el usuario o la contraseña cierra todas las sesiones. **Salir** cierra la sesión de este navegador. Si la sesión termina con una página abierta, el panel vuelve al ingreso y luego a esa misma página.
+
+Los scripts, Prometheus y la aplicación de Windows siguen usando autenticación básica: `curl -u admin http://127.0.0.1:8080/api/health` funciona como antes.
+
+## Reproducción y cola
+
+La parte superior de la consola muestra la canción actual sobre un tanque de agua en movimiento. El nivel del agua sigue la posición de reproducción y el agua se calma cuando el bot está en pausa. Al cambiar de canción, el color nuevo inunda el panel y un título se derrite hasta formar el siguiente.
+
+Cada persona tiene su propio color, calculado a partir de su nombre en TeamSpeak. Lo comparten sus canciones, sus mensajes del chat y su entrada en la lista de canales, y el panel toma el color de quien pidió la canción actual. El último color se guarda en este navegador y lo usan las demás páginas del panel.
+
+**La noche** muestra la canción actual y la cola de izquierda a derecha, con la hora de inicio de cada pista y la hora en que termina la música. El ancho de cada bloque sigue la duración. Las pistas posteriores a una transmisión en vivo o a una sin duración conocida indican "Después", porque no se sabe cuándo empiezan. La flecha pasa una pista al primer lugar y la cruz la quita. Si la cola no entra, un enlace debajo indica cuántas pistas faltan y desplaza la tira.
 
 Buscar por título, artista o enlace compatible. Seleccionar la casilla de próxima pista para insertar antes de la cola pendiente. Si falla una solicitud, el texto se conserva para repetirla. Anterior, pausa, salto, parada y volumen controlan la sesión compartida.
 
-Al pasar el cursor sobre la barra de progreso se muestra el tiempo de ese punto; pulsar para cambiar de posición. Con el foco en la barra, las flechas avanzan o retroceden cinco segundos; Inicio y Fin seleccionan los extremos. Las transmisiones sin duración conocida no admiten búsqueda de posición. El disco giratorio, el brazo y las barras del ecualizador junto al estado indican la reproducción. Son decorativos, no un espectro de audio ni una portada: las barras se mueven mientras el bot reproduce y se detienen en pausa.
+Al pasar el cursor sobre la barra de progreso se muestra el tiempo de ese punto; pulsar para cambiar de posición. Con el foco en la barra, las flechas avanzan o retroceden cinco segundos; Inicio y Fin seleccionan los extremos. Las transmisiones sin duración conocida no admiten búsqueda de posición. Las barras del botón de pausa se mueven mientras el bot reproduce; son decorativas, no un espectro de audio.
 
-Cada pista tiene su propio color, calculado a partir del título. El reproductor, la barra de progreso, los botones principales, el modo de repetición activo y el brillo del fondo cambian a ese color al cambiar de pista, por lo que la misma canción siempre muestra el mismo color. El último color se guarda en este navegador y lo usan las demás páginas del panel.
-
-La tarjeta de descubrimiento permite buscar radio y activar o desactivar la reproducción automática. Listas y estadísticas utilizan el contexto de comandos del bot; no representan la biblioteca personal de un usuario TeamSpeak. Letras e historial se muestran en la tarjeta de salida.
+La sección de sonido permite repetir, activar la reproducción automática y buscar radio. Listas y estadísticas utilizan el contexto de comandos del bot; no representan la biblioteca personal de un usuario TeamSpeak. Letras, historial y esas listas se muestran en la sección de salida.
 
 ## Fondo y movimiento
 
-Elegir Aurora, Atardecer u Océano, o desactivar el fondo. Los degradados animados se generan localmente con CSS; no descargan imágenes externas, GIF ni solicitudes de seguimiento.
+Elegir Niebla, Atardecer, Océano o Blanco en el selector de fondo al pie de cualquier página. El agua se dibuja localmente en un canvas; no hay imágenes externas, bibliotecas de animación ni solicitudes de seguimiento.
 
-Las tarjetas aparecen de forma escalonada al cargar y al entrar en pantalla con el desplazamiento, las entradas nuevas de la cola y del chat se deslizan, las pistas quitadas salen deslizándose, los contadores se animan hasta su nuevo valor y los botones responden al pulsarlos. El paso entre páginas del panel se funde en los navegadores compatibles con transiciones de vista. Si el panel pierde contacto con el bot, las tarjetas de reproducción, cola y servidor se ven en gris y el estado indica "Reconectando" hasta la siguiente actualización correcta. Todo el movimiento se ejecuta en la propia página con CSS y la API de animación del navegador; no se descarga ninguna biblioteca de animación.
+Si el panel pierde contacto con el bot, las secciones de reproducción, cola y servidor se ven en gris y el estado indica "Reconectando" hasta la siguiente actualización correcta.
 
-El botón de movimiento pausa las animaciones. Las preferencias se guardan en este navegador, separadas de la configuración del bot. La reducción de movimiento del sistema tiene prioridad; las pestañas ocultas pausan la animación. Sin almacenamiento del navegador, los controles siguen funcionando durante la visita actual.
+El botón de movimiento detiene el agua, la animación del título y las transiciones entre páginas. Es el único control de movimiento: el panel no sigue la opción de reducir movimiento del sistema operativo. Las preferencias se guardan en este navegador, separadas de la configuración del bot, y las pestañas ocultas pausan la animación. Sin almacenamiento del navegador, los controles siguen funcionando durante la visita actual.
 
 ## Ajustes, comandos y asistente
 
-Las demás páginas utilizan los mismos colores, tipografía y tarjetas adaptables. Los ajustes se agrupan por servicio y se rotulan por su significado, con el nombre de la variable junto a cada etiqueta; los valores de solo lectura se identifican y los secretos ocultos se conservan. Los campos editados se marcan y la barra de guardado cuenta los cambios pendientes hasta guardarlos. Los comandos admiten búsqueda por nombre, alias o descripción, incluido `!` al principio; las coincidencias se resaltan y los argumentos requeridos se muestran completos. Pulsar un comando copia su nombre, por ejemplo `!radio`, al portapapeles. El asistente ofrece configuración guiada y acceso a la consola.
+Las demás páginas utilizan los mismos colores, agua y tipografía, y muestran la canción actual en el encabezado. Los ajustes se agrupan por servicio y se rotulan por su significado, con el nombre de la variable junto a cada etiqueta; los valores de solo lectura se identifican y los secretos ocultos se conservan. Los campos editados se marcan y la barra de guardado cuenta los cambios pendientes hasta guardarlos. Los comandos admiten búsqueda por nombre, alias o descripción, incluido `!` al principio; las coincidencias se resaltan y los argumentos requeridos se muestran completos. Pulsar un comando copia su nombre, por ejemplo `!radio`, al portapapeles. El asistente ofrece configuración guiada y acceso a la consola.
 
 ## Servidor y canales vacíos
 
@@ -36,6 +46,6 @@ Una vista limitada significa que el análisis aún no termina o que todas las co
 
 ## Verificación de páginas
 
-Cambiar el ambiente y recargar para comprobar persistencia. Pausar el movimiento y modificar la preferencia de reducción de movimiento del sistema. Confirmar que la animación permanece detenida. En pantallas estrechas, las tarjetas se apilan y los controles siguen accesibles.
+Cambiar el ambiente y recargar para comprobar persistencia. Pausar el movimiento, recargar y confirmar que el agua queda quieta. Cerrar la sesión y confirmar que abrir `/settings` pide la contraseña y luego vuelve a esa página. En pantallas estrechas, las secciones se apilan y los controles siguen accesibles.
 
 Comparar canal, cola y conexión con TeamSpeak. La prueba de YouTube es manual; un indicador sin probar no significa éxito. Las solicitudes del panel afectan a todos los oyentes.

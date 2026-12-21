@@ -5,6 +5,7 @@ import type { Logger } from "pino";
 import {
   createBotRenamer,
   panelCommandRunner,
+  panelQueue,
   panelStatus,
 } from "../src/bootstrap/panel.js";
 import type { AppConfig } from "../src/config.js";
@@ -168,5 +169,25 @@ describe("panelStatus", () => {
     expect(status.connected).toBe(false);
     expect(status).not.toHaveProperty("currentChannelId");
     expect(status).not.toHaveProperty("currentTitle");
+  });
+});
+
+describe("panelQueue", () => {
+  it("passes durations on and leaves live streams without one", () => {
+    const track = { id: "a", requestedBy: "Ana", source: "https://a" } as Track;
+    expect(
+      panelQueue([
+        { ...track, durationSeconds: 65, title: "Song" },
+        { ...track, title: "Radio" },
+      ]),
+    ).toEqual([
+      {
+        durationMs: 65_000,
+        requestedBy: "Ana",
+        source: "https://a",
+        title: "Song",
+      },
+      { requestedBy: "Ana", source: "https://a", title: "Radio" },
+    ]);
   });
 });

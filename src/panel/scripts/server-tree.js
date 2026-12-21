@@ -135,10 +135,8 @@ function serverTreeHtml(view, opts) {
       h += '<ul class="users">';
       for (var u = 0; u < us.length; u++) {
         h +=
-          '<li style="--h:' +
-          (typeof hashHue === "function"
-            ? hashHue(String(us[u].name || "").toLowerCase())
-            : 110) +
+          '<li style="--c:' +
+          personColor(us[u].name) +
           '">' +
           esc(us[u].name) +
           "</li>";

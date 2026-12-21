@@ -63,6 +63,8 @@ function wizard(): Wizard {
     },
     fx: () => undefined,
     initAmbience: () => undefined,
+    initLiquid: () => undefined,
+    water: {},
     setTimeout: () => 0,
     toast: () => undefined,
     window: { location: { href: "" } },

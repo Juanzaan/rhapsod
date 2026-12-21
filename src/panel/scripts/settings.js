@@ -67,7 +67,7 @@ function load() {
         var gn = order[gi];
         var entries = groups[gn];
         if (!entries) continue;
-        h += '<div class="cd"><div class="ct">' + gn + "</div>";
+        h += '<section class="cd"><h2>' + gn + '</h2><div class="fields">';
         for (var j = 0; j < entries.length; j++) {
           var e = entries[j];
           if (e.editable === false) {
@@ -124,13 +124,11 @@ function load() {
               : "") +
             "></div>";
         }
-        h += "</div>";
+        h += "</div></section>";
       }
       h +=
         '<div class="save-bar" id="saveBar"><span id="saveNote">Los cambios se aplican al reiniciar el bot; el nombre, al guardar.</span><button class="btn" id="saveSettings" onclick="save()">Guardar cambios</button></div>';
       document.getElementById("ct").innerHTML = h;
-      if (document.querySelectorAll)
-        fxReveal(document.querySelectorAll("#ct .cd"));
     })
     .catch(function (e) {
       loadFailed(e);
@@ -265,6 +263,7 @@ function markSaved() {
 }
 
 initAmbience();
+initLiquid();
 watchStatus();
 var settingsRoot = document.getElementById("ct");
 if (settingsRoot && settingsRoot.addEventListener)
