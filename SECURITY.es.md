@@ -5,11 +5,12 @@
 ## Versiones admitidas
 
 Solo la última versión estable recibe correcciones de seguridad. Las
-correcciones llegan a `main` y se publican en la siguiente versión 3.x.
+correcciones llegan a `main` y se publican en la siguiente versión 4.x.
 
 | Versión | Admitida            |
 | ------- | ------------------- |
-| 3.x     | Sí (solo la última) |
+| 4.x     | Sí (solo la última) |
+| 3.x     | No                  |
 | 2.x     | No                  |
 | 1.x     | No                  |
 | < 1.0   | No                  |

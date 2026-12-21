@@ -5,11 +5,12 @@
 ## Supported versions
 
 Only the latest stable release receives security fixes. Fixes land on `main`
-and ship in the next 3.x patch or minor release.
+and ship in the next 4.x patch or minor release.
 
 | Version | Supported         |
 | ------- | ----------------- |
-| 3.x     | Yes (latest only) |
+| 4.x     | Yes (latest only) |
+| 3.x     | No                |
 | 2.x     | No                |
 | 1.x     | No                |
 | < 1.0   | No                |
