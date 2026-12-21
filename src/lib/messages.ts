@@ -33,8 +33,8 @@ export const messages = {
   previousReproduciendoDeNuevo: (title: string | number): string =>
     `Reproduciendo de nuevo: ${title}`,
   resumeReproduccionReanudada: "Reproducción reanudada.",
-  seekReproduciendoDesdeElSegundo: (seconds: string | number): string =>
-    `Reproduciendo desde el segundo ${seconds}…`,
+  seekReproduciendoDesde: (position: string): string =>
+    `Reproduciendo desde ${position}…`,
   queueLaColaEstaVacia: "La cola está vacía.",
   queueLaColaTienePagina: (
     pages: string | number,
@@ -269,7 +269,8 @@ export const messages = {
   parseChatCommandUsaPlaynextLinkO:
     "Usá: !playnext <link o término de búsqueda>",
   parseChatCommandUsageLoopOffTrack: "Usá: !loop [off|track|queue]",
-  parseChatCommandUsaSeekSegundos: "Usá: !seek <segundos>",
+  parseChatCommandUsaSeekSegundos:
+    "Usá: !seek <segundos|m:ss|+n|-n>, por ejemplo !seek 1:30 o !seek +30",
   parseChatCommandUsaFuenteYoutubeSoundcloud:
     "Usá: !fuente [youtube|soundcloud|auto]",
   parseChatCommandUsaRadioNombreGenero: "Usá: !radio <nombre, género o link>",

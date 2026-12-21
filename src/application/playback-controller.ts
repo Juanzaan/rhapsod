@@ -600,7 +600,8 @@ export class PlaybackController {
     this.#loopPool = [];
   }
 
-  seek(seconds: number): void {
+  /** Returns the position used, kept inside the track. */
+  seek(seconds: number): number {
     if (!this.#current || !this.#session) {
       throw new UserError(messages.seekNoHayNadaReproduciendose);
     }
@@ -609,6 +610,7 @@ export class PlaybackController {
       target = Math.min(target, Math.max(0, this.#current.durationSeconds - 1));
     }
     this.#restartCurrent(target);
+    return target;
   }
 
   replayPrevious(): Track {

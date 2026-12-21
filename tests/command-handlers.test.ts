@@ -1611,3 +1611,23 @@ describe("listening stats", () => {
     );
   });
 });
+
+describe("seek", () => {
+  it("moves from the current position and reports where it landed", async () => {
+    const harness = makeHarness({ current: { id: "a", title: "Song" } });
+    const seek = vi.fn((seconds: number) => Math.floor(seconds));
+    const playback = Object.assign(harness.ctx.playback, { seek });
+    Object.defineProperty(playback, "playbackPositionMs", { value: 65_400 });
+    const send = vi.fn(() => Promise.resolve());
+
+    await dispatchCommand(
+      harness.ctx,
+      parseChatCommand("!seek +30")!,
+      { name: "user", uid: "u" } as CommandSender,
+      send,
+    );
+
+    expect(seek).toHaveBeenCalledWith(95.4);
+    expect(send).toHaveBeenCalledWith("Reproduciendo desde 1:35…");
+  });
+});

@@ -105,7 +105,8 @@ async function handlePlay(
 ): Promise<void> {
   const { playback, preferences, verbose } = ctx;
   const { name: senderName, uid: senderUid } = sender;
-  if (verbose) await send(messages.playPreparandoLaReproduccion);
+  if (verbose)
+    void send(messages.playPreparandoLaReproduccion).catch(() => undefined);
   const media = parseMediaInput(command.input);
   if (media.kind === "youtube" && media.resource.type === "playlist") {
     const result = await playback.enqueuePlaylist(
@@ -183,7 +184,8 @@ async function handlePlayNext(
 ): Promise<void> {
   const { playback, verbose } = ctx;
   const { name: senderName, uid: senderUid } = sender;
-  if (verbose) await send(messages.playNextPreparandoLaProximaPista);
+  if (verbose)
+    void send(messages.playNextPreparandoLaProximaPista).catch(() => undefined);
   const track = await playback.enqueueNext(
     command.input,
     senderName,
@@ -219,7 +221,8 @@ async function handleSearch(
     await send(messages.searchEnColaSoundcloud(track.title));
     return;
   }
-  if (verbose) await send(messages.searchBuscandoEnYoutube);
+  if (verbose)
+    void send(messages.searchBuscandoEnYoutube).catch(() => undefined);
   const track = await playback.enqueueSearch(
     command.input,
     senderName,
@@ -264,8 +267,12 @@ async function handleSeek(
   _sender: CommandSender,
   send: SendFn,
 ): Promise<void> {
-  ctx.playback.seek(command.seconds);
-  await send(messages.seekReproduciendoDesdeElSegundo(command.seconds));
+  const target = ctx.playback.seek(
+    command.relative === true
+      ? ctx.playback.playbackPositionMs / 1000 + command.seconds
+      : command.seconds,
+  );
+  await send(messages.seekReproduciendoDesde(formatDuration(target)));
 }
 
 async function handleQueue(

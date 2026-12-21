@@ -1602,8 +1602,8 @@ export class YoutubePlaybackService {
     if (persistState) this.#persistState();
   }
 
-  seek(seconds: number): void {
-    this.#controller.seek(seconds);
+  seek(seconds: number): number {
+    return this.#controller.seek(seconds);
   }
 
   replayPrevious(): Track {

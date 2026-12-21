@@ -33,7 +33,11 @@ export type ChatCommand =
   | { readonly name: "history" }
   | { readonly name: "move"; readonly from: number; readonly to: number }
   | { readonly name: "resume" }
-  | { readonly name: "seek"; readonly seconds: number }
+  | {
+      readonly name: "seek";
+      readonly relative?: true;
+      readonly seconds: number;
+    }
   | { readonly index?: number; readonly input: string; readonly name: "search" }
   | { readonly name: "shuffle" }
   | { readonly name: "skip" }

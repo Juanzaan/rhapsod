@@ -14,7 +14,7 @@ chat once the TS3 adapter is connected.
 | `!resume`                             | -                     | Resume the current track.                                                                                                            |
 | `!skip`                               | `!s`                  | Skip the current track (its requester, an admin, or a listener vote).                                                                |
 | `!previous`                           | `!prev`               | Replay the last finished track.                                                                                                      |
-| `!seek <seconds>`                     | -                     | Jump to a position in seconds within the current track.                                                                              |
+| `!seek <seconds\|m:ss\|+n\|-n>`       | -                     | Jump to a position (`90`, `1:30`) or move by a relative amount (`+30`, `-10`).                                                       |
 | `!stop`                               | -                     | Stop playback and clear the queue (only when every track is yours or an autoplay pick, or as an admin).                              |
 | `!queue [page]`                       | `!q`                  | Show 10 pending tracks per page with per-track durations.                                                                            |
 | `!history`                            | `!hist`               | Show the 10 most recently started tracks (up to 20 are kept in memory).                                                              |

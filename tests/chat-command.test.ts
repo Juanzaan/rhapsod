@@ -50,6 +50,25 @@ describe("parseChatCommand", () => {
       name: "seek",
       seconds: 90,
     });
+    expect(parseChatCommand("!seek 1:30")).toEqual({
+      name: "seek",
+      seconds: 90,
+    });
+    expect(parseChatCommand("!seek 1:02:03")).toEqual({
+      name: "seek",
+      seconds: 3_723,
+    });
+    expect(parseChatCommand("!seek +30")).toEqual({
+      name: "seek",
+      relative: true,
+      seconds: 30,
+    });
+    expect(parseChatCommand("!seek -1:00")).toEqual({
+      name: "seek",
+      relative: true,
+      seconds: -60,
+    });
+    expect(() => parseChatCommand("!seek 1:75")).toThrow("Usá: !seek");
     expect(parseChatCommand("!previous")).toEqual({ name: "previous" });
     expect(parseChatCommand("!prev")).toEqual({ name: "previous" });
     expect(parseChatCommand("!channel-move General")).toEqual({

@@ -166,8 +166,8 @@ export const COMMANDS: CommandTable = {
     aliases: [],
     group: "music",
     adminOnly: false,
-    usage: "seek <segundos>",
-    summary: "Saltar a una posición de la canción",
+    usage: "seek <segundos|m:ss|+n|-n>",
+    summary: "Saltar a una posición, o adelantar y atrasar",
     parse: parseSeek,
   },
   pause: {

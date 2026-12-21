@@ -83,9 +83,20 @@ export function parseLoop(argument: string): CommandOf<"loop"> {
 }
 
 export function parseSeek(argument: string): CommandOf<"seek"> {
-  if (!/^\d+$/.test(argument))
+  // "90", "1:30" and "1:02:03"; a sign makes it relative to the position.
+  const match = /^([+-]?)((?:\d+:)?(?:[0-5]?\d:[0-5]\d)|\d+)$/.exec(argument);
+  const time = match?.[2];
+  if (time === undefined)
     throw new UserError(messages.parseChatCommandUsaSeekSegundos);
-  return { name: "seek", seconds: Number(argument) };
+  const seconds = time
+    .split(":")
+    .reduce((total, part) => total * 60 + Number(part), 0);
+  if (!match?.[1]) return { name: "seek", seconds };
+  return {
+    name: "seek",
+    relative: true,
+    seconds: match[1] === "-" ? -seconds : seconds,
+  };
 }
 
 export function parseUnfav(argument: string): CommandOf<"unfav"> {
