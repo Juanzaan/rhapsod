@@ -68,10 +68,14 @@ done
 ENV_FILE="${ENV_FILE:-$APP_DIR/.env}"
 BACKUP_DIR="${BACKUP_DIR:-$(dirname "$APP_DIR")/backups}"
 [[ -d "$APP_DIR/.git" ]] || fail "$APP_DIR is not a git checkout"
+APP_DIR="$(cd "$APP_DIR" && pwd)"
 [[ "$KEEP" =~ ^[0-9]+$ && "$KEEP" -ge 1 ]] || fail "--keep must be a positive number"
 [[ "$WAIT_MINUTES" =~ ^[0-9]+$ ]] || fail "--wait-minutes must be a number"
 
-as_app() {
+# From APP_DIR: git and npm fail in a directory the service user cannot read,
+# such as /root.
+as_app() (
+  cd "$APP_DIR"
   if [[ -z "$AS_USER" ]]; then
     # Without --, runuser reads the command's own options (npm --prefix) as its own.
     runuser -u "$APP_USER" -- "$@"
@@ -79,7 +83,7 @@ as_app() {
     # shellcheck disable=SC2086 # AS_USER is a command prefix on purpose.
     $AS_USER "$APP_USER" "$@"
   fi
-}
+)
 
 # Reads KEY from the env file: last assignment wins, surrounding quotes go.
 env_value() {

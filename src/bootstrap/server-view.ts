@@ -2,7 +2,6 @@ import type { Ts3Connection } from "../adapters/ts3/ts3-connection.js";
 import {
   ChannelDirectory,
   ServerSnapshot,
-  pickChannels,
   type ServerView,
   type ServerViewMode,
 } from "../application/server-snapshot.js";
@@ -10,19 +9,13 @@ import type { MinimalLogger } from "../observability/logger.js";
 
 type ServerViewConnection = Pick<
   Ts3Connection,
-  "getChannelInfo" | "listClients"
+  "getChannelInfo" | "listClients" | "pushedChannels"
 >;
 
-/** Every tenth minute resync also runs the full channel discovery. */
-const FULL_DISCOVERY_EVERY = 10;
-
 /**
- * Keeps the panel's server view in sync with TeamSpeak. Voice clients cannot
- * run `channellist`, so the full tree (including empty channels) is
- * discovered by probing `channelinfo` per cid. A full scan costs ~4
- * commands/s against the shared flood budget, so it runs in the background
- * at startup, on reconnect and every tenth resync; the minute resync only
- * resolves the channels occupied clients sit in.
+ * Keeps the panel's server view in sync with TeamSpeak. The channels come
+ * from the list the server pushes; if none came, the view shows only the
+ * channels clients sit in, one `channelinfo` each.
  */
 export class ServerViewSync {
   readonly snapshot = new ServerSnapshot();
@@ -30,8 +23,6 @@ export class ServerViewSync {
   readonly #connection: ServerViewConnection;
   readonly #logger: MinimalLogger;
   #mode: ServerViewMode = "partial";
-  #discoveryInFlight = false;
-  #ticks = 0;
 
   constructor(connection: ServerViewConnection, logger: MinimalLogger) {
     this.#connection = connection;
@@ -68,13 +59,14 @@ export class ServerViewSync {
 
   /** Resolves a channel a client just entered or moved to. */
   async ensureChannel(cid: number): Promise<void> {
+    this.#readPushed();
     await this.#directory.resolve(cid);
     this.snapshot.setChannels(this.#directory.snapshot());
   }
 
-  async resync(options: { full?: boolean } = {}): Promise<void> {
+  async resync(): Promise<void> {
     try {
-      if (options.full) await this.#discover();
+      const pushed = this.#readPushed();
       const clients = await this.#connection.listClients();
       // Map explicitly: uids and groups must never reach the panel payload.
       const mapped = clients.map((client) => ({
@@ -86,41 +78,20 @@ export class ServerViewSync {
       const visible = await Promise.all(
         cids.map((cid) => this.#directory.resolve(cid)),
       );
-      const picked = pickChannels(this.#directory.snapshot(), visible);
-      this.#mode = picked.mode;
-      this.snapshot.fullResync(picked.channels, mapped);
+      this.#mode = pushed ? "full" : "partial";
+      this.snapshot.fullResync(
+        pushed ? this.#directory.snapshot() : visible,
+        mapped,
+      );
     } catch (error) {
       this.#logger.debug({ err: error }, "Server view resync failed");
     }
   }
 
-  /** The minute resync. */
-  tick(): Promise<void> {
-    this.#ticks++;
-    return this.resync({ full: this.#ticks % FULL_DISCOVERY_EVERY === 0 });
-  }
-
-  async #discover(): Promise<void> {
-    if (this.#discoveryInFlight) return;
-    this.#discoveryInFlight = true;
-    try {
-      // TS3 allocates cids increasingly, so max+margin catches new channels.
-      const ceiling = Math.min(
-        1024,
-        Math.max(192, this.#directory.maxCid() + 32),
-      );
-      const result = await this.#directory.discover({
-        ceiling,
-        concurrency: 4,
-      });
-      this.#logger.debug(
-        { ceiling: result.ceiling, found: result.found },
-        "TeamSpeak channel discovery finished",
-      );
-    } catch (error) {
-      this.#logger.debug({ err: error }, "TeamSpeak channel discovery failed");
-    } finally {
-      this.#discoveryInFlight = false;
-    }
+  #readPushed(): boolean {
+    const channels = this.#connection.pushedChannels();
+    if (channels.length === 0) return false;
+    this.#directory.replace(channels);
+    return true;
   }
 }

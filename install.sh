@@ -226,6 +226,10 @@ fi
 # where Node lives, and runuser needs neither the sudo package nor its PAM
 # account check.
 as_app() { runuser -u "$APP_USER" -- "$@"; }
+# git and npm fail in a directory the service user cannot read, and people
+# run this from /root. A local repository path is made absolute first.
+[[ ! -d "$REPOSITORY" ]] || REPOSITORY="$(cd "$REPOSITORY" && pwd)"
+cd /
 # A run that failed with that bug left the home owned by root.
 if [[ -d "/home/$APP_USER" && "$(stat -c %U "/home/$APP_USER")" == "root" ]]; then
   chown "$APP_USER:" "/home/$APP_USER"

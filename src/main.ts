@@ -511,9 +511,7 @@ async function main(): Promise<void> {
   };
   await seedTelemetry();
   await serverView.resync();
-  // The minute view stays cheap; the full scan refreshes in the background.
-  void serverView.resync({ full: true });
-  setInterval(() => void serverView.tick(), 60_000).unref();
+  setInterval(() => void serverView.resync(), 60_000).unref();
   const logCurrentChannel = async (reason: string): Promise<void> => {
     const currentChannel = await connection.getCurrentChannel();
     logger.info(
@@ -634,7 +632,6 @@ async function main(): Promise<void> {
     },
     onReconnected: async () => {
       await serverView.resync();
-      void serverView.resync({ full: true });
       await logCurrentChannel("reconnect");
     },
     onResumed: async () => {

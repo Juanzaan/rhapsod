@@ -8,6 +8,8 @@ import {
 import type { Logger } from "pino";
 
 import type { AppConfig } from "../../config.js";
+import { ChannelFeed, type FeedChannel } from "./channel-feed.js";
+import { unescapeParam } from "./params.js";
 
 const MESSAGE_SEND_TIMEOUT_MS = 10_000;
 const MESSAGE_RATE_INTERVAL_MS = 1_100;
@@ -150,6 +152,8 @@ export interface Ts3Connection {
    */
   connect(options?: { skipDuplicateCheck?: boolean }): Promise<void>;
   disconnect(): Promise<void>;
+  /** The channels the server sent at login, kept current; empty if none came. */
+  pushedChannels(): readonly FeedChannel[];
   listChannels(): Promise<
     readonly { cid: number; name: string; parentCid?: number; order?: number }[]
   >;
@@ -340,23 +344,6 @@ export function parseLoginError(line: string): LoginError | undefined {
   return { id, message: message === "" ? "unknown error" : message };
 }
 
-function unescapeParam(value: string): string {
-  return value.replace(/\\(.)/g, (_match, code: string) => {
-    switch (code) {
-      case "s":
-        return " ";
-      case "p":
-        return "|";
-      case "n":
-        return "\n";
-      case "t":
-        return "\t";
-      default:
-        return code;
-    }
-  });
-}
-
 interface LoginPacketTap {
   handler?: { onPacket?: ((packet: LoginPacket) => void) | null };
 }
@@ -372,13 +359,14 @@ const COMMAND_PACKET = 2;
  * The library answers an error without a return code (every login error:
  * 521 "too many clones", a wrong server password, ...) by dropping it, so
  * the handshake waits forever. This reads the commands its packet handler
- * delivers, through fields the library marks internal: it must be called
+ * delivers and hands every line to `onLine`, through fields the library marks internal: it must be called
  * right after client.connect() starts, which builds a fresh handler, and
  * it does nothing if that shape ever changes.
  */
 export function watchLoginErrors(
   client: unknown,
   onError: (error: LoginError) => void,
+  onLine: (line: string) => void = () => undefined,
 ): void {
   const handler = (client as LoginPacketTap).handler;
   const deliver = handler?.onPacket;
@@ -388,6 +376,7 @@ export function watchLoginErrors(
       for (const line of Buffer.from(packet.data)
         .toString("utf8")
         .split(/[\n\0]/)) {
+        onLine(line.trim());
         const error = parseLoginError(line.trim());
         if (error !== undefined) onError(error);
       }
@@ -417,6 +406,7 @@ export function createTs3Connection(
         : { serverPassword: config.RHAPSOD_TS3_PASSWORD }),
     },
   );
+  const channelFeed = new ChannelFeed();
   const messageGate = createMessageGate({
     onDrop: (queued) => {
       logger.warn(
@@ -453,18 +443,23 @@ export function createTs3Connection(
   const handshake = async (budgetMs: number): Promise<void> => {
     bindHandshakeClosed();
     const started = client.connect();
-    watchLoginErrors(client, (error) => {
-      if (handshakeFailed === undefined) return;
-      logger.warn(
-        { errorId: error.id, errorMessage: error.message },
-        "TeamSpeak server refused the login",
-      );
-      handshakeFailed?.(
-        new Error(
-          `TeamSpeak server refused the login: ${error.message} (id=${error.id})`,
-        ),
-      );
-    });
+    channelFeed.reset();
+    watchLoginErrors(
+      client,
+      (error) => {
+        if (handshakeFailed === undefined) return;
+        logger.warn(
+          { errorId: error.id, errorMessage: error.message },
+          "TeamSpeak server refused the login",
+        );
+        handshakeFailed?.(
+          new Error(
+            `TeamSpeak server refused the login: ${error.message} (id=${error.id})`,
+          ),
+        );
+      },
+      (line) => channelFeed.apply(line),
+    );
     await started;
     try {
       await new Promise<void>((resolve, reject) => {
@@ -599,6 +594,8 @@ export function createTs3Connection(
           ? parentCid
           : undefined;
       };
+      const pushed = channelFeed.list();
+      if (pushed.length > 0) return [...pushed];
       try {
         const entries = await listChannels(client);
         return entries.map((e) => {
@@ -640,6 +637,7 @@ export function createTs3Connection(
         }
       }
     },
+    pushedChannels: () => channelFeed.list(),
     getCurrentChannel: async () => {
       const cid = Number(client.channelID());
       try {

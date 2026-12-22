@@ -14,8 +14,10 @@ function fakeConnection(
   clients: Awaited<ReturnType<Ts3Connection["listClients"]>> = [
     { clid: 7, name: "Ana", uid: "uid-ana", cid: 2, groups: ["6"] },
   ],
+  pushed: ReturnType<Ts3Connection["pushedChannels"]> = [],
 ) {
   return {
+    pushedChannels: vi.fn(() => pushed),
     getChannelInfo: vi.fn((cid: number) =>
       Promise.resolve(CHANNELS[cid] ?? {}),
     ),
@@ -37,9 +39,14 @@ describe("ServerViewSync", () => {
     expect(JSON.stringify(json)).not.toContain("uid-ana");
   });
 
-  it("lists empty channels once a full discovery ran", async () => {
-    const view = new ServerViewSync(fakeConnection(), noopLogger);
-    await view.resync({ full: true });
+  it("shows the whole list the server sent without asking per channel", async () => {
+    const connection = fakeConnection(undefined, [
+      { cid: 1, name: "Lobby", order: 0 },
+      { cid: 2, name: "Music", order: 1, parentCid: 1 },
+      { cid: 3, name: "Empty", order: 2 },
+    ]);
+    const view = new ServerViewSync(connection, noopLogger);
+    await view.resync();
 
     expect(view.mode).toBe("full");
     expect(view.toJSON().channels.map((channel) => channel.name)).toEqual([
@@ -47,20 +54,15 @@ describe("ServerViewSync", () => {
       "Music",
       "Empty",
     ]);
+    expect(connection.getChannelInfo).not.toHaveBeenCalled();
   });
 
-  it("runs the full discovery only on every tenth minute tick", async () => {
+  it("asks only for occupied channels when the server sent no list", async () => {
     const connection = fakeConnection();
     const view = new ServerViewSync(connection, noopLogger);
-    for (let tick = 1; tick <= 9; tick++) await view.tick();
-    // Only the occupied channel was probed so far.
-    expect(
-      new Set(connection.getChannelInfo.mock.calls.map(([cid]) => cid)),
-    ).toEqual(new Set([2]));
-
-    await view.tick();
-    expect(connection.getChannelInfo.mock.calls.length).toBeGreaterThan(100);
-    expect(view.mode).toBe("full");
+    for (let i = 0; i < 12; i++) await view.resync();
+    expect(connection.getChannelInfo).toHaveBeenCalledTimes(1);
+    expect(view.mode).toBe("partial");
   });
 
   it("adds a channel a client moved into", async () => {

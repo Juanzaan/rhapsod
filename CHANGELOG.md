@@ -39,6 +39,11 @@ for [Semantic Versioning](https://semver.org/).
 
 - Videos that YouTube offers only with picture and sound together no longer
   fail with "Requested format is not available".
+- The bot answers in chat on servers where it has no special permissions. It
+  asked for every possible channel id at startup, and TeamSpeak refused its
+  replies as flooding. It now reads the channel list the server sends.
+- The installer and `rhapsod update` work from a directory the service user
+  cannot read, such as `/root`.
 - Autoplay reads YouTube's mixes again. YouTube refused the address the bot
   used for them.
 - An audio link that YouTube refuses from the start is replaced at once; the

@@ -76,7 +76,10 @@ player_state() {
     || true
 }
 
-as_app() {
+# From APP_DIR: git and npm fail in a directory the service user cannot read,
+# such as /root.
+as_app() (
+  cd "$APP_DIR"
   if [[ -z "$AS_USER" ]]; then
     # Without --, runuser reads the command's own options (--json) as its own.
     runuser -u "$APP_USER" -- "$@"
@@ -84,7 +87,7 @@ as_app() {
     # shellcheck disable=SC2086 # AS_USER is a command prefix on purpose.
     $AS_USER "$APP_USER" "$@"
   fi
-}
+)
 
 # Fails closed: a panel that does not answer (disabled, down, or a password
 # changed in .env but not yet loaded) could be in the middle of a song.

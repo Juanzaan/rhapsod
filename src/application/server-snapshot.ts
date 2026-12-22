@@ -22,10 +22,8 @@ export type ChannelInfoFetcher = (
 ) => Promise<{ name?: string; parentCid?: number; order?: number } | undefined>;
 
 /**
- * Resolves channel metadata without `channellist` (voice clients cannot run
- * it: the server answers `command not found`). Channels are discovered by
- * probing `channelinfo` per cid, which works for any channel the bot may
- * see - including empty ones no client currently occupies. Results are
+ * Names and places channels: from the list the server pushed when there is
+ * one, otherwise with one `channelinfo` per channel asked for. Results are
  * cached; unknown channels degrade to `#cid`.
  */
 export class ChannelDirectory {
@@ -33,72 +31,10 @@ export class ChannelDirectory {
 
   constructor(private readonly fetchInfo: ChannelInfoFetcher) {}
 
-  /**
-   * Probes every cid from 1 to `ceiling` with bounded concurrency and
-   * replaces the cached entries in that range with what the server reports.
-   * Cached entries above the ceiling are kept. When the scan finds nothing
-   * (e.g. a dropped connection mid-scan) the cache is left untouched so a
-   * transient failure cannot wipe the whole tree.
-   */
-  async discover(
-    options: { ceiling?: number; concurrency?: number } = {},
-  ): Promise<{ found: number; ceiling: number }> {
-    const ceiling = Math.max(1, Math.floor(options.ceiling ?? 192));
-    const concurrency = Math.max(
-      1,
-      Math.min(16, Math.floor(options.concurrency ?? 4)),
-    );
-    const missing = new Set<number>();
-    let found = 0;
-    let next = 1;
-    const workers = Array.from(
-      { length: Math.min(concurrency, ceiling) },
-      async () => {
-        while (next <= ceiling) {
-          const cid = next++;
-          let info: Awaited<ReturnType<ChannelInfoFetcher>>;
-          try {
-            info = await this.fetchInfo(cid);
-          } catch {
-            missing.add(cid);
-            continue;
-          }
-          // A channel without a name does not exist: the fetcher reports
-          // unknown cids as undefined or an empty row, and neither may
-          // become a `#cid` phantom entry in the tree.
-          if (
-            info === undefined ||
-            info.name === undefined ||
-            info.name.length === 0
-          ) {
-            missing.add(cid);
-            continue;
-          }
-          const name = info.name;
-          this.#cache.set(cid, {
-            cid,
-            name,
-            ...(info.parentCid !== undefined
-              ? { parentCid: info.parentCid }
-              : {}),
-            ...(info.order !== undefined ? { order: info.order } : {}),
-          });
-          found++;
-        }
-      },
-    );
-    await Promise.all(workers);
-    if (found === 0) return { ceiling, found: 0 };
-    for (const cid of missing) this.#cache.delete(cid);
-    return { ceiling, found };
-  }
-
-  maxCid(): number {
-    let max = 0;
-    for (const cid of this.#cache.keys()) {
-      if (cid > max) max = cid;
-    }
-    return max;
+  /** Takes the whole tree as the server lists it. */
+  replace(channels: readonly SnapshotChannel[]): void {
+    this.#cache.clear();
+    for (const channel of channels) this.prime(channel);
   }
 
   async resolve(cid: number): Promise<SnapshotChannel> {
@@ -144,18 +80,6 @@ export class ChannelDirectory {
 }
 
 export type ServerViewMode = "full" | "partial";
-
-/**
- * Picks the channel source: the discovered directory when it holds entries,
- * otherwise the channels resolved from visible clients (occupied only).
- */
-export function pickChannels(
-  full: readonly SnapshotChannel[],
-  visible: readonly SnapshotChannel[],
-): { channels: readonly SnapshotChannel[]; mode: ServerViewMode } {
-  if (full.length > 0) return { channels: full, mode: "full" };
-  return { channels: visible, mode: "partial" };
-}
 
 /**
  * In-memory mirror of the TeamSpeak server structure for the panel's live
