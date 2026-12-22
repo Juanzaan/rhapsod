@@ -40,9 +40,9 @@ Las demás páginas utilizan los mismos colores, agua y tipografía, y muestran 
 
 La página del servidor muestra cantidades de canales y usuarios visibles, búsqueda, expansión y contracción y movimiento de canal accesible por teclado. La búsqueda conserva canales superiores como contexto. Los canales cuyo padre no está disponible aparecen en la raíz.
 
-Los clientes de voz no pueden ejecutar `channellist` (el servidor responde `command not found`), por lo que Rhapsod descubre el árbol consultando `channelinfo` por identificador de canal. Esa consulta responde para cada canal visible, incluidos los vacíos; por eso el panel muestra las mismas salas que un cliente normal. Las contraseñas o rangos solo limitan entrar, no ver la lista. El análisis completo se ejecuta en segundo plano al iniciar, al reconectar y cada diez minutos; la sincronización de cada minuto solo actualiza canales con usuarios visibles, y las entradas o movimientos resuelven canales nuevos de inmediato.
+Los clientes de voz no pueden ejecutar `channellist` (el servidor responde `command not found`), por lo que Rhapsod lee la lista de canales que el servidor envía a cada cliente al entrar y sigue sus avisos cuando un canal se crea, cambia de nombre, se mueve o se borra. La lista trae todos los canales, incluidos los vacíos; por eso el panel muestra las mismas salas que un cliente normal. El panel aplica esos cambios en menos de un minuto; las entradas y los movimientos se ven de inmediato.
 
-Una vista limitada significa que el análisis aún no termina o que todas las consultas fallaron; el árbol muestra solo canales con usuarios visibles. El análisis no requiere permisos especiales. Actualizar la vista vuelve a leer el estado disponible. Los canales eliminados desaparecen en el siguiente análisis completo; los renombrados se actualizan allí también.
+Si el panel informa una vista limitada, el servidor no envió la lista de canales y el árbol muestra solo los canales con usuarios visibles. No hace falta ningún permiso especial en el servidor. El botón de actualización vuelve a leer la instantánea actual.
 
 ## Verificación de páginas
 

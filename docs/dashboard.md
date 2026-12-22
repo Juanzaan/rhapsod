@@ -40,9 +40,9 @@ The other panel pages use the same colors, water and typography, and show the cu
 
 The Server page displays channel and visible-user counts, channel/user search, expand/collapse controls and keyboard-accessible channel movement. Searching retains parent channels for context. Channels with a missing parent are shown at the root instead of disappearing.
 
-Voice clients cannot run `channellist` (the server answers `command not found`), so Rhapsod discovers the tree by probing `channelinfo` per channel id. That query answers for every visible channel, including empty ones, which is why the panel shows the same rooms a normal client sees - password or rank requirements only gate joining, not listing. A full scan runs in the background at startup, on reconnect and every ten minutes; the minute resync only refreshes channels with visible users, and joins or moves resolve new channels immediately.
+Voice clients cannot run `channellist` (the server answers `command not found`), so Rhapsod reads the channel list the server sends every client at login, and follows its notices when a channel is created, renamed, moved or deleted. The list has every channel, including empty ones, which is why the panel shows the same rooms a normal client sees. The panel applies those changes within a minute; joins and moves show at once.
 
-If the panel reports a limited view, the background scan has not completed yet or every probe failed; the tree then shows channels discovered from visible users only. No special server permission is needed for the scan. The refresh button re-reads the current snapshot. Deleted channels leave the tree on the next full scan; renamed channels update there as well.
+If the panel reports a limited view, the server sent no channel list and the tree shows only channels with visible users. No special server permission is needed. The refresh button re-reads the current snapshot.
 
 ## Verify the pages
 
