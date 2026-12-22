@@ -71,8 +71,10 @@ jobs:
       - name: Start a TeamSpeak 6 server
         if: matrix.server == 'ts6'
         run: |
+          # Not pinned: each beta stops starting when its built-in license
+          # expires, about three months after its release.
           docker run -d --name ts --network host \
-            -e TSSERVER_LICENSE_ACCEPTED=accept teamspeaksystems/teamspeak6-server:6.0.0-beta13.1
+            -e TSSERVER_LICENSE_ACCEPTED=accept teamspeaksystems/teamspeak6-server:latest
           for _ in $(seq 1 90); do
             if (: </dev/tcp/127.0.0.1/30033) 2>/dev/null; then exit 0; fi
             sleep 2
