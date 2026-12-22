@@ -69,7 +69,8 @@ export class SongPreloader {
       const { durationSeconds, title } = await resolver.getTrackFromUrl(source);
       if (durationSeconds === undefined) return;
       const url = await resolver.getAudioUrlFromUrl(source);
-      await cache.save({ durationSeconds, source, title }, url);
+      if (!(await cache.save({ durationSeconds, source, title }, url)))
+        throw new Error("The song could not be stored");
       this.#failures = 0;
     } catch (error) {
       logger.debug({ err: error }, "Song preload failed");

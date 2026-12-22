@@ -3,9 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import { SongPreloader } from "../src/application/song-preloader.js";
 import { noopLogger } from "../src/observability/logger.js";
 
-function make(options: { idle?: boolean; fails?: boolean; used?: number }) {
+function make(options: {
+  idle?: boolean;
+  fails?: boolean;
+  unsaved?: boolean;
+  used?: number;
+}) {
   const stored = new Set<string>();
   const save = vi.fn((track: { source: string }) => {
+    if (options.unsaved === true) return Promise.resolve(false);
     stored.add(track.source);
     return Promise.resolve(true);
   });
@@ -65,12 +71,15 @@ describe("SongPreloader", () => {
     }
   });
 
-  it("backs off for hours after repeated failures", async () => {
-    const { advance, getAudioUrlFromUrl, preloader } = make({ fails: true });
-    for (let i = 0; i < 5; i++) await preloader.tick();
-    expect(getAudioUrlFromUrl).toHaveBeenCalledTimes(3);
-    advance(6 * 60 * 60_000);
-    await preloader.tick();
-    expect(getAudioUrlFromUrl).toHaveBeenCalledTimes(4);
-  });
+  it.each([{ fails: true }, { unsaved: true }])(
+    "backs off for hours after repeated failures: %o",
+    async (options) => {
+      const { advance, getAudioUrlFromUrl, preloader } = make(options);
+      for (let i = 0; i < 5; i++) await preloader.tick();
+      expect(getAudioUrlFromUrl).toHaveBeenCalledTimes(3);
+      advance(6 * 60 * 60_000);
+      await preloader.tick();
+      expect(getAudioUrlFromUrl).toHaveBeenCalledTimes(4);
+    },
+  );
 });

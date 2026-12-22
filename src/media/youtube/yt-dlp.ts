@@ -19,7 +19,7 @@ import {
   type InnertubePlayerAudio,
 } from "./innertube-player.js";
 import { firstUsable } from "../../lib/first-usable.js";
-import { waitUntilServed } from "./audio-url-ready.js";
+import { isRefused, waitUntilServed } from "./audio-url-ready.js";
 import { findInnertubeCandidates } from "./innertube-search.js";
 
 const MAX_BUFFER_BYTES = 8 * 1024 * 1024;
@@ -439,8 +439,11 @@ export class YoutubeResolver {
         },
         "Track metadata resolved",
       );
+      const refused = await isRefused(fast.audioUrl, {
+        fetchImpl: this.#audioFetch,
+      });
       return {
-        audioUrl: fast.audioUrl,
+        ...(refused ? {} : { audioUrl: fast.audioUrl }),
         durationSeconds: fast.durationSeconds,
         id: resource.id,
         title: fast.title,
@@ -697,7 +700,11 @@ export class YoutubeResolver {
       [
         async () => {
           const fast = await this.#tryInnertubeFastPath(url, running);
-          return fast === undefined
+          return fast === undefined ||
+            (await isRefused(fast.audioUrl, {
+              fetchImpl: this.#audioFetch,
+              signal: running,
+            }))
             ? undefined
             : { url: fast.audioUrl, winner: `innertube-${fast.client}` };
         },

@@ -33,6 +33,20 @@ export async function waitUntilServed(
   return Date.now() - startedAt;
 }
 
+/**
+ * True when YouTube already refuses a URL it has just handed out. The fast
+ * path gets such URLs now and then; ffmpeg spent about three seconds retrying
+ * each one. An unclear answer counts as usable: ffmpeg finds out.
+ */
+export async function isRefused(
+  url: string,
+  options: AudioUrlReadyOptions = {},
+): Promise<boolean> {
+  return (
+    (await status(url, options.fetchImpl ?? fetch, options.signal)) === 403
+  );
+}
+
 async function status(
   url: string,
   fetchImpl: typeof fetch,

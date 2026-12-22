@@ -2,7 +2,15 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { describe, expect, it, vi, type Mock } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  type Mock,
+  vi,
+} from "vitest";
 
 import {
   fetchInnertubePlayerAudioUrl,
@@ -82,6 +90,13 @@ describe("usableCookiesPath", () => {
     }
   });
 });
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", () =>
+    Promise.resolve(new Response(null, { status: 206 })),
+  );
+});
+afterEach(() => void vi.unstubAllGlobals());
 
 describe("YoutubeResolver", () => {
   it("passes a private cookies file to yt-dlp when configured", () => {
@@ -728,6 +743,28 @@ describe("YoutubeResolver", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("leaves a refused fast-path URL for the daemon at once", async () => {
+    (fetchInnertubePlayerAudioUrl as Mock).mockResolvedValueOnce({
+      audioUrl: "https://media.example/refused",
+      client: "visionos",
+    });
+    const audioFetch = vi.fn(() =>
+      Promise.resolve(new Response(null, { status: 403 })),
+    );
+    const resolver = new YoutubeResolver(new FakeExecutor(""), undefined, {
+      audioFetch: audioFetch as unknown as typeof fetch,
+      daemonFetch: (() =>
+        Promise.resolve(
+          Response.json({ url: "https://daemon.example/audio" }),
+        )) as unknown as typeof fetch,
+      daemonUrl: "http://127.0.0.1:8765",
+    });
+    await expect(
+      resolver.getAudioUrlFromUrl("https://www.youtube.com/watch?v=abc"),
+    ).resolves.toBe("https://daemon.example/audio");
+    expect(audioFetch).toHaveBeenCalledTimes(1);
   });
 
   it("accepts a format with picture when there is no audio-only one", async () => {

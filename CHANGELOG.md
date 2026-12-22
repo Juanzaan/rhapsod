@@ -35,6 +35,8 @@ for [Semantic Versioning](https://semver.org/).
 
 - Videos that YouTube offers only with picture and sound together no longer
   fail with "Requested format is not available".
+- An audio link that YouTube refuses from the start is replaced at once; the
+  bot spent about three seconds retrying it.
 - An unrelated result from the music search no longer replaces a good list.
 
 ## [4.1.0] - 2026-10-03
