@@ -186,7 +186,7 @@ docker compose up -d
 
 Una canción guardada arranca desde el disco: sin búsqueda, sin lectura del enlace y sin esperar a YouTube, y suena aunque YouTube rechace al servidor. La copia se hace la primera vez que suena, a partir de los cinco segundos. No se guardan radios, pistas de más de 15 minutos ni enlaces a archivos de audio sueltos. Al llegar al límite se borran las canciones que llevan más tiempo sin sonar. Las copias se detienen si quedan menos de 1 GB libres en el disco.
 
-Mientras no suena nada, el bot también guarda las canciones más reproducidas en el servidor, una cada tres minutos, hasta ocupar la mitad del límite. Después de tres fallas seguidas espera seis horas.
+Mientras no suena nada, el bot también guarda canciones que probablemente se pidan, una cada tres minutos, hasta ocupar la mitad del límite: las más reproducidas en el servidor, las guardadas en favoritos y listas, y después lo que YouTube sugiere a partir de las más reproducidas. Esas arrancan desde el disco incluso la primera vez que alguien las pide. Después de tres fallas seguidas espera seis horas.
 
 El directorio se puede borrar con el bot detenido y no hace falta incluirlo en los respaldos.
 

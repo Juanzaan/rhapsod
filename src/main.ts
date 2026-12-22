@@ -285,6 +285,10 @@ async function main(): Promise<void> {
     songCache === undefined
       ? ytDlpResolver
       : withSongCache(ytDlpResolver, songCache);
+  const playlistStore = new PlaylistStore(
+    join(dataDir, "playlists.json"),
+    logger,
+  );
   const playback = new YoutubePlaybackService({
     ...ffmpegFactories({
       ...(ffmpegPath === undefined ? {} : { binary: ffmpegPath }),
@@ -324,7 +328,7 @@ async function main(): Promise<void> {
     audioUrlCache,
     redirectResolver: new RedirectResolver(),
     tuneInStreamUrl: (url) => resolveTuneInUrl(url),
-    playlistStore: new PlaylistStore(join(dataDir, "playlists.json"), logger),
+    playlistStore,
     autoplayProfile: listeningHistory,
     maxQueueTracks: config.RHAPSOD_MAX_QUEUE_TRACKS,
     maxTracksPerUser: config.RHAPSOD_MAX_TRACKS_PER_USER,
@@ -351,6 +355,10 @@ async function main(): Promise<void> {
       logger,
       maxBytes: songCacheBytes,
       resolver: ytDlpResolver,
+      saved: () => [
+        ...stores.preferences.favoriteSources(),
+        ...playlistStore.sources(),
+      ],
     }).start();
   }
   const flushState = (): Promise<void> =>

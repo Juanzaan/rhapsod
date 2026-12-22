@@ -124,6 +124,14 @@ export class UserPreferences {
     return [...(this.#users.get(uid)?.favorites ?? [])];
   }
 
+  /** The link of every favorite, for the song preloader. */
+  favoriteSources(): readonly string[] {
+    this.#ensureLoaded();
+    return [...this.#users.values()].flatMap((user) =>
+      user.favorites.map((track) => track.source),
+    );
+  }
+
   getPreferredSource(uid: string): PreferredSource {
     this.#ensureLoaded();
     return this.#users.get(uid)?.preferredSource ?? "auto";

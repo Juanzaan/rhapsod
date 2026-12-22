@@ -14,7 +14,11 @@ for [Semantic Versioning](https://semver.org/).
   moves them to the front.
 - `RHAPSOD_SONG_CACHE_MB` keeps copies of the songs the bot plays, up to the
   given size, and repeats start from disk without asking YouTube. While idle,
-  the bot also stores the songs the server plays most. Off by default.
+  the bot also stores the songs the server plays most, the ones saved in
+  favorites and playlists, and what YouTube suggests after them. Off by
+  default.
+- The panel starts looking a song up while it is being typed, so most of
+  YouTube's wait is over by the time it is added.
 - `!seek` takes minutes (`1:30`) and moves relative to the current position
   (`+30`, `-10`).
 
@@ -35,6 +39,8 @@ for [Semantic Versioning](https://semver.org/).
 
 - Videos that YouTube offers only with picture and sound together no longer
   fail with "Requested format is not available".
+- Autoplay reads YouTube's mixes again. YouTube refused the address the bot
+  used for them.
 - An audio link that YouTube refuses from the start is replaced at once; the
   bot spent about three seconds retrying it.
 - An unrelated result from the music search no longer replaces a good list.

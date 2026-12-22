@@ -566,6 +566,38 @@ export class YoutubePlaybackService {
     );
   }
 
+  /**
+   * Looks up what someone is typing in the panel and starts resolving it.
+   * YouTube's wait runs from the moment a link is requested, so it can pass
+   * while they finish typing. Nothing is queued.
+   */
+  async prepare(input: string): Promise<void> {
+    const media = parseMediaInput(input);
+    let metadata: YoutubeTrackMetadata;
+    if (media.kind === "file" && !input.trim().startsWith("file:")) {
+      const parsed = parseMusicQuery(media.value);
+      metadata = await this.#resolver.search(
+        media.value,
+        undefined,
+        parsed.artist,
+      );
+    } else if (media.kind === "youtube" && media.resource.type === "video") {
+      metadata = await this.#resolver.getTrack(media.resource);
+    } else return;
+    const track: Track = {
+      id: metadata.id,
+      requestedBy: "Panel",
+      source: metadata.webpageUrl,
+      title: metadata.title,
+      ...(metadata.durationSeconds === undefined
+        ? {}
+        : { durationSeconds: metadata.durationSeconds }),
+    };
+    if (metadata.audioUrl)
+      this.#preparedStore.setReady(track, metadata.audioUrl);
+    else this.#controller.prepare(track);
+  }
+
   async enqueueSearch(
     query: string,
     requestedBy: string,

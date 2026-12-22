@@ -34,7 +34,7 @@ const YOUTUBE_ID_RE =
 // recording each.
 const STABLE_SOURCE_RE =
   /^https:\/\/(?:(?:www|m)\.)?(?:soundcloud\.com|open\.spotify\.com\/track)\//;
-const MAX_SONG_SECONDS = 15 * 60;
+export const MAX_SONG_SECONDS = 15 * 60;
 const DOWNLOAD_TIMEOUT_MS = 180_000;
 // The first seconds of a play belong to the player: a second download of the
 // same audio would compete with it.

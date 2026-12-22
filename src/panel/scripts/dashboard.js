@@ -73,7 +73,27 @@ function run(c) {
     });
 }
 
+var prepareTimer = 0,
+  prepared = "";
+// The bot starts looking the song up on a typing pause, so it is closer to
+// ready when it is added.
+function prepareSong() {
+  clearTimeout(prepareTimer);
+  prepareTimer = setTimeout(function () {
+    var el = /** @type {HTMLInputElement} */ (document.getElementById("pi"));
+    var q = el.value.trim();
+    if (q.length < 4 || q === prepared) return;
+    prepared = q;
+    fetch("/api/prepare", {
+      method: "POST",
+      headers: Object.assign({}, H, { "content-type": "application/json" }),
+      body: JSON.stringify({ input: q }),
+    }).catch(function () {});
+  }, 600);
+}
+
 function play() {
+  clearTimeout(prepareTimer);
   var el = /** @type {HTMLInputElement} */ (document.getElementById("pi"));
   var q = el.value.trim();
   if (!q) return;

@@ -217,7 +217,7 @@ export function renderDashboard(status: PanelStatus): string {
     </div></div>
     <button class="more" id="qlMore" type="button" hidden></button>
     <div class="add">
-      <input class="in" id="pi" aria-label="Sumar una canción" placeholder="Sumar artista, canción o enlace" onkeydown="if(event.key==='Enter')play()">
+      <input class="in" id="pi" aria-label="Sumar una canción" placeholder="Sumar artista, canción o enlace" oninput="prepareSong()" onkeydown="if(event.key==='Enter')play()">
       <label class="nx"><input type="checkbox" id="nxChk"> Que sea la próxima</label>
       <button class="go" id="addTrack" type="button" onclick="play()">Agregar a la cola</button>
       <div class="queue-footer" id="qf"${queueLen === 0 ? " hidden" : ""}><button class="ch" type="button" onclick="cmd('shuffle')">Mezclar cola</button><button class="ch" type="button" onclick="cmd('clear')">Vaciar cola</button></div>

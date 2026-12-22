@@ -4877,3 +4877,43 @@ describe("song cache", () => {
     expect(onPlaybackError).not.toHaveBeenCalled();
   });
 });
+
+describe("prepare", () => {
+  const metadata = {
+    durationSeconds: 200,
+    id: "aaaaaaaaaaa",
+    title: "Song",
+    webpageUrl: "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  };
+
+  it("resolves a typed song once and queues nothing", async () => {
+    const { createPlayback, resolver, service } = setup({});
+    resolver.search.mockResolvedValue(metadata);
+    await service.prepare("some song");
+    expect(service.queue()).toHaveLength(0);
+    expect(createPlayback as Mock).not.toHaveBeenCalled();
+
+    await service.enqueue("some song", "user-1");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(createPlayback as Mock).toHaveBeenCalledTimes(1);
+    expect(resolver.getAudioUrlFromUrl).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries again on the request when preparing failed", async () => {
+    const { createPlayback, resolver, service } = setup({});
+    resolver.getTrack.mockResolvedValue(metadata);
+    resolver.getAudioUrlFromUrl.mockRejectedValueOnce(new Error("refused"));
+    await service.prepare(metadata.webpageUrl);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    await service.enqueue(metadata.webpageUrl, "user-1");
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(createPlayback as Mock).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores links it cannot prepare", async () => {
+    const { resolver, service } = setup({});
+    await service.prepare("https://open.spotify.com/track/abc");
+    expect(resolver.search).not.toHaveBeenCalled();
+    expect(resolver.getTrack).not.toHaveBeenCalled();
+  });
+});

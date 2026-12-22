@@ -24,6 +24,8 @@ The panel's chat view keeps the last 50 channel messages in memory only; a resta
 
 ## Outside services
 
+While someone types a song in the panel, the text goes to YouTube's search after each pause of 0.6 seconds, before the song is added. It carries no user data.
+
 With `RHAPSOD_SKIP_NON_MUSIC=true`, each YouTube track is looked up on `sponsor.ajay.app` (SponsorBlock). The request carries the first 4 characters of the SHA-256 of the video id, which match many unrelated videos, and no TeamSpeak user data. With the default `false` no request is made.
 
 ## Delete a user's data

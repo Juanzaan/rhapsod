@@ -218,6 +218,7 @@ export function startConnectedPanel(
         join(options.dataDir, "youtube-cookies.txt"),
     ),
     executeCommand: panelCommandRunner(options.commandContext),
+    prepare: (input: string) => options.commandContext.playback.prepare(input),
     restart: (): void => {
       logger.info("Panel requested restart");
       options.restart();

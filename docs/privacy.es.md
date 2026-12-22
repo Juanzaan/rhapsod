@@ -24,6 +24,8 @@ La vista de chat del panel conserva los últimos 50 mensajes del canal solo en m
 
 ## Servicios externos
 
+Mientras alguien escribe una canción en el panel, el texto va a la búsqueda de YouTube después de cada pausa de 0,6 segundos, antes de agregarla. No lleva datos de usuarios.
+
 Con `RHAPSOD_SKIP_NON_MUSIC=true`, cada pista de YouTube se consulta en `sponsor.ajay.app` (SponsorBlock). El pedido lleva los primeros 4 caracteres del SHA-256 del id del video, que coinciden con muchos videos ajenos, y ningún dato de usuarios de TeamSpeak. Con el valor por defecto `false` no se hace ningún pedido.
 
 ## Borrar los datos de un usuario

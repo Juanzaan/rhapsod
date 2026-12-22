@@ -158,6 +158,8 @@ export interface PanelOptions {
   }>;
   readonly saveCookies?: (content: string) => Promise<{ path: string }>;
   readonly executeCommand: (command: string) => Promise<string>;
+  /** Starts resolving a song that is being typed, before it is requested. */
+  readonly prepare?: (input: string) => Promise<void>;
   readonly restart: () => void;
   readonly testConnection?: (
     host: string,
@@ -727,6 +729,24 @@ export function createPanelServer(options: PanelOptions): {
         summary: spec.summary,
       })),
     });
+  });
+
+  app.post("/api/prepare", async (c) => {
+    const body: unknown = await c.req.json().catch(() => undefined);
+    const input =
+      typeof body === "object" && body !== null
+        ? (body as Record<string, unknown>).input
+        : undefined;
+    if (
+      typeof input !== "string" ||
+      input.trim().length === 0 ||
+      input.length > 500
+    ) {
+      return c.json({ ok: false, error: "Texto inválido" }, 400);
+    }
+    // Best effort: the request itself reports whatever goes wrong.
+    void options.prepare?.(input.trim()).catch(() => undefined);
+    return c.json({ ok: true });
   });
 
   app.post("/api/command", async (c) => {

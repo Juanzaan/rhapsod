@@ -1401,6 +1401,23 @@ export class PlaybackController {
     });
   }
 
+  /** Resolves a track nobody asked for yet, so a request finds it ready. */
+  prepare(track: Track): void {
+    if (this.#songCache?.has(track.source) === true) return;
+    const existing = this.#preparedStore.peek(track.source);
+    if (existing !== undefined) {
+      if (lastsThroughPlay(existing.expiresAt, track)) return;
+      this.#preparedStore.invalidate(track.source);
+    }
+    void this.#preparedStore
+      .resolve(track, "prefetch", (t, signal) =>
+        this.#resolvePlayableAudio(t, signal),
+      )
+      .catch(() => {
+        // The store forgets the failure; the real request tries again.
+      });
+  }
+
   prefetchNext(): void {
     const queueSnapshot = this.#queue.snapshot();
     const isPlaylist = queueSnapshot.length > 10;

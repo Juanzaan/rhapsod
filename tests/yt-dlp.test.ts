@@ -767,6 +767,40 @@ describe("YoutubeResolver", () => {
     expect(audioFetch).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    [
+      "RDXFkzRNyygfk",
+      "https://www.youtube.com/watch?v=XFkzRNyygfk&list=RDXFkzRNyygfk",
+    ],
+    ["PL123", "https://www.youtube.com/playlist?list=PL123"],
+  ])("opens playlist %s at the address YouTube lists it", async (id, url) => {
+    const run = vi.fn((args: readonly string[]) =>
+      Promise.resolve(args.length > 0 ? '{"entries":[]}' : ""),
+    );
+    await new YoutubeResolver({ run }).expandPlaylist(
+      { id, type: "playlist" },
+      5,
+    );
+    expect(run.mock.calls[0]?.[0].at(-1)).toBe(url);
+  });
+
+  it("asks the daemon at once while the fast path keeps failing", async () => {
+    (fetchInnertubePlayerAudioUrl as Mock)
+      .mockResolvedValueOnce(undefined)
+      .mockReturnValueOnce(new Promise(() => {}));
+    const resolver = new YoutubeResolver(new FakeExecutor(""), undefined, {
+      daemonFetch: (() =>
+        Promise.resolve(
+          Response.json({ url: "https://daemon.example/audio" }),
+        )) as unknown as typeof fetch,
+      daemonUrl: "http://127.0.0.1:8765",
+    });
+    await resolver.getAudioUrlFromUrl("https://www.youtube.com/watch?v=abc");
+    const startedAt = Date.now();
+    await resolver.getAudioUrlFromUrl("https://www.youtube.com/watch?v=abd");
+    expect(Date.now() - startedAt).toBeLessThan(600);
+  });
+
   it("accepts a format with picture when there is no audio-only one", async () => {
     const executor = new FakeExecutor("https://media.example/audio");
     await new YoutubeResolver(executor).getAudioUrlFromUrl(

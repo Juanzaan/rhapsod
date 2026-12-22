@@ -190,6 +190,14 @@ export class PlaylistStore {
       }));
   }
 
+  /** The link of every saved track, for the song preloader. */
+  sources(): readonly string[] {
+    this.#ensureLoaded();
+    return [...this.#playlists.values()].flatMap((lists) =>
+      lists.flatMap((list) => list.tracks.map((track) => track.source)),
+    );
+  }
+
   show(ownerUid: string, rawName: string): SavedPlaylist | undefined {
     return this.load(ownerUid, rawName);
   }

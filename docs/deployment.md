@@ -186,7 +186,7 @@ docker compose up -d
 
 A stored song starts from disk: no search, no link lookup and no wait for YouTube, and it plays even while YouTube refuses the server. A song is copied while it plays for the first time, starting about five seconds in. Radio, tracks over 15 minutes and loose audio links are not stored. When the limit is reached, the songs that went longest without playing are removed. Copies stop while the disk has less than 1 GB free.
 
-While nothing plays, the bot also stores the songs this server plays most, one every three minutes, until they fill half of the limit. After three failures in a row it waits six hours.
+While nothing plays, the bot also stores songs people are likely to ask for, one every three minutes, until they fill half of the limit: the ones this server plays most, the ones saved in favorites and playlists, and then what YouTube suggests after the most played. Those start from disk even the first time someone requests them. After three failures in a row it waits six hours.
 
 The directory can be deleted while the bot is stopped, and it does not need to be in backups.
 

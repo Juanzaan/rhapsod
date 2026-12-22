@@ -14,11 +14,14 @@ describe("waitUntilServed", () => {
 
   it("returns as soon as the URL stops answering 403", async () => {
     const servedAt = Date.now() + 2_000;
+    const fetchImpl = answering(() => (Date.now() < servedAt ? 403 : 206));
     const pending = waitUntilServed(URL_UNDER_TEST, Date.now() + 5_000, {
-      fetchImpl: answering(() => (Date.now() < servedAt ? 403 : 206)),
+      fetchImpl,
     });
     await vi.advanceTimersByTimeAsync(5_000);
     expect(await pending).toBe(2_000);
+    // Once at the start, then only near the moment it can succeed.
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
   });
 
   it("gives up shortly after the announced time", async () => {
@@ -46,8 +49,7 @@ describe("waitUntilServed", () => {
     });
     await vi.advanceTimersByTimeAsync(300);
     abort.abort();
-    await vi.advanceTimersByTimeAsync(250);
     await pending;
-    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

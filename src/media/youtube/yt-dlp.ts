@@ -37,6 +37,8 @@ const ABORT_GRACE_MS = 3_000;
 const AUDIO_FORMAT_SELECTOR =
   "251/bestaudio[acodec!=none]/bestaudio/18/best[height<=480]/best";
 const FAST_PATH_HEDGE_MS = 1_200;
+// YouTube refuses the fast path for a whole server for a while, not per song.
+const FAST_PATH_DOUBT_MS = 10 * 60_000;
 const LOCAL_CLIENT_HEDGE_MS = 5_000;
 
 interface DaemonAnswer {
@@ -426,6 +428,8 @@ export class YoutubeResolver {
     return this.#daemonHealth?.snapshot();
   }
 
+  #fastPathFailedAt: number | undefined;
+
   async getTrack(resource: YoutubeResource): Promise<YoutubeTrackMetadata> {
     if (resource.type !== "video")
       throw new Error("A playlist cannot be resolved as one track");
@@ -700,11 +704,15 @@ export class YoutubeResolver {
       [
         async () => {
           const fast = await this.#tryInnertubeFastPath(url, running);
-          return fast === undefined ||
-            (await isRefused(fast.audioUrl, {
+          const usable =
+            fast !== undefined &&
+            !(await isRefused(fast.audioUrl, {
               fetchImpl: this.#audioFetch,
               signal: running,
-            }))
+            }));
+          if (usable) this.#fastPathFailedAt = undefined;
+          else if (!running.aborted) this.#fastPathFailedAt = Date.now();
+          return !usable
             ? undefined
             : { url: fast.audioUrl, winner: `innertube-${fast.client}` };
         },
@@ -721,7 +729,10 @@ export class YoutubeResolver {
               };
         },
       ],
-      FAST_PATH_HEDGE_MS,
+      this.#fastPathFailedAt !== undefined &&
+        Date.now() - this.#fastPathFailedAt < FAST_PATH_DOUBT_MS
+        ? 0
+        : FAST_PATH_HEDGE_MS,
     );
     // web_embedded first (least bot-checked from datacenter IPs, no PO token
     // needed); web_safari covers videos that cannot be embedded.
@@ -1106,5 +1117,10 @@ function youtubeUrl(videoId: string): string {
 }
 
 function youtubePlaylistUrl(playlistId: string): string {
-  return `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
+  // YouTube calls a song's mix "unviewable" on its playlist page and lists it
+  // only next to the song.
+  const mixSeed = /^RD([\w-]{11})$/.exec(playlistId)?.[1];
+  return mixSeed === undefined
+    ? `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`
+    : `https://www.youtube.com/watch?v=${mixSeed}&list=${playlistId}`;
 }

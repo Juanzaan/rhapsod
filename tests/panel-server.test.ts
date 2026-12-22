@@ -569,6 +569,33 @@ describe("panel-server", () => {
     }
   });
 
+  it("prepares a typed song only for a signed-in user", async () => {
+    const prepare = vi.fn(() => Promise.reject(new Error("no match")));
+    const state = startTestPanel("", 23616, { prepare });
+    const post = async (input: unknown, authorization?: string) => {
+      const response = await fetch(`${state.baseUrl}/api/prepare`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          ...(authorization === undefined ? {} : { authorization }),
+        },
+        body: JSON.stringify({ input }),
+      });
+      await response.text();
+      return response.status;
+    };
+    try {
+      expect(await post("song")).toBe(401);
+      expect(await post("  ", state.auth)).toBe(400);
+      expect(prepare).not.toHaveBeenCalled();
+      expect(await post(" song ", state.auth)).toBe(200);
+      expect(prepare).toHaveBeenCalledWith("song");
+    } finally {
+      await state.close();
+      rmSync(state.dir, { recursive: true, force: true });
+    }
+  });
+
   it("serves server view, events and move", async () => {
     const port = 23567;
     const dir = mkdtempSync(join(tmpdir(), "panel-"));
