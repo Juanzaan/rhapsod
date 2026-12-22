@@ -89,7 +89,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none}
 #srvTree,#chat,#el,.dw{--sf-top:0px;--sf-bot:0px;-webkit-mask-image:linear-gradient(transparent,#000 var(--sf-top),#000 calc(100% - var(--sf-bot)),transparent);mask-image:linear-gradient(transparent,#000 var(--sf-top),#000 calc(100% - var(--sf-bot)),transparent)}
 html[data-offline=true] #stage,html[data-offline=true] .server-card{filter:grayscale(.85)}
 html[data-motion=paused] *{animation-play-state:paused!important;transition:none!important}
-@media(max-width:640px){.top{gap:0 18px;margin-bottom:14px}.nl{order:3;width:100%;justify-content:space-between}.hero-in{padding-top:16px}.nr{gap:4px 12px}}
+@media(max-width:640px){.top{gap:0 18px;margin-bottom:14px}.nl{order:3;width:100%;justify-content:space-between}.hero-in{padding-top:16px}.nr{gap:4px 12px;flex-wrap:nowrap;max-width:100%}.nr>*{flex:none}#chNow{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:360px){.nl{justify-content:flex-start;gap:0 12px;font-size:14px}}
 `;
 

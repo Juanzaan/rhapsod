@@ -309,7 +309,7 @@ export function renderServerPage(): string {
       <label class="field-label" for="channelSearch">Buscar un canal o usuario</label><div class="toolbar"><input class="sr" id="channelSearch" placeholder="Nombre del canal o usuario" oninput="filterChannels()"><button class="btn secondary" type="button" onclick="expandChannels(true)">Expandir</button><button class="btn secondary" type="button" onclick="expandChannels(false)">Contraer</button></div>
       <p class="tree-hint" id="treeHint">Hacé clic en un canal para mover el bot ahí.</p>
       <div id="tree"><div class="em">Conectando…</div></div>
-    </section><aside class="server-side"><h2>Qué se ve</h2><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><p>Si falta alguien, puede que el bot no tenga permiso para ver ese canal.</p><p>El bot revisa los canales al iniciar y cada diez minutos. Si la lista parece incompleta, usá Actualizar vista.</p><button class="btn secondary" type="button" onclick="poll()">Actualizar vista</button></aside></div></main>
+    </section><aside class="server-side"><h2>Qué se ve</h2><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><p>Si falta alguien, puede que el bot no tenga permiso para ver ese canal.</p><p>Los canales nuevos o renombrados aparecen en menos de un minuto.</p><button class="btn secondary" type="button" onclick="poll()">Actualizar vista</button></aside></div></main>
   ${FOOTER_HTML}`,
   });
 }
