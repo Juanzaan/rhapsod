@@ -180,6 +180,16 @@ docker compose run --rm --no-deps -v "$PWD:/old:ro" --entrypoint sh rhapsod \
 docker compose up -d
 ```
 
+## Caché de canciones
+
+`RHAPSOD_SONG_CACHE_MB` define cuánto disco puede usar el bot para copias de las canciones que reproduce, en `<RHAPSOD_DATA_DIR>/songs/`. El valor predeterminado `0` la apaga; con `2048` entran varios cientos de canciones. Los términos de YouTube restringen guardar copias de su audio, así que la decisión es de quien administra el bot.
+
+Una canción guardada arranca desde el disco: sin búsqueda, sin lectura del enlace y sin esperar a YouTube, y suena aunque YouTube rechace al servidor. La copia se hace la primera vez que suena, a partir de los cinco segundos. No se guardan radios, pistas de más de 15 minutos ni enlaces a archivos de audio sueltos. Al llegar al límite se borran las canciones que llevan más tiempo sin sonar. Las copias se detienen si quedan menos de 1 GB libres en el disco.
+
+Mientras no suena nada, el bot también guarda las canciones más reproducidas en el servidor, una cada tres minutos, hasta ocupar la mitad del límite. Después de tres fallas seguidas espera seis horas.
+
+El directorio se puede borrar con el bot detenido y no hace falta incluirlo en los respaldos.
+
 ## Varias instancias
 
 `RHAPSOD_INSTANCE_ID=blue` mueve los archivos persistentes a `<RHAPSOD_DATA_DIR>/instances/blue/`. Cada proceso necesita identificador, identidad TeamSpeak y puerto de panel propios. No compartir un directorio de instancia entre procesos.

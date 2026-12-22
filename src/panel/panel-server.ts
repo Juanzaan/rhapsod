@@ -240,6 +240,8 @@ const ENV_DESCRIPTIONS: Record<string, string> = {
   RHAPSOD_MAX_TRACKS_PER_USER: "Máximo de pistas por usuario (1-200)",
   RHAPSOD_VOTE_SKIP:
     "Votación para saltar: más de la mitad del canal (true/false, por defecto false)",
+  RHAPSOD_SONG_CACHE_MB:
+    "Espacio en MB para guardar los temas que suenan y repetirlos al instante (0 = apagado)",
   RHAPSOD_SKIP_NON_MUSIC:
     "Saltar intros y outros sin música de los videoclips vía SponsorBlock (true/false, por defecto false)",
   RHAPSOD_MOVE_GROUP_IDS: "IDs de grupo que pueden usar !move",

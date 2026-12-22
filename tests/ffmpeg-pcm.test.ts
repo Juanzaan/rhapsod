@@ -927,3 +927,21 @@ describe("isFfmpegExit", () => {
     expect(isFfmpegExit("Audio source stalled for 5000ms")).toBe(false);
   });
 });
+
+describe("song cache copies", () => {
+  it("reads the file only, keeping position and loudness", () => {
+    const args = buildFfmpegPcmArguments("https://www.youtube.com/watch?v=x", {
+      egressProxyUrl: "http://127.0.0.1:9",
+      endSeconds: 180,
+      localFile: "/data/songs/a.mka",
+      loudnessTargetLufs: -14,
+      seekSeconds: 12,
+    });
+    expect(args[args.indexOf("-i") + 1]).toBe("file:/data/songs/a.mka");
+    expect(args[args.indexOf("-protocol_whitelist") + 1]).toBe("file");
+    expect(args[args.indexOf("-ss") + 1]).toBe("12");
+    expect(args[args.indexOf("-to") + 1]).toBe("180");
+    expect(args.join(" ")).toContain("loudnorm=I=-14");
+    expect(args.join(" ")).not.toMatch(/https|-reconnect|-http_proxy/);
+  });
+});

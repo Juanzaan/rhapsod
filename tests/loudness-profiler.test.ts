@@ -261,3 +261,30 @@ describe("LoudnessProfiler", () => {
     );
   });
 });
+
+describe("measureFile", () => {
+  const run = (stderr: string) =>
+    new LoudnessProfiler({
+      execFile: () => Promise.resolve({ stderr, stdout: "" }),
+    }).measureFile("/data/songs/a.mka");
+
+  it("returns the decoded length and the profile", async () => {
+    await expect(
+      run(
+        'time=00:00:10.00 bitrate=N/A\rsize=N/A time=00:03:20.50 bitrate=N/A\n{ "input_i" : "-9.1", "input_tp" : "0.2", "input_lra" : "5.0", "input_thresh" : "-19.0" }',
+      ),
+    ).resolves.toEqual({
+      profile: {
+        measuredI: -9.1,
+        measuredLra: 5,
+        measuredThresh: -19,
+        measuredTp: 0.2,
+      },
+      seconds: 200.5,
+    });
+  });
+
+  it("returns undefined when nothing decoded", async () => {
+    await expect(run("Invalid data found")).resolves.toBeUndefined();
+  });
+});

@@ -8,6 +8,8 @@ import { CHANNELS, SAMPLE_RATE } from "./opus-encoder.js";
 import { sanitizeSensitive, sanitizeUrl } from "../observability/metrics.js";
 
 export interface FfmpegPcmOptions {
+  /** Plays this file, a copy from the song cache, instead of the URL. */
+  readonly localFile?: string;
   readonly binary?: string;
   readonly spawnProcess?: typeof spawn;
   readonly loudnessTargetLufs?: number;
@@ -133,6 +135,25 @@ export function buildFfmpegPcmArguments(
   options: FfmpegPcmOptions = {},
   useProxy = false,
 ): string[] {
+  if (options.localFile !== undefined) {
+    return [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      ...positionArguments(options),
+      // The copy has one audio stream, known from its header.
+      "-analyzeduration",
+      "0",
+      "-probesize",
+      "32768",
+      "-protocol_whitelist",
+      "file",
+      "-i",
+      `file:${options.localFile}`,
+      ...outputArguments(options),
+    ];
+  }
   if (!/^https:\/\//i.test(url)) {
     throw new Error("FFmpeg audio input must use HTTPS");
   }
@@ -164,6 +185,21 @@ export function buildFfmpegPcmArguments(
   if (options.userAgent !== undefined && options.userAgent.length > 0) {
     args.push("-user_agent", options.userAgent);
   }
+  args.push(...positionArguments(options));
+  // Low-latency flags: skip buffering and probe delays so the first audio
+  // frames reach the Opus encoder as soon as YouTube starts delivering them.
+  // 320k is fast enough to avoid codec-detection stalls while reliable for
+  // most YouTube stream formats (WebM/Opus, MP4/AAC).
+  args.push("-fflags", "+nobuffer", "-flags", "+low_delay");
+  args.push("-analyzeduration", "0", "-probesize", "327680");
+  args.push(...ffmpegEgressArguments(proxy));
+  if (options.live !== true) args.push(...ffmpegRangeArguments(url));
+  args.push("-i", url, ...outputArguments(options));
+  return args;
+}
+
+function positionArguments(options: FfmpegPcmOptions): string[] {
+  const args: string[] = [];
   if (options.seekSeconds !== undefined && options.seekSeconds > 0) {
     args.push("-ss", String(options.seekSeconds));
   }
@@ -176,17 +212,12 @@ export function buildFfmpegPcmArguments(
   ) {
     args.push("-to", String(options.endSeconds));
   }
-  // Low-latency flags: skip buffering and probe delays so the first audio
-  // frames reach the Opus encoder as soon as YouTube starts delivering them.
-  // 320k is fast enough to avoid codec-detection stalls while reliable for
-  // most YouTube stream formats (WebM/Opus, MP4/AAC).
-  args.push("-fflags", "+nobuffer", "-flags", "+low_delay");
-  args.push("-analyzeduration", "0", "-probesize", "327680");
-  args.push(...ffmpegEgressArguments(proxy));
-  if (options.live !== true) args.push(...ffmpegRangeArguments(url));
-  args.push(
-    "-i",
-    url,
+  return args;
+}
+
+function outputArguments(options: FfmpegPcmOptions): string[] {
+  const loudnessFilter = buildLoudnessFilter(options);
+  return [
     "-vn",
     "-f",
     "s16le",
@@ -196,13 +227,9 @@ export function buildFfmpegPcmArguments(
     String(CHANNELS),
     "-acodec",
     "pcm_s16le",
-  );
-  const loudnessFilter = buildLoudnessFilter(options);
-  if (loudnessFilter !== undefined) {
-    args.push("-af", loudnessFilter);
-  }
-  args.push("pipe:1");
-  return args;
+    ...(loudnessFilter === undefined ? [] : ["-af", loudnessFilter]),
+    "pipe:1",
+  ];
 }
 
 const PEAK_CEILING_DB = -1.5;

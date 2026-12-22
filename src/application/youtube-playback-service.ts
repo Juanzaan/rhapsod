@@ -1,3 +1,4 @@
+import type { PlaybackSongCache } from "./song-cache.js";
 import { parseMediaInput } from "../media/media-input.js";
 import type { RedirectResolver } from "../media/redirect-resolver.js";
 import type {
@@ -104,6 +105,7 @@ interface PlaybackServiceOptions {
   readonly prewarmNext?: boolean;
   readonly loudnessProfiler?: LoudnessProfiler;
   readonly nonMusicSegments?: NonMusicSegmentSource;
+  readonly songCache?: PlaybackSongCache;
   readonly onPlaybackError?: (
     track: Track,
     error: Error,
@@ -282,6 +284,9 @@ export class YoutubePlaybackService {
       ...(options.nonMusicSegments === undefined
         ? {}
         : { nonMusicSegments: options.nonMusicSegments }),
+      ...(options.songCache === undefined
+        ? {}
+        : { songCache: options.songCache }),
       ...(options.onPlaybackError === undefined
         ? {}
         : { onPlaybackError: options.onPlaybackError }),

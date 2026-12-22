@@ -14,6 +14,10 @@ export interface ClockTiming {
   readonly clockSlips: number;
 }
 
+// Shared by every scheduler on the real clock: each track has its own, and a
+// track that follows another must keep the spacing of the one before.
+const lastFrame = { at: Number.NEGATIVE_INFINITY };
+
 interface FrameSchedulerOptions {
   readonly now?: () => number;
   readonly schedule?: (callback: () => void, delayMs: number) => NodeJS.Timeout;
@@ -24,6 +28,7 @@ export class FrameScheduler {
   readonly #now: () => number;
   readonly #schedule: (callback: () => void, delayMs: number) => NodeJS.Timeout;
   readonly #cancel: (timer: NodeJS.Timeout) => void;
+  readonly #lastFrame: { at: number };
   #nextFrameAt = 0;
   #running = false;
   #timer: NodeJS.Timeout | undefined;
@@ -34,6 +39,8 @@ export class FrameScheduler {
   #clockSlips = 0;
 
   constructor(options: FrameSchedulerOptions = {}) {
+    this.#lastFrame =
+      options.now === undefined ? lastFrame : { at: Number.NEGATIVE_INFINITY };
     this.#now = options.now ?? (() => performance.now());
     this.#schedule = options.schedule ?? setTimeout;
     this.#cancel = options.cancel ?? clearTimeout;
@@ -52,7 +59,11 @@ export class FrameScheduler {
   start(onFrame: () => void): void {
     if (this.#running) return;
     this.#running = true;
-    this.#nextFrameAt = this.#now() + FRAME_DURATION_MS;
+    // At once after silence; one frame later when a track just ended.
+    this.#nextFrameAt = Math.max(
+      this.#now(),
+      this.#lastFrame.at + FRAME_DURATION_MS,
+    );
     this.#scheduleNext(onFrame);
   }
 
@@ -74,6 +85,7 @@ export class FrameScheduler {
         this.#clockSlips++;
         this.#nextFrameAt = now;
       }
+      this.#lastFrame.at = this.#nextFrameAt;
       onFrame();
       this.#nextFrameAt += FRAME_DURATION_MS;
       this.#scheduleNext(onFrame);

@@ -12,6 +12,9 @@ for [Semantic Versioning](https://semver.org/).
   the browser's password prompt. Basic auth still works for scripts.
 - Queue tracks show when they start, how long they last and a button that
   moves them to the front.
+- `RHAPSOD_SONG_CACHE_MB` keeps copies of the songs the bot plays, up to the
+  given size, and repeats start from disk without asking YouTube. While idle,
+  the bot also stores the songs the server plays most. Off by default.
 - `!seek` takes minutes (`1:30`) and moves relative to the current position
   (`+30`, `-10`).
 
@@ -20,6 +23,7 @@ for [Semantic Versioning](https://semver.org/).
 - Songs start sooner. The resolver no longer waits for one YouTube client to
   time out before trying the next, the daemon keeps the parsed player in
   memory, and YouTube links skip a request that looked for a loose audio file.
+- The first audio packet leaves at once instead of one 20 ms frame later.
 - The bot waits for the moment YouTube starts serving an audio URL. Before, it
   took the 403 of those first seconds for a dead link and started over.
 - Search weighs plays, verified channels and YouTube's own order, so short

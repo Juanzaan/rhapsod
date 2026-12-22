@@ -188,6 +188,7 @@ function makeHarness(
     RHAPSOD_TS3_NICKNAME: "Bot",
     RHAPSOD_VOTE_SKIP: overrides.voteSkip ?? false,
     RHAPSOD_SKIP_NON_MUSIC: false,
+    RHAPSOD_SONG_CACHE_MB: 0,
   };
   const ctx = {
     playback,

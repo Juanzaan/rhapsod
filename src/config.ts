@@ -157,6 +157,8 @@ const configSchema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((value) => value === "true"),
+  // Off by default: it keeps copies of what the bot plays on disk.
+  RHAPSOD_SONG_CACHE_MB: z.coerce.number().int().min(0).max(100_000).default(0),
   RHAPSOD_SKIP_NON_MUSIC: z
     .enum(["true", "false"])
     .default("false")

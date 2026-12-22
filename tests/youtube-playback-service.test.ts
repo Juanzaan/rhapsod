@@ -8,6 +8,7 @@ import {
   volumeToGain,
   YoutubePlaybackService,
 } from "../src/application/youtube-playback-service.js";
+import type { PlaybackSongCache } from "../src/application/song-cache.js";
 import type { YoutubePlaybackResolver } from "../src/application/youtube-playback-service.js";
 import type {
   PlaylistExpansion,
@@ -58,6 +59,7 @@ function setup(
     };
     loudnessProfiler?: LoudnessProfiler;
     nonMusicSegments?: NonMusicSegmentSource;
+    songCache?: PlaybackSongCache;
     prewarmNext?: boolean;
     restoredState?: {
       autoplay?: boolean;
@@ -342,6 +344,7 @@ function setup(
     ...(options.nonMusicSegments
       ? { nonMusicSegments: options.nonMusicSegments }
       : {}),
+    ...(options.songCache ? { songCache: options.songCache } : {}),
     ...(options.autoplayProfile
       ? {
           autoplayProfile: {
@@ -4773,5 +4776,104 @@ describe("driver state machine", () => {
     expect(service.current).toBeUndefined();
     expect(service.driverState).toBe("idle");
     expect(service.playerState).toBe("idle");
+  });
+});
+
+describe("song cache", () => {
+  const profile = {
+    measuredI: -9,
+    measuredLra: 5,
+    measuredThresh: -19,
+    measuredTp: 0,
+  };
+  const metadata = {
+    durationSeconds: 200,
+    id: "aaaaaaaaaaa",
+    title: "Song",
+    webpageUrl: "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+  };
+  const cacheWith = (
+    find: PlaybackSongCache["find"],
+  ): PlaybackSongCache & { save: Mock; discard: Mock } => ({
+    discard: vi.fn(),
+    find,
+    has: (source) => find(source) !== undefined,
+    save: vi.fn(() => Promise.resolve(true)),
+    setBounds: vi.fn(),
+  });
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+  it("plays the stored copy without resolving a URL", async () => {
+    const songCache = cacheWith(() => ({ path: "/songs/a.mka", profile }));
+    const { createPlayback, resolver, service } = setup({
+      loudnessProfiler: new LoudnessProfiler(),
+      songCache,
+    });
+    resolver.getTrack.mockResolvedValue(metadata);
+    await service.enqueue(metadata.webpageUrl, "user-1");
+    await settle();
+
+    expect(resolver.getAudioUrlFromUrl).not.toHaveBeenCalled();
+    expect((createPlayback as Mock).mock.calls[0]?.[3]).toMatchObject({
+      localFile: "/songs/a.mka",
+      loudnessProfile: profile,
+    });
+    expect(songCache.save).not.toHaveBeenCalled();
+  });
+
+  it("stores a song that played from the network", async () => {
+    const songCache = cacheWith(() => undefined);
+    const { resolver, service } = setup({ songCache });
+    resolver.getTrack.mockResolvedValue(metadata);
+    await service.enqueue(metadata.webpageUrl, "user-1");
+    await settle();
+
+    expect(songCache.save).toHaveBeenCalledTimes(1);
+    expect(songCache.save.mock.calls[0]?.[1]).toBe(
+      "https://media.example/audio",
+    );
+  });
+
+  it("falls back to the network when the copy does not play", async () => {
+    let stored = true;
+    const songCache = cacheWith(() =>
+      stored ? { path: "/songs/a.mka" } : undefined,
+    );
+    songCache.discard.mockImplementation(() => (stored = false));
+    let first = true;
+    const createPlayback = vi.fn((): FfmpegPlaybackSession => {
+      const broken = first;
+      first = false;
+      return {
+        done: broken
+          ? Promise.reject(new Error("FFmpeg exited with code 183: Invalid"))
+          : new Promise<void>(() => {}),
+        player: {
+          metrics: {
+            bufferedBytes: 0,
+            framesSent: 0,
+            maxBufferedBytes: 0,
+            rebufferEvents: 0,
+            underruns: 0,
+          },
+          setVolume: vi.fn(),
+        } as unknown as AudioPlayer,
+        stop: vi.fn(),
+      };
+    });
+    const { onPlaybackError, resolver, service } = setup({
+      createPlayback,
+      songCache,
+    });
+    resolver.getTrack.mockResolvedValue(metadata);
+    await service.enqueue(metadata.webpageUrl, "user-1");
+    await settle();
+
+    expect(songCache.discard).toHaveBeenCalledTimes(1);
+    expect(createPlayback).toHaveBeenCalledTimes(2);
+    expect((createPlayback as Mock).mock.calls[1]?.[3]).not.toHaveProperty(
+      "localFile",
+    );
+    expect(onPlaybackError).not.toHaveBeenCalled();
   });
 });

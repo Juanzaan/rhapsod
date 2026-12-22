@@ -77,6 +77,7 @@ function baseConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     RHAPSOD_VERBOSE: false,
     RHAPSOD_VOTE_SKIP: false,
     RHAPSOD_SKIP_NON_MUSIC: false,
+    RHAPSOD_SONG_CACHE_MB: 0,
     ...overrides,
   };
 }

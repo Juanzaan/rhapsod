@@ -18,12 +18,13 @@ describe("FrameScheduler", () => {
     const onFrame = vi.fn();
 
     scheduler.start(onFrame);
-    expect(delays).toEqual([20]);
+    // The first frame leaves at once.
+    expect(delays).toEqual([0]);
 
-    now = 1_025;
+    now = 1_005;
     callbacks.shift()?.();
     expect(onFrame).toHaveBeenCalledTimes(1);
-    expect(delays).toEqual([20, 15]);
+    expect(delays).toEqual([0, 15]);
   });
 
   it("skips missed deadlines and keeps a single frame per tick", () => {
@@ -45,7 +46,7 @@ describe("FrameScheduler", () => {
     callbacks.shift()?.();
 
     expect(onFrame).toHaveBeenCalledTimes(1);
-    expect(delays).toEqual([20, 20]);
+    expect(delays).toEqual([0, 20]);
     expect(callbacks).toHaveLength(1);
   });
 
@@ -80,13 +81,13 @@ describe("FrameScheduler", () => {
     });
 
     scheduler.start(vi.fn());
-    now = 20.5; // due at 20: 0.5 ms late
+    now = 0.5; // due at 0: 0.5 ms late
     callbacks.shift()?.();
-    now = 43; // due at 40: 3 ms late
+    now = 23; // due at 20: 3 ms late
     callbacks.shift()?.();
-    now = 130; // due at 60: 70 ms late, drops the base
+    now = 110; // due at 40: 70 ms late, drops the base
     callbacks.shift()?.();
-    now = 150; // due at 150 after the slip: on time
+    now = 130; // due at 130 after the slip: on time
     callbacks.shift()?.();
 
     expect(scheduler.timing).toEqual({
@@ -96,6 +97,22 @@ describe("FrameScheduler", () => {
       maxLatenessMs: 70,
       ticks: 4,
     });
+  });
+
+  it("keeps the frame spacing when one track follows another", async () => {
+    const sentAt: number[] = [];
+    const playOne = (): Promise<void> =>
+      new Promise((resolve) => {
+        const scheduler = new FrameScheduler();
+        scheduler.start(() => {
+          sentAt.push(performance.now());
+          scheduler.stop();
+          resolve();
+        });
+      });
+    await playOne();
+    await playOne();
+    expect(sentAt[1]! - sentAt[0]!).toBeGreaterThan(15);
   });
 
   it("cancels a pending frame when stopped", () => {

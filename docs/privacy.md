@@ -14,7 +14,7 @@ Rhapsod keeps what it learns about TeamSpeak users in JSON files under `RHAPSOD_
 | `playlists.json`         | Saved playlists                                                                                                                                                                                       | 20 playlists of 200 tracks                                            |
 | `state.json`             | Nickname and UID of whoever requested each track in the current queue                                                                                                                                 | Only the queue at the last save                                       |
 
-Files without user data: `song-library.json` (every track the bot played, no requester), `audio-url-cache.json`, `soundcloud-client-id.json` and `ts3-identity.txt`, the bot's own identity. The global counts in `listening-history.json` (used by `!tops` and autoplay) carry no UID.
+Files without user data: `song-library.json` (every track the bot played, no requester), `audio-url-cache.json`, `soundcloud-client-id.json` and `ts3-identity.txt`, the bot's own identity. With `RHAPSOD_SONG_CACHE_MB` set, `songs/` holds copies of played songs and an index with the search texts that led to them, without who asked. The global counts in `listening-history.json` (used by `!tops` and autoplay) carry no UID.
 
 ## Logs and memory
 

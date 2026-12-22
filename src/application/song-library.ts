@@ -141,6 +141,13 @@ export class SongLibrary {
     await this.#writer.flush();
   }
 
+  /** Most played first; the preloader stores them ahead of a request. */
+  mostPlayed(limit: number): readonly LibraryEntry[] {
+    return this.recent(this.size())
+      .toSorted((a, b) => b.plays - a.plays)
+      .slice(0, limit);
+  }
+
   #ensureLoaded(): void {
     if (this.#loaded) return;
     this.#loaded = true;

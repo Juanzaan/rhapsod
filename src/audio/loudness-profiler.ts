@@ -28,6 +28,12 @@ export interface LoudnessProfile {
   readonly measuredThresh: number;
 }
 
+export interface FileMeasurement {
+  readonly profile?: LoudnessProfile;
+  /** Seconds of audio decoded, to tell a complete file from a cut one. */
+  readonly seconds: number;
+}
+
 export interface LoudnessProfilerOptions {
   readonly binary?: string;
   readonly execFile?: (
@@ -132,6 +138,48 @@ export class LoudnessProfiler {
       this.#measuring.delete(source);
       this.#activeMeasurements--;
     });
+  }
+
+  /** Decodes a local file to its end; undefined when it does not decode. */
+  async measureFile(
+    path: string,
+    startSeconds?: number,
+  ): Promise<FileMeasurement | undefined> {
+    try {
+      const { stderr } = await this.#execFile(
+        this.#binary,
+        [
+          "-hide_banner",
+          "-loglevel",
+          "info",
+          "-stats",
+          "-nostdin",
+          "-protocol_whitelist",
+          "file",
+          ...(startSeconds !== undefined && startSeconds > 0
+            ? ["-ss", String(startSeconds)]
+            : []),
+          "-i",
+          `file:${path}`,
+          "-af",
+          `loudnorm=I=${this.#targetLufs}:TP=-1.5:LRA=11:print_format=json`,
+          "-f",
+          "null",
+          "-",
+        ],
+        { maxBuffer: 4 * 1024 * 1024, timeout: 180_000, windowsHide: true },
+      );
+      const last = [...stderr.matchAll(/time=(\d+):(\d+):([\d.]+)/g)].at(-1);
+      if (last === undefined) return undefined;
+      const profile = parseLoudnessReport(stderr);
+      return {
+        seconds:
+          Number(last[1]) * 3_600 + Number(last[2]) * 60 + Number(last[3]),
+        ...(profile === undefined ? {} : { profile }),
+      };
+    } catch {
+      return undefined;
+    }
   }
 
   async #measureImpl(

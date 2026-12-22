@@ -12,6 +12,8 @@ import { createRhapsodOpusEncoder } from "./audio/opus-encoder.js";
 import { probeFfmpegFilter, resolveFfmpegBinary } from "./audio/ffmpeg-pcm.js";
 import { LoudnessProfiler } from "./audio/loudness-profiler.js";
 import { playTestTone } from "./audio/test-tone-player.js";
+import { SongCache, withSongCache } from "./application/song-cache.js";
+import { SongPreloader } from "./application/song-preloader.js";
 import { YoutubePlaybackService } from "./application/youtube-playback-service.js";
 import { PlaylistStore } from "./application/playlist-store.js";
 import { AdminClaim } from "./application/admin-claim.js";
@@ -263,7 +265,26 @@ async function main(): Promise<void> {
     });
   ytDlpMetricsRef.getMetrics = () => ytDlpExecutor.metrics();
   daemonHealthRef.get = () => ytDlpResolver.daemonHealth();
-  const resolver: YoutubePlaybackResolver = ytDlpResolver;
+  const songCacheBytes = config.RHAPSOD_SONG_CACHE_MB * 1024 ** 2;
+  const songCache =
+    songCacheBytes === 0
+      ? undefined
+      : new SongCache({
+          ...(ffmpegPath === undefined ? {} : { binary: ffmpegPath }),
+          directory: join(dataDir, "songs"),
+          egressProxyUrl,
+          logger,
+          maxBytes: songCacheBytes,
+          measureFile: (path, startSeconds) =>
+            loudnessProfiler.measureFile(path, startSeconds),
+          ...(ffmpegUserAgent === undefined
+            ? {}
+            : { userAgent: ffmpegUserAgent }),
+        });
+  const resolver: YoutubePlaybackResolver =
+    songCache === undefined
+      ? ytDlpResolver
+      : withSongCache(ytDlpResolver, songCache);
   const playback = new YoutubePlaybackService({
     ...ffmpegFactories({
       ...(ffmpegPath === undefined ? {} : { binary: ffmpegPath }),
@@ -282,6 +303,7 @@ async function main(): Promise<void> {
     ...(config.RHAPSOD_SKIP_NON_MUSIC
       ? { nonMusicSegments: new NonMusicSegments({ logger }) }
       : {}),
+    ...(songCache === undefined ? {} : { songCache }),
     encoder,
     ...createPlaybackEvents({
       listeningHistory,
@@ -321,10 +343,21 @@ async function main(): Promise<void> {
     lyricsResolver: new LyricsClient({ logger }),
     ...(spotifyResolver ? { spotifyResolver } : {}),
   });
+  if (songCache !== undefined) {
+    new SongPreloader({
+      cache: songCache,
+      isIdle: () => playback.current === undefined,
+      library: songLibrary,
+      logger,
+      maxBytes: songCacheBytes,
+      resolver: ytDlpResolver,
+    }).start();
+  }
   const flushState = (): Promise<void> =>
     flushStores(
       stores,
       () => playback.flushState(),
+      () => songCache?.flush() ?? Promise.resolve(),
       () => notices.flush(),
     );
   exits.setFlush(flushState);

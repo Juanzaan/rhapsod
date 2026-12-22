@@ -34,6 +34,7 @@ import {
   lastsThroughPlay,
   type PreparedAudioStore,
 } from "./prepared-audio-store.js";
+import type { CachedSong, PlaybackSongCache } from "./song-cache.js";
 import { PlaybackEpoch } from "./playback-epoch.js";
 import type { TrackQueue } from "./track-queue.js";
 import { messages } from "../lib/messages.js";
@@ -145,6 +146,7 @@ export interface PlaybackControllerOptions {
   readonly prewarmNext?: boolean;
   readonly loudnessProfiler?: LoudnessProfiler;
   readonly nonMusicSegments?: NonMusicSegmentSource;
+  readonly songCache?: PlaybackSongCache;
   readonly onPlaybackError?: (
     track: Track,
     error: Error,
@@ -227,6 +229,7 @@ export class PlaybackController {
   readonly #prewarmEnabled: boolean;
   readonly #loudnessProfiler: LoudnessProfiler | undefined;
   readonly #nonMusicSegments: NonMusicSegmentSource | undefined;
+  readonly #songCache: PlaybackSongCache | undefined;
   readonly #onPlaybackError: (
     track: Track,
     error: Error,
@@ -309,6 +312,7 @@ export class PlaybackController {
     this.#prewarmEnabled = options.prewarmNext ?? false;
     this.#loudnessProfiler = options.loudnessProfiler;
     this.#nonMusicSegments = options.nonMusicSegments;
+    this.#songCache = options.songCache;
     this.#onPlaybackError = options.onPlaybackError ?? (() => undefined);
     this.#onPlaybackStarted = options.onPlaybackStarted ?? (() => undefined);
     this.#onPlaybackFinished = options.onPlaybackFinished ?? (() => undefined);
@@ -865,6 +869,7 @@ export class PlaybackController {
           readonly seekSeconds?: number;
           readonly endSeconds?: number;
           readonly live?: boolean;
+          readonly localFile?: string;
           readonly stream?: FfmpegPcmStream;
           readonly loudnessTargetLufs?: number;
           readonly loudnessProfile?: {
@@ -876,6 +881,9 @@ export class PlaybackController {
         } = {
           ...(seekSeconds === undefined ? {} : { seekSeconds }),
           ...(endSeconds === undefined ? {} : { endSeconds }),
+          ...(resolved.cached === undefined
+            ? {}
+            : { localFile: resolved.cached.path }),
           ...(track.durationSeconds === undefined ? { live: true } : {}),
           // Live radio has no measured profile, so it used to play through
           // dynamic single-pass loudnorm forever: the gain rides audibly on
@@ -888,7 +896,9 @@ export class PlaybackController {
             : {
                 loudnessTargetLufs: this.#loudnessProfiler.targetLufs,
                 ...(() => {
-                  const profile = this.#loudnessProfiler.cached(track.source);
+                  const profile =
+                    resolved.cached?.profile ??
+                    this.#loudnessProfiler.cached(track.source);
                   return profile === undefined
                     ? {}
                     : { loudnessProfile: profile };
@@ -965,6 +975,11 @@ export class PlaybackController {
           this.#safeObserver(() => this.#onPlaybackStarted(track));
         }
         this.#prefetchWhenStable();
+        if (resolved.cached === undefined) {
+          void this.#songCache?.save(track, resolved.url, () =>
+            this.#musicBounds(track),
+          );
+        }
         let playbackError: unknown;
         try {
           await session.done;
@@ -996,9 +1011,15 @@ export class PlaybackController {
               !isForbiddenResponse(playbackError.message) &&
               session.player.metrics.framesSent > 0)) &&
           stallResumes < MAX_STALL_RESUMES_PER_PLAY;
-        if (forbidden || stalled) {
+        // The discarded copy cannot be picked again, so this resumes once.
+        const brokenCopy =
+          resolved.cached !== undefined &&
+          playbackError !== undefined &&
+          endReason === "error";
+        if (brokenCopy) this.#songCache?.discard(track.source);
+        if (forbidden || stalled || brokenCopy) {
           if (forbidden) this.#retries.set(track, retries + 1);
-          else this.#stallResumes.set(track, stallResumes + 1);
+          else if (stalled) this.#stallResumes.set(track, stallResumes + 1);
           const positionMs = this.#sessionPositionMs(session);
           // Resolve again on resume: a stalled googlevideo URL is often
           // throttled or near expiry, and a 403'd one is dead.
@@ -1084,6 +1105,7 @@ export class PlaybackController {
     | {
         audioUrlSource: AudioUrlSource;
         bounds?: MusicBounds;
+        cached?: CachedSong;
         cacheHit: boolean;
         prefetchStatus: PrefetchStatus;
         segmentsWaitMs?: number;
@@ -1092,6 +1114,18 @@ export class PlaybackController {
       }
     | undefined
   > {
+    const cached = this.#findCached(track);
+    if (cached !== undefined) {
+      return {
+        audioUrlSource: "cache-load",
+        ...(cached.bounds === undefined ? {} : { bounds: cached.bounds }),
+        cached,
+        cacheHit: true,
+        prefetchStatus: "not-applicable",
+        url: track.source,
+        urlWaitMs: 0,
+      };
+    }
     const discardInFlight = (): undefined => {
       this.#preparedStore.invalidate(track.source);
       // A skip that landed while this track was resolving consumed this track.
@@ -1146,6 +1180,26 @@ export class PlaybackController {
       this.#preparedStore.invalidate(track.source);
       return undefined;
     }
+  }
+
+  /** The stored copy, with the trim only while trimming is turned on. */
+  #findCached(track: Track): CachedSong | undefined {
+    const cached = this.#songCache?.find(track.source);
+    if (cached === undefined) return undefined;
+    if (this.#nonMusicSegments === undefined) {
+      return {
+        path: cached.path,
+        ...(cached.profile === undefined ? {} : { profile: cached.profile }),
+      };
+    }
+    if (cached.bounds === undefined) {
+      // Not worth holding the start for; the answer serves the next play.
+      void this.#musicBounds(track).then((bounds) => {
+        if (bounds !== undefined)
+          this.#songCache?.setBounds(track.source, bounds);
+      });
+    }
+    return cached;
   }
 
   #reportPlaybackError(track: Track, error: unknown): void {
@@ -1360,6 +1414,7 @@ export class PlaybackController {
 
     const toResolve: Array<{ track: Track; index: number }> = [];
     for (const [index, next] of prefetchSlice.entries()) {
+      if (this.#songCache?.has(next.source) === true) continue;
       const existing = this.#preparedStore.peek(next.source);
       if (existing !== undefined) {
         if (
@@ -1435,6 +1490,7 @@ export class PlaybackController {
     // a second download of the same audio would compete with it.
     if (this.#current === undefined) return;
     if (profiler === undefined || next === undefined) return;
+    if (this.#songCache?.has(next.source) === true) return;
     const duration = next.durationSeconds;
     if (duration === undefined || profiler.cached(next.source) !== undefined)
       return;
@@ -1524,18 +1580,23 @@ export class PlaybackController {
 
   #startPrewarm(next: Track): void {
     const stamp = this.#epochs.stamp();
-    void this.#preparedStore
-      .resolve(next, "inline-resolve", (t, signal) =>
-        this.#resolvePlayableAudio(t, signal),
-      )
+    const cached = this.#findCached(next);
+    void (
+      cached === undefined
+        ? this.#preparedStore.resolve(next, "inline-resolve", (t, signal) =>
+            this.#resolvePlayableAudio(t, signal),
+          )
+        : Promise.resolve(next.source)
+    )
       .then(async (url) => {
-        const bounds = await this.#musicBounds(next);
+        const bounds =
+          cached === undefined ? await this.#musicBounds(next) : cached.bounds;
         if (!this.#epochs.isCurrent(stamp)) {
           return undefined;
         }
         // Live playback never uses a profile (see the loudnorm bypass
         // above), and an endless stream cannot be measured to its end.
-        if (next.durationSeconds !== undefined) {
+        if (next.durationSeconds !== undefined && cached === undefined) {
           this.#loudnessProfiler?.measure(
             next.source,
             url,
@@ -1553,13 +1614,15 @@ export class PlaybackController {
         // + main.ts wiring): without loudness here, warm-started tracks would
         // sound different from cold-started ones. Live streams skip loudness
         // on both paths.
-        const loudnessProfile = this.#loudnessProfiler?.cached(next.source);
+        const loudnessProfile =
+          cached?.profile ?? this.#loudnessProfiler?.cached(next.source);
         const startSeconds = bounds?.startSeconds;
         const stream = this.#createPcmStream(url, {
           ...(startSeconds === undefined ? {} : { seekSeconds: startSeconds }),
           ...(bounds?.endSeconds === undefined
             ? {}
             : { endSeconds: bounds.endSeconds }),
+          ...(cached === undefined ? {} : { localFile: cached.path }),
           ...(next.durationSeconds === undefined ? { live: true } : {}),
           ...(this.#proxyUrl === undefined ? {} : { proxyUrl: this.#proxyUrl }),
           ...(this.#loudnessProfiler === undefined ||
