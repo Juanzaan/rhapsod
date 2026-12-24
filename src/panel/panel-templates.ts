@@ -194,7 +194,7 @@ export function renderDashboard(status: PanelStatus): string {
       <div class="deck">
         <div class="tp">
           <button class="tb" type="button" onclick="cmd('previous',this)" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z"/></svg></button>
-          <button class="tb main" id="ppBtn" type="button" onclick="togglePlay()"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ppLabel">${active ? "Pausar" : idle ? "Elegir música" : "Reanudar"}</span></button>
+          <button class="tb main" id="ppBtn" type="button" aria-keyshortcuts="Space" title="Barra espaciadora" onclick="togglePlay()"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ppLabel">${active ? "Pausar" : idle ? "Elegir música" : "Reanudar"}</span></button>
           <button class="tb" type="button" id="skipBtn" onclick="cmd('skip',this)"${idle ? " disabled" : ""} title="Saltar" aria-label="Saltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7L4 19z"/></svg></button>
           <button class="tb" type="button" id="stopBtn" onclick="stopAll(this)"${idle && queueLen === 0 ? " disabled" : ""} title="Detener y vaciar" aria-label="Detener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
         </div>
@@ -218,7 +218,7 @@ export function renderDashboard(status: PanelStatus): string {
     </div></div>
     <button class="more" id="qlMore" type="button" hidden></button>
     <div class="add">
-      <input class="in" id="pi" aria-label="Sumar una canción" placeholder="Sumar artista, canción o enlace" oninput="prepareSong()" onkeydown="if(event.key==='Enter')play()">
+      <input class="in" id="pi" aria-label="Sumar una canción" aria-keyshortcuts="/" placeholder="Sumar artista, canción o enlace" oninput="prepareSong()" onkeydown="if(event.key==='Enter')play()">
       <label class="nx"><input type="checkbox" id="nxChk"> Que sea la próxima</label>
       <button class="go" id="addTrack" type="button" onclick="play()">Agregar a la cola</button>
       <div class="queue-footer" id="qf"${queueLen === 0 ? " hidden" : ""}><button class="ch" type="button" onclick="cmd('shuffle',this)">Mezclar cola</button><button class="ch" type="button" onclick="clearQueue(this)">Vaciar cola</button></div>
@@ -226,7 +226,7 @@ export function renderDashboard(status: PanelStatus): string {
   </section>
   <canvas id="wave" aria-hidden="true"></canvas></div>
   <section class="band" id="dwCard" style="display:none" aria-label="Salida">
-    <div class="ct"><h2>Salida</h2><button class="ch" type="button" onclick="closeOut()">Cerrar</button></div>
+    <div class="ct"><h2 id="dwTitle">Salida</h2><button class="ch" type="button" onclick="closeOut()">Cerrar</button></div>
     <pre class="dw" id="dw" tabindex="0"></pre>
   </section>
   <section class="band notices-card" id="noticesCard" aria-labelledby="noticesTitle" hidden>
@@ -286,6 +286,14 @@ export function renderSettingsPage(): string {
   });
 }
 
+const COMMAND_GROUPS = [
+  ["", "Todos"],
+  ["music", "Reproducción"],
+  ["queue", "Cola"],
+  ["admin", "Administración"],
+  ["misc", "Otros"],
+] as const;
+
 export function renderCommandsPage(): string {
   return renderPage({
     title: "Rhapsod - Comandos",
@@ -293,7 +301,8 @@ export function renderCommandsPage(): string {
     scripts: ["commands"],
     body: `${heroHtml("/commands", "Comandos", '<span>Se usan en el chat de TeamSpeak. Tocá uno para copiarlo.</span><span id="nowLine"></span>')}
   <main class="mn">
-    <div class="finder"><label class="field-label" for="sr">Buscar por nombre, alias o descripción<span class="command-count" id="commandCount"></span></label><input class="sr" id="sr" placeholder="Probá con play, radio o playlist" oninput="filter()"></div>
+    <div class="finder"><label class="field-label" for="sr">Buscar por nombre, alias o descripción<span class="command-count" id="commandCount"></span></label><input class="sr" id="sr" placeholder="Probá con play, radio o playlist" oninput="filter()">
+      <div class="groups" id="groups" role="group" aria-label="Tipo de comando">${COMMAND_GROUPS.map(([id, name]) => `<button class="ch${id === "" ? " on" : ""}" type="button" data-g="${id}" aria-pressed="${id === ""}" onclick="pickGroup(this)">${name}</button>`).join("")}</div></div>
     <div class="command-grid" id="ls"><div class="cd"><div class="em">Cargando comandos…</div></div></div>
   </main>
   ${FOOTER_HTML}`,
@@ -310,7 +319,7 @@ export function renderServerPage(): string {
       <label class="field-label" for="channelSearch">Buscar un canal o usuario</label><div class="toolbar"><input class="sr" id="channelSearch" placeholder="Nombre del canal o usuario" oninput="filterChannels()"><button class="btn secondary" type="button" onclick="expandChannels(true)">Expandir</button><button class="btn secondary" type="button" onclick="expandChannels(false)">Contraer</button></div>
       <p class="tree-hint" id="treeHint">Hacé clic en un canal para mover el bot ahí.</p>
       <div id="tree"><div class="em">Conectando…</div></div>
-    </section><aside class="server-side"><h2>Qué se ve</h2><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><p>Si falta alguien, puede que el bot no tenga permiso para ver ese canal.</p><p>Los canales nuevos o renombrados aparecen en menos de un minuto.</p><button class="btn secondary" type="button" onclick="refreshView(this)">Actualizar vista</button></aside></div></main>
+    </section><aside class="server-side"><h2>Personas</h2><ul class="people" id="people"></ul><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><button class="btn secondary" type="button" onclick="refreshView(this)">Actualizar vista</button></aside></div></main>
   ${FOOTER_HTML}`,
   });
 }

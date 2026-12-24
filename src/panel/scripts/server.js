@@ -15,16 +15,16 @@ function render(view) {
   var box = document.getElementById("tree");
   var chs = (view && view.channels) || [];
   lastView = view;
-  var total = 0;
   var cls = (view && view.clients) || [];
-  for (var j = 0; j < cls.length; j++) {
-    total++;
-  }
-  fxCount(document.getElementById("channelCount"), chs.length);
-  fxCount(document.getElementById("peopleCount"), total);
+  // Spacers are titles in the tree, nobody can be in one.
+  var real = chs.filter(function (ch) {
+    return !isSpacer(ch.name);
+  });
+  fxCount(document.getElementById("channelCount"), real.length);
+  fxCount(document.getElementById("peopleCount"), cls.length);
   fxCount(
     document.getElementById("emptyCount"),
-    chs.filter(function (ch) {
+    real.filter(function (ch) {
       return !cls.some(function (client) {
         return client.cid === ch.cid;
       });
@@ -32,13 +32,14 @@ function render(view) {
   );
   document.getElementById("visibilityNote").textContent =
     view && view.mode === "full"
-      ? "Lista completa, incluidos canales vacíos."
-      : "Vista limitada: todavía se están revisando los canales. Por ahora se ven solo los que tienen gente.";
+      ? "Lista completa. Los cambios aparecen en menos de un minuto."
+      : "Vista limitada: todavía se están revisando los canales. Por ahora se ven solo los que tienen gente. Si falta alguien, puede que el bot no tenga permiso para ver ese canal.";
   document.getElementById("treeHint").textContent =
     view && view.mode === "full"
       ? "Hacé clic en un canal para mover el bot ahí."
       : "Vista parcial. Hacé clic en un canal para mover el bot ahí.";
   if (chs.length === 0) {
+    renderPeople(chs, cls, "");
     setHtml(
       box,
       '<div class="em">Sin canales disponibles. Comprobá la conexión del bot.</div>',
@@ -51,6 +52,7 @@ function render(view) {
   )
     .trim()
     .toLowerCase();
+  renderPeople(chs, cls, query);
   var filtered = chs;
   if (query) {
     var keep = {};
@@ -96,6 +98,45 @@ function render(view) {
   if (lastV === -1 && document.querySelectorAll)
     fxRise(document.querySelectorAll("#tree .chrow"), 30);
   lastV = view.version;
+}
+
+function renderPeople(channels, clients, query) {
+  var names = {};
+  channels.forEach(function (ch) {
+    names[ch.cid] = ch.name;
+  });
+  var list = clients
+    .filter(function (client) {
+      return !query || client.name.toLowerCase().indexOf(query) !== -1;
+    })
+    .sort(function (a, b) {
+      return a.name.localeCompare(b.name, "es");
+    });
+  setHtml(
+    document.getElementById("people"),
+    list
+      .map(function (client) {
+        return (
+          '<li><button type="button" class="person" title="Llevar el bot con ' +
+          esc(client.name) +
+          '" onclick="moveBot(' +
+          Number(client.cid) +
+          ')"><span class="who" style="--c:' +
+          personColor(client.name) +
+          '">' +
+          esc(client.name) +
+          '</span><span class="at">' +
+          esc(names[client.cid] || "") +
+          "</span></button></li>"
+        );
+      })
+      .join("") ||
+      '<li class="em">' +
+        (query
+          ? "Nadie coincide con la búsqueda."
+          : "No hay nadie conectado.") +
+        "</li>",
+  );
 }
 
 function filterChannels() {

@@ -1056,9 +1056,9 @@ describe("renderDashboard console", () => {
       }),
     );
     expect(loaded).toContain("&lt;private&gt;");
-    expect(loaded).toContain("RHAPSOD_PANEL_HOST (solo lectura)");
-    expect(loaded).toContain("Ruta del binario ffmpeg (solo lectura)<");
-    expect(loaded).not.toContain("(solo lectura) (solo lectura)");
+    expect(loaded).toContain('<div class="h">Solo lectura</div>');
+    expect(loaded).toContain("<span>Ruta del binario ffmpeg</span>");
+    expect(loaded).not.toMatch(/solo lectura\)/i);
     // Booleans pick from Sí/No instead of typing true or false.
     expect(loaded).toContain('<select id="setting-RHAPSOD_VERBOSE"');
     expect(loaded).toContain('<option value="false" selected>No</option>');

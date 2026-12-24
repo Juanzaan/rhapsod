@@ -22,6 +22,10 @@ Search by title, artist or supported link. Select the next-track checkbox to ins
 
 Every button shows that it is working until the bot answers, and a second click meanwhile does nothing. Stop also empties the queue, so with songs waiting it asks first: the button turns red and a second click within four seconds confirms. Clear queue asks the same way. With nothing playing, skip is off and the main button takes you to the search box. The speaker button mutes the bot and brings back the previous volume. In the configuration page, Descartar undoes every edit that has not been saved.
 
+Each queued song has a button to play it now (it moves to the front and the current one is skipped, the rest stay), one to make it next and one to remove it. With a mouse you can also drag songs to reorder them. History lists past songs with a button to add them again. The space bar pauses and resumes, and `/` jumps to the search box.
+
+The server page lists everyone connected; clicking a person takes the bot to their channel. The configuration page offers to restart the bot after saving, and warns before leaving with unsaved changes. The setup wizard starts from the current settings, so it can be run again without losing them.
+
 Hover the progress bar to see the time under the cursor, then click to seek. When focused, arrow keys move five seconds; Home and End move to the beginning and end. Live streams without a known duration cannot be sought. The bars on the pause button move while the bot plays; they are decorative, not an audio spectrum.
 
 The sound section provides loop, autoplay and radio search. Playlist and statistics buttons use the panel's bot command context; they do not impersonate a TeamSpeak user's personal library. Lyrics, history and those lists open in the output section.

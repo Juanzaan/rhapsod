@@ -1,5 +1,6 @@
 var H = { "content-type": "application/json" };
-var cmds = [];
+var cmds = [],
+  group = "";
 var gn = {
   music: "Reproducción",
   queue: "Cola",
@@ -22,7 +23,7 @@ function load() {
     })
     .then(function (d) {
       cmds = d.commands;
-      render(cmds);
+      filter();
     })
     .catch(function () {
       document.getElementById("ls").innerHTML =
@@ -54,7 +55,7 @@ function render(list, q) {
   fxCount(document.getElementById("commandCount"), list.length, " comandos");
   if (!list.length) {
     el.innerHTML =
-      '<div class="cd"><div class="em">No se encontraron comandos</div></div>';
+      '<div class="cd"><div class="em">Ningún comando coincide. Probá con otra palabra o elegí Todos.</div></div>';
     return;
   }
   var groups = {};
@@ -95,23 +96,31 @@ function render(list, q) {
   el.innerHTML = h;
 }
 
+function pickGroup(button) {
+  group = button.getAttribute("data-g");
+  var all = document.getElementById("groups").querySelectorAll("button");
+  for (var i = 0; i < all.length; i++) {
+    all[i].classList.toggle("on", all[i] === button);
+    all[i].setAttribute("aria-pressed", String(all[i] === button));
+  }
+  filter();
+}
+
 function filter() {
   var q = /** @type {HTMLInputElement} */ (document.getElementById("sr")).value
     .toLowerCase()
     .trim()
     .replace(/^!/, "");
-  if (!q) {
-    render(cmds);
-    return;
-  }
   render(
     cmds.filter(function (c) {
       return (
-        c.name.indexOf(q) !== -1 ||
-        c.aliases.some(function (a) {
-          return a.indexOf(q) !== -1;
-        }) ||
-        c.summary.toLowerCase().indexOf(q) !== -1
+        (!group || c.group === group) &&
+        (!q ||
+          c.name.indexOf(q) !== -1 ||
+          c.aliases.some(function (a) {
+            return a.indexOf(q) !== -1;
+          }) ||
+          c.summary.toLowerCase().indexOf(q) !== -1)
       );
     }),
     q,

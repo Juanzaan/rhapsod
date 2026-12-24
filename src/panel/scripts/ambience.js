@@ -255,6 +255,40 @@ function confirmed(button, question, warning) {
   };
   return false;
 }
+// Any answer, even a refusal to a closed session, means the bot is back.
+function restartBot(button, back) {
+  var alive = function (left) {
+    return fetch("/api/health").catch(function () {
+      if (left <= 0) throw new Error("timeout");
+      return later(1000).then(function () {
+        return alive(left - 1);
+      });
+    });
+  };
+  button.textContent = "Reiniciando…";
+  return working(
+    button,
+    fetch("/api/restart", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+    })
+      .then(function () {
+        return later(2500);
+      })
+      .then(function () {
+        return alive(60);
+      })
+      .then(back, function () {
+        button.textContent = "Reiniciar ahora";
+        toast("Error: el bot no volvió. Revisá que el servicio esté activo.");
+      }),
+  );
+}
+function later(ms) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, ms);
+  });
+}
 // An empty field used to swallow the click; point at it instead.
 function askFor(input) {
   if (input.focus) input.focus();

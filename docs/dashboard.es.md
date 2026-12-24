@@ -22,6 +22,10 @@ Buscar por título, artista o enlace compatible. Seleccionar la casilla de próx
 
 Cada botón indica que está trabajando hasta que el bot responde; mientras tanto, un segundo clic no hace nada. Detener también vacía la cola, así que con canciones en espera pregunta antes: el botón se pone rojo y un segundo clic dentro de los cuatro segundos confirma. Vaciar cola pregunta de la misma forma. Si no suena nada, el botón de saltar queda desactivado y el principal lleva al cuadro de búsqueda. El botón del parlante silencia el bot y recupera el volumen anterior. En la página de configuración, Descartar deshace todos los cambios sin guardar.
 
+Cada canción en cola tiene un botón para escucharla ahora (pasa al primer lugar y se salta la actual; las demás se conservan), otro para que sea la próxima y otro para quitarla. Con el mouse también se pueden arrastrar para cambiar el orden. El historial muestra las canciones pasadas con un botón para agregarlas otra vez. La barra espaciadora pausa y reanuda, y `/` lleva al cuadro de búsqueda.
+
+La página del servidor muestra a todas las personas conectadas; al pulsar una, el bot va a su canal. La página de configuración ofrece reiniciar el bot después de guardar y avisa antes de salir con cambios sin guardar. El asistente parte de la configuración actual, así que se puede repetir sin perderla.
+
 Al pasar el cursor sobre la barra de progreso se muestra el tiempo de ese punto; pulsar para cambiar de posición. Con el foco en la barra, las flechas avanzan o retroceden cinco segundos; Inicio y Fin seleccionan los extremos. Las transmisiones sin duración conocida no admiten búsqueda de posición. Las barras del botón de pausa se mueven mientras el bot reproduce; son decorativas, no un espectro de audio.
 
 La sección de sonido permite repetir, activar la reproducción automática y buscar radio. Listas y estadísticas utilizan el contexto de comandos del bot; no representan la biblioteca personal de un usuario TeamSpeak. Letras, historial y esas listas se muestran en la sección de salida.

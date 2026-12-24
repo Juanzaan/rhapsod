@@ -40,7 +40,7 @@ interface Wizard {
  * Runs src/panel/scripts/setup.js against a minimal DOM. Only the ids a
  * test puts on screen exist, which is what broke collect().
  */
-function wizard(): Wizard {
+function wizard(env: unknown = { entries: [] }): Wizard {
   let onScreen = new Map<string, FakeElement>();
   const fixed = new Map<string, FakeElement>([
     ["w", element()],
@@ -48,7 +48,7 @@ function wizard(): Wizard {
     ["yh", element()],
     ["toast", element()],
   ]);
-  const responses = new Map<string, unknown>();
+  const responses = new Map<string, unknown>([["/api/env", env]]);
   const requests: { url: string; body?: string }[] = [];
   const button = element();
   const context = createContext({
@@ -66,7 +66,10 @@ function wizard(): Wizard {
     water: {},
     setTimeout: () => 0,
     clearTimeout: () => undefined,
-    window: { location: { href: "" } },
+    window: {
+      location: { href: "" },
+      matchMedia: () => ({ matches: false }),
+    },
   });
   // The real shared code: a stubbed toast() once hid that the page had none.
   runInContext(panelScript("ambience"), context);
@@ -105,6 +108,33 @@ describe("setup wizard", () => {
     expect(w.run("vals.RHAPSOD_OPUS_BITRATE")).toBe("96000");
   });
 
+  it("starts from the settings the bot already has", async () => {
+    const w = wizard({
+      entries: [
+        { key: "RHAPSOD_TS3_NICKNAME", editable: true, value: 'DJ "Uno"' },
+        { key: "RHAPSOD_OPUS_BITRATE", editable: true, value: "96000" },
+        {
+          key: "RHAPSOD_TS3_PASSWORD",
+          editable: true,
+          masked: true,
+          value: "se***ta",
+        },
+        { key: "RHAPSOD_PANEL_HOST", editable: false, value: "127.0.0.1" },
+      ],
+    });
+    await flush();
+    const step = String(w.run("rT()"));
+    // A quote in a value used to end the attribute early.
+    expect(step).toContain('value="DJ &quot;Uno&quot;"');
+    expect(step).toContain("Ya hay una guardada");
+    w.show({});
+    w.run("collect()");
+    expect(w.run("vals.RHAPSOD_OPUS_BITRATE")).toBe("96000");
+    // The mask is not the password: it must never be sent back.
+    expect(w.run("vals.RHAPSOD_TS3_PASSWORD")).toBeUndefined();
+    expect(w.run("vals.RHAPSOD_PANEL_HOST")).toBeUndefined();
+  });
+
   it("points new installs to !claim and keeps admin UIDs as an advanced field", () => {
     const w = wizard();
     const fresh = String(w.run("rO()"));
@@ -123,7 +153,7 @@ describe("setup wizard", () => {
     expect(w.run("document.getElementById('toast').textContent")).toContain(
       "cookies.txt",
     );
-    expect(w.requests).toEqual([]);
+    expect(w.requests.map((request) => request.url)).toEqual(["/api/env"]);
   });
 
   it("moves on after a successful connection test", async () => {
@@ -161,7 +191,9 @@ describe("setup wizard", () => {
     w.run("save()");
     await flush();
 
-    const put = w.requests.find((request) => request.url === "/api/env");
+    const put = w.requests.find(
+      (request) => request.url === "/api/env" && request.body,
+    );
     const keys = Object.keys(JSON.parse(put?.body ?? "{}") as object);
     expect(keys.length).toBeGreaterThan(0);
     // /api/env answers 400 "Clave desconocida" for anything else.

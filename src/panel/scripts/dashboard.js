@@ -18,15 +18,6 @@ var anchorPos = 0,
   lastBotCid = null,
   hereDue = false;
 
-function clock(ts) {
-  return new Date(ts).toLocaleTimeString("es", {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  });
-}
-
 function fmtT(ms) {
   if (ms == null || !isFinite(ms) || ms < 0) return "--:--";
   var s = Math.floor(ms / 1000);
@@ -234,6 +225,88 @@ function rmQ(n, button) {
     });
 }
 
+// Dragging is a mouse shortcut; the arrow button does it for everyone else.
+function initDrag() {
+  var list = document.getElementById("ql"),
+    from = -1;
+  if (!list.addEventListener) return;
+  var row = function (event) {
+    var target = /** @type {Element} */ (event.target);
+    return target.closest ? target.closest(".qi") : null;
+  };
+  var place = function (el) {
+    return Array.prototype.indexOf.call(list.children, el);
+  };
+  var clear = function () {
+    for (var i = 0; i < list.children.length; i++)
+      list.children[i].classList.remove("over", "lifted");
+  };
+  list.addEventListener("dragstart", function (event) {
+    var el = row(event);
+    from = place(el);
+    if (from < 0) return;
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", el.getAttribute("data-title"));
+    el.classList.add("lifted");
+  });
+  list.addEventListener("dragover", function (event) {
+    var el = row(event);
+    if (from < 0 || !el) return;
+    event.preventDefault();
+    for (var i = 0; i < list.children.length; i++)
+      list.children[i].classList.toggle(
+        "over",
+        list.children[i] === el && i !== from,
+      );
+  });
+  list.addEventListener("drop", function (event) {
+    var to = place(row(event));
+    event.preventDefault();
+    clear();
+    if (from >= 0 && to >= 0 && to !== from)
+      cmd("move " + (from + 1) + " " + (to + 1));
+    from = -1;
+  });
+  list.addEventListener("dragend", function () {
+    clear();
+    from = -1;
+  });
+}
+
+function initShortcuts() {
+  if (!document.addEventListener) return;
+  document.addEventListener("keydown", function (event) {
+    var on = /** @type {Element} */ (event.target);
+    if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    if (
+      on.closest &&
+      on.closest("input,textarea,select,button,a,[role=slider]")
+    )
+      return;
+    if (event.key === " ") togglePlay();
+    else if (event.key === "/") document.getElementById("pi").focus();
+    else return;
+    event.preventDefault();
+  });
+}
+
+// Not the bot's jump: that one drops every song it passes over.
+function playNow(n, button) {
+  if (isBusy(button)) return;
+  var first = n > 1 ? run("move " + n + " 1") : Promise.resolve("");
+  working(
+    button,
+    first.then(function () {
+      return run("skip");
+    }),
+  )
+    .then(refreshSoon)
+    .catch(function (error) {
+      toast("Error: " + error.message);
+      refresh();
+    });
+}
+
 function upQ(n, button) {
   if (isBusy(button)) return;
   working(button, run("move " + n + " 1"))
@@ -283,7 +356,8 @@ function moveBot(cid) {
 function renderServerCard(view) {
   var box = document.getElementById("srvTree");
   if (!view || !view.channels || view.channels.length === 0) {
-    box.innerHTML = '<div class="em">Sin datos — ¿bot conectado?</div>';
+    box.innerHTML =
+      '<div class="em">Sin canales todavía. Comprobá que el bot esté conectado.</div>';
     document.getElementById("srvCount").textContent = "";
     return;
   }
@@ -370,7 +444,7 @@ function renderChat(msgs) {
     var tint = m.outgoing ? "" : ' style="--c:' + personColor(who) + '"';
     h +=
       '<li><span class="qn">' +
-      esc(clock(m.ts)) +
+      esc(hourOf(m.ts)) +
       '</span><span class="' +
       (m.outgoing ? "cmB" : "cnm") +
       '"' +
@@ -409,13 +483,41 @@ function seekEv(e) {
   cmd("seek " + sec);
 }
 
+var OUT_TITLE = {
+  lyrics: "Letra",
+  history: "Historial",
+  tops: "Más escuchados",
+  "playlist list": "Playlists",
+  stats: "Estadísticas",
+};
+// The bot answers in text; past songs get a button to ask for them again.
+function historyHtml(text) {
+  return text
+    .split("\n")
+    .map(function (line) {
+      var m = /^\d+\. (.+) \(por .*\)$/.exec(line);
+      return m
+        ? '<div class="again"><span>' +
+            esc(line) +
+            '</span><button type="button" class="ch" data-title="' +
+            esc(m[1]) +
+            '" onclick="playAgain(this)">Agregar</button></div>'
+        : "";
+    })
+    .join("");
+}
+function playAgain(button) {
+  cmd("play " + button.getAttribute("data-title"), button);
+}
+
 function showOut(c, button) {
   if (isBusy(button)) return;
   var card = document.getElementById("dwCard");
   var pre = document.getElementById("dw");
   var wasOpen = card.style.display === "block";
   card.style.display = "block";
-  pre.textContent = "...";
+  document.getElementById("dwTitle").textContent = OUT_TITLE[c] || "Salida";
+  pre.textContent = "Cargando…";
   card.scrollIntoView({ block: "nearest" });
   if (!wasOpen)
     fx(
@@ -428,7 +530,9 @@ function showOut(c, button) {
     );
   working(button, run(c))
     .then(function (t) {
-      pre.textContent = t;
+      var songs = c === "history" ? historyHtml(t) : "";
+      if (songs) pre.innerHTML = songs;
+      else pre.textContent = t;
     })
     .catch(function (e) {
       pre.textContent = "Error: " + e.message;
@@ -578,6 +682,10 @@ function refresh() {
       followSong(d, queueBox(titleNow));
       meltTitle(titleNow || "Elegí qué suena");
       document.getElementById("nt").title = titleNow;
+      document.title =
+        (titleNow
+          ? (PP === "paused" ? "En pausa: " : "") + titleNow + " - "
+          : "") + "Rhapsod";
       paintTime();
       var by = titleNow ? d.currentRequester || "" : "";
       document.getElementById("trackDetail").textContent = titleNow
@@ -686,7 +794,7 @@ function renderQueue(queue) {
     var title = esc(t.title || "Sin título");
     var n = i + 1;
     h +=
-      '<li class="qi" data-key="' +
+      '<li class="qi" draggable="true" data-key="' +
       esc(keys[i]) +
       '" data-title="' +
       title +
@@ -704,7 +812,11 @@ function renderQueue(queue) {
         : "") +
       '<span class="qd">' +
       (t.durationMs ? fmtT(t.durationMs) : "") +
-      '</span></div><div class="qa">' +
+      '</span></div><div class="qa"><button type="button" class="ic" title="Escuchar ahora" aria-label="Escuchar ahora la pista ' +
+      n +
+      '" onclick="playNow(' +
+      n +
+      ',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>' +
       (i > 0
         ? '<button type="button" class="ic" title="Poner primera" aria-label="Poner primera la pista ' +
           n +
@@ -885,6 +997,14 @@ function ignoreNotice(button) {
     });
 }
 
+var ERROR_LABEL = {
+  auth: "Acceso",
+  timeout: "Sin respuesta",
+  "rate-limit": "Demasiados pedidos",
+  "not-found": "No encontrado",
+  playback: "Reproducción",
+};
+
 function renderErrors(e) {
   var ej = JSON.stringify(e);
   if (ej === lastE) return;
@@ -900,7 +1020,12 @@ function renderErrors(e) {
   // With one category the chip only repeats the total.
   for (var i = 0; names.length > 1 && i < names.length; i++) {
     var n = names[i];
-    kh += '<span class="chip">' + esc(n) + " " + cats[n] + "</span>";
+    kh +=
+      '<span class="chip">' +
+      esc(ERROR_LABEL[n] || "Otro") +
+      " " +
+      cats[n] +
+      "</span>";
   }
   k.innerHTML = kh;
   var list = document.getElementById("el");
@@ -915,20 +1040,17 @@ function renderErrors(e) {
   var h = "";
   for (var j = rec.length - 1; j >= 0; j--) {
     var r2 = rec[j];
-    var t = clock(r2.ts);
+    var t = hourOf(r2.ts);
     var ti = r2.trackTitle || r2.trackId || "";
     h +=
       '<li><span class="qn">' +
       esc(t) +
-      '</span><span class="qt" title="' +
+      '</span><span class="cat">' +
+      esc(ERROR_LABEL[r2.category] || "Otro") +
+      "</span>" +
+      (ti ? esc(ti) + ": " : "") +
       esc(r2.message) +
-      '">[' +
-      esc(r2.category) +
-      "] " +
-      esc(ti) +
-      " — " +
-      esc(r2.message) +
-      "</span></li>";
+      "</li>";
   }
   list.innerHTML = h;
 }
@@ -937,6 +1059,8 @@ function renderErrors(e) {
   initAmbience();
   initLiquid();
   initMore();
+  initDrag();
+  initShortcuts();
   var seek = document.getElementById("seek");
   seek.addEventListener("click", seekEv);
   seek.addEventListener("keydown", function (event) {

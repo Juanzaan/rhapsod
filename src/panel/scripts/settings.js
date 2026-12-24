@@ -11,6 +11,18 @@ function boolLabel(text) {
     .replace(/por defecto true/, "por defecto: Sí");
 }
 
+// "Puerto (por defecto 9987)" reads better as a name with a hint below.
+function splitLabel(text) {
+  var m = /^(.*\S) \(([^()]+)\)$/.exec(text);
+  return m
+    ? { name: m[1], hint: m[2].charAt(0).toUpperCase() + m[2].slice(1) }
+    : { name: text, hint: "" };
+}
+function hintHtml(text) {
+  var hint = splitLabel(text).hint;
+  return hint ? '<div class="h">' + esc(hint) + "</div>" : "";
+}
+
 function readOnlyLabel(text) {
   return /solo lectura/i.test(text) ? text : text + " (solo lectura)";
 }
@@ -65,12 +77,14 @@ function load() {
           if (e.editable === false) {
             h +=
               '<div class="f"><label class="fl"><span>' +
-              esc(readOnlyLabel(e.description || e.key)) +
+              esc(splitLabel(readOnlyLabel(e.description || e.key)).name) +
               '</span><code class="fk">' +
               esc(e.key) +
               '</code></label><div class="h ro">' +
               esc(e.value || "") +
-              "</div></div>";
+              "</div>" +
+              hintHtml(readOnlyLabel(e.description || e.key)) +
+              "</div>";
             continue;
           }
           var val = e.masked ? "" : e.value || "";
@@ -79,7 +93,7 @@ function load() {
               '<div class="f"><label class="fl" for="setting-' +
               esc(e.key) +
               '"><span>' +
-              esc(boolLabel(e.description || e.key)) +
+              esc(splitLabel(boolLabel(e.description || e.key)).name) +
               '</span><code class="fk">' +
               esc(e.key) +
               '</code></label><select id="setting-' +
@@ -92,14 +106,16 @@ function load() {
               (val === "true" ? " selected" : "") +
               '>Sí</option><option value="false"' +
               (val === "false" ? " selected" : "") +
-              ">No</option></select></div>";
+              ">No</option></select>" +
+              hintHtml(boolLabel(e.description || e.key)) +
+              "</div>";
             continue;
           }
           h +=
             '<div class="f"><label class="fl" for="setting-' +
             esc(e.key) +
             '"><span>' +
-            esc(e.description || e.key) +
+            esc(splitLabel(e.description || e.key).name) +
             '</span><code class="fk">' +
             esc(e.key) +
             '</code></label><input id="setting-' +
@@ -114,12 +130,14 @@ function load() {
             (e.masked
               ? ' type="password" autocomplete="new-password" placeholder="(sin cambios)"'
               : "") +
-            "></div>";
+            ">" +
+            hintHtml(e.description || e.key) +
+            "</div>";
         }
         h += "</div></section>";
       }
       h +=
-        '<div class="save-bar" id="saveBar"><span id="saveNote">Los cambios se aplican al reiniciar el bot; el nombre, al guardar.</span><button class="ch" type="button" onclick="discard()">Descartar</button><button class="btn" type="button" id="saveSettings" onclick="save()">Guardar cambios</button></div>';
+        '<div class="save-bar" id="saveBar"><span id="saveNote">Los cambios se aplican al reiniciar el bot; el nombre, al guardar.</span><button class="ch" type="button" onclick="discard()">Descartar</button><button class="btn" type="button" id="saveSettings" onclick="save()">Guardar cambios</button><button class="btn" id="restartNow" type="button" onclick="restartNow(this)">Reiniciar ahora</button></div>';
       document.getElementById("ct").innerHTML = h;
     })
     .catch(function (e) {
@@ -195,6 +213,20 @@ function save() {
   working(button, saving);
 }
 
+function restartNow(button) {
+  if (isBusy(button)) return;
+  if (!confirmed(button, "¿Reiniciar?", "La música se corta unos segundos."))
+    return;
+  restartBot(button, function () {
+    window.location.reload();
+  });
+}
+
+function hasUnsaved() {
+  var bar = document.getElementById("saveBar");
+  return !!bar && bar.classList.contains("dirty");
+}
+
 function discard() {
   var inputs = /** @type {NodeListOf<HTMLInputElement>} */ (
     document.querySelectorAll("[data-key]")
@@ -267,4 +299,8 @@ if (settingsRoot && settingsRoot.addEventListener)
   settingsRoot.addEventListener("input", markDirty);
 if (settingsRoot && settingsRoot.addEventListener)
   settingsRoot.addEventListener("change", markDirty);
+if (window.addEventListener)
+  window.addEventListener("beforeunload", function (event) {
+    if (hasUnsaved()) event.preventDefault();
+  });
 load();
