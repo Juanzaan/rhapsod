@@ -408,8 +408,8 @@ describe("renderDashboard console", () => {
     expect(getEl("ql").innerHTML).toContain("rmQ(1,this)");
     expect(getEl("ql").innerHTML).toContain("rmQ(2,this)");
     // The first one is already next; moving it up would do nothing.
-    expect(getEl("ql").innerHTML).not.toContain("upQ(1)");
-    expect(getEl("ql").innerHTML).toContain("upQ(2)");
+    expect(getEl("ql").innerHTML).not.toContain("upQ(1,");
+    expect(getEl("ql").innerHTML).toContain("upQ(2,this)");
     expect(getEl("ql").innerHTML).toContain("1:05");
     expect(getEl("ql").innerHTML).toContain(`--c:${personColor("Dj")}`);
     expect(getEl("ql").innerHTML).toContain('class="qr"');
@@ -481,8 +481,8 @@ describe("renderDashboard console", () => {
     expect(html).not.toContain("discovery-card");
     expect(html).not.toContain('class="section-no"');
     // Mezclar/Vaciar live in the queue footer, Letra/Historial in the player.
-    expect(html.match(/cmd\('shuffle'\)/g)).toHaveLength(1);
-    expect(html.match(/showOut\('history'\)/g)).toHaveLength(1);
+    expect(html.match(/cmd\('shuffle',this\)/g)).toHaveLength(1);
+    expect(html.match(/showOut\('history',this\)/g)).toHaveLength(1);
     // Said elsewhere on the same screen: the player shows playback state,
     // the nav links to Comandos, the placeholder explains the search box.
     for (const repeated of [

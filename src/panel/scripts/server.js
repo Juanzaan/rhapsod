@@ -11,15 +11,6 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function toast(m) {
-  var el = document.getElementById("toast");
-  el.textContent = m;
-  el.classList.add("show");
-  setTimeout(function () {
-    el.classList.remove("show");
-  }, 3000);
-}
-
 function render(view) {
   var box = document.getElementById("tree");
   var chs = (view && view.channels) || [];
@@ -128,7 +119,9 @@ function toggleCh(e, cid) {
 }
 
 function moveBot(cid) {
-  fetch("/api/move", {
+  var row = channelButton("tree", cid);
+  if (isBusy(row)) return;
+  var move = fetch("/api/move", {
     method: "POST",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify({ cid: cid }),
@@ -145,6 +138,14 @@ function moveBot(cid) {
     .catch(function () {
       toast("Error de conexión");
     });
+  working(row, move);
+}
+
+function refreshView(button) {
+  if (isBusy(button)) return;
+  working(button, poll()).then(function (ok) {
+    toast(ok ? "Vista actualizada" : "Error de conexión");
+  });
 }
 
 function poll() {
@@ -155,9 +156,11 @@ function poll() {
     })
     .then(function (d) {
       render(d);
+      return true;
     })
     .catch(function () {
       paintStatus("retry");
+      return false;
     });
 }
 

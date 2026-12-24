@@ -8,6 +8,12 @@ function spacerText(name) {
 function isSpacer(name) {
   return spacerText(name) !== null;
 }
+function channelButton(boxId, cid) {
+  var box = document.getElementById(boxId);
+  return box && box.querySelector
+    ? box.querySelector('.channel-move[data-cid="' + cid + '"]')
+    : null;
+}
 function serverTreeHtml(view, opts) {
   opts = opts || {};
   var interactive = opts.interactive !== false;
@@ -122,7 +128,9 @@ function serverTreeHtml(view, opts) {
         ')">›</button>';
     }
     h +=
-      '<button type="button" class="channel-move" onclick="moveBot(' +
+      '<button type="button" class="channel-move" data-cid="' +
+      ch.cid +
+      '" onclick="moveBot(' +
       ch.cid +
       ')" title="Mover el bot a este canal"><span class="channel-symbol" aria-hidden="true">#</span><span class="chnm">' +
       esc(ch.name) +

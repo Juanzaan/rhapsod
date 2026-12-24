@@ -73,7 +73,7 @@ function rT() {
     '"><div class="h">Máximo 30 caracteres</div></div>' +
     '<div class="f"><label for="iw">Contraseña <span class="ob">opcional</span></label><input id="iw" type="password" placeholder="Si el servidor tiene contraseña"></div>' +
     '<div id="tt" class="tr"></div>' +
-    '<div class="a"><button class="b bs" onclick="prev()">Atrás</button><button class="b bp" onclick="testTs3()">Probar y siguiente</button></div>'
+    '<div class="a"><button class="b bs" onclick="prev()">Atrás</button><button class="b bp" onclick="testTs3(this)">Probar y siguiente</button></div>'
   );
 }
 
@@ -139,7 +139,7 @@ function rY() {
     "</div>" +
     '<div class="f"><label for="ick2">Cookies de YouTube (cookies.txt) <span class="ob">recomendado</span></label><textarea id="ick2" rows="4" placeholder="Pegá acá el contenido de tu cookies.txt"></textarea><div class="h">En tu navegador: extensión Get cookies.txt LOCALLY, exportá con la sesión de youtube.com abierta y pegá el contenido</div></div>' +
     '<div id="yts" class="tr"></div>' +
-    '<div class="a"><button class="b bs" onclick="prev()">Atrás</button><button class="b bs" onclick="saveCookies()">Guardar cookies</button><button class="b bp" onclick="next()">Siguiente</button></div>'
+    '<div class="a"><button class="b bs" onclick="prev()">Atrás</button><button class="b bs" onclick="saveCookies(this)">Guardar cookies</button><button class="b bp" onclick="next()">Siguiente</button></div>'
   );
 }
 
@@ -180,7 +180,8 @@ function checkYt() {
     });
 }
 
-function saveCookies() {
+function saveCookies(button) {
+  if (isBusy(button)) return;
   var t = /** @type {HTMLTextAreaElement|null} */ (
     document.getElementById("ick2")
   );
@@ -192,7 +193,7 @@ function saveCookies() {
   var el = document.getElementById("yts");
   el.className = "tr ld";
   el.textContent = "Guardando...";
-  fetch("/api/cookies", {
+  var saving = fetch("/api/cookies", {
     method: "PUT",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify({ content: body }),
@@ -215,6 +216,7 @@ function saveCookies() {
       el.className = "tr fl";
       el.textContent = "No se pudo guardar: " + e.message;
     });
+  working(button, saving);
 }
 
 function rO() {
@@ -343,7 +345,8 @@ function prev() {
   }
 }
 
-function testTs3() {
+function testTs3(button) {
+  if (isBusy(button)) return;
   collect();
   if (!vals.RHAPSOD_TS3_HOST) {
     document.getElementById("fh").classList.add("i");
@@ -353,7 +356,7 @@ function testTs3() {
   el.className = "tr ld";
   el.textContent = "Probando conexión...";
   el.style.display = "block";
-  fetch("/api/test-connection", {
+  var test = fetch("/api/test-connection", {
     method: "POST",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify(vals),
@@ -373,6 +376,7 @@ function testTs3() {
     .catch(function (e) {
       testFailed(el, "No se pudo probar: " + e.message);
     });
+  working(button, test);
 }
 
 // The probe can fail for reasons that do not stop the bot (a firewall on

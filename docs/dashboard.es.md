@@ -20,6 +20,8 @@ Cada persona tiene su propio color, calculado a partir de su nombre en TeamSpeak
 
 Buscar por título, artista o enlace compatible. Seleccionar la casilla de próxima pista para insertar antes de la cola pendiente. Si falla una solicitud, el texto se conserva para repetirla. Anterior, pausa, salto, parada y volumen controlan la sesión compartida.
 
+Cada botón indica que está trabajando hasta que el bot responde; mientras tanto, un segundo clic no hace nada. Detener también vacía la cola, así que con canciones en espera pregunta antes: el botón se pone rojo y un segundo clic dentro de los cuatro segundos confirma. Vaciar cola pregunta de la misma forma. Si no suena nada, el botón de saltar queda desactivado y el principal lleva al cuadro de búsqueda. El botón del parlante silencia el bot y recupera el volumen anterior. En la página de configuración, Descartar deshace todos los cambios sin guardar.
+
 Al pasar el cursor sobre la barra de progreso se muestra el tiempo de ese punto; pulsar para cambiar de posición. Con el foco en la barra, las flechas avanzan o retroceden cinco segundos; Inicio y Fin seleccionan los extremos. Las transmisiones sin duración conocida no admiten búsqueda de posición. Las barras del botón de pausa se mueven mientras el bot reproduce; son decorativas, no un espectro de audio.
 
 La sección de sonido permite repetir, activar la reproducción automática y buscar radio. Listas y estadísticas utilizan el contexto de comandos del bot; no representan la biblioteca personal de un usuario TeamSpeak. Letras, historial y esas listas se muestran en la sección de salida.

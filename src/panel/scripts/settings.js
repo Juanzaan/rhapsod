@@ -15,14 +15,6 @@ function readOnlyLabel(text) {
   return /solo lectura/i.test(text) ? text : text + " (solo lectura)";
 }
 
-function toast(m) {
-  var el = document.getElementById("toast");
-  el.textContent = m;
-  el.classList.add("show");
-  setTimeout(function () {
-    el.classList.remove("show");
-  }, 3000);
-}
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;")
@@ -127,7 +119,7 @@ function load() {
         h += "</div></section>";
       }
       h +=
-        '<div class="save-bar" id="saveBar"><span id="saveNote">Los cambios se aplican al reiniciar el bot; el nombre, al guardar.</span><button class="btn" id="saveSettings" onclick="save()">Guardar cambios</button></div>';
+        '<div class="save-bar" id="saveBar"><span id="saveNote">Los cambios se aplican al reiniciar el bot; el nombre, al guardar.</span><button class="ch" type="button" onclick="discard()">Descartar</button><button class="btn" type="button" id="saveSettings" onclick="save()">Guardar cambios</button></div>';
       document.getElementById("ct").innerHTML = h;
     })
     .catch(function (e) {
@@ -160,11 +152,8 @@ function save() {
   var button = /** @type {HTMLButtonElement|null} */ (
     document.getElementById("saveSettings")
   );
-  if (button && button.disabled) return;
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Guardando…";
-  }
+  if (isBusy(button)) return;
+  if (button) button.textContent = "Guardando…";
   var vals = {};
   for (var i = 0; i < inputs.length; i++) {
     var v = inputs[i].value.trim();
@@ -173,7 +162,7 @@ function save() {
     if (!v && inputs[i].placeholder === "(sin cambios)") continue;
     vals[inputs[i].dataset.key] = v;
   }
-  fetch("/api/env", {
+  var saving = fetch("/api/env", {
     method: "PUT",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify(vals),
@@ -201,11 +190,19 @@ function save() {
       toast("Error de conexión");
     })
     .finally(function () {
-      if (button) {
-        button.disabled = false;
-        button.textContent = "Guardar cambios";
-      }
+      if (button) button.textContent = "Guardar cambios";
     });
+  working(button, saving);
+}
+
+function discard() {
+  var inputs = /** @type {NodeListOf<HTMLInputElement>} */ (
+    document.querySelectorAll("[data-key]")
+  );
+  for (var i = 0; i < inputs.length; i++)
+    inputs[i].value = inputs[i].getAttribute("data-initial") || "";
+  markDirty();
+  toast("Cambios descartados");
 }
 
 // Edited fields and the save bar light up until the change is saved, so

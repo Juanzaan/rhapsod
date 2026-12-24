@@ -211,20 +211,102 @@ function initMotion() {
     { passive: true },
   );
 }
-var copyToastTimer = 0;
+// The button shows it is working until the promise settles, and a second
+// click meanwhile does nothing.
+function isBusy(button) {
+  return !!(
+    button &&
+    button.getAttribute &&
+    button.getAttribute("aria-busy") === "true"
+  );
+}
+function working(button, promise) {
+  if (!button || !button.setAttribute) return promise;
+  button.setAttribute("aria-busy", "true");
+  var done = function () {
+    button.setAttribute("aria-busy", "false");
+  };
+  promise.then(done, done);
+  return promise;
+}
+// Asks on the button itself: the first click arms it, the second one within
+// four seconds goes ahead.
+function confirmed(button, question, warning) {
+  var disarm = button.disarm;
+  if (disarm) {
+    disarm();
+    return true;
+  }
+  var html = button.innerHTML,
+    label = button.getAttribute("aria-label");
+  button.textContent = question;
+  button.removeAttribute("aria-label");
+  button.classList.add("ask");
+  toast(warning + " Tocá de nuevo para confirmar.");
+  var timer = setTimeout(function () {
+    button.disarm();
+  }, 4000);
+  button.disarm = function () {
+    clearTimeout(timer);
+    button.disarm = null;
+    button.innerHTML = html;
+    if (label) button.setAttribute("aria-label", label);
+    button.classList.remove("ask");
+  };
+  return false;
+}
+// An empty field used to swallow the click; point at it instead.
+function askFor(input) {
+  if (input.focus) input.focus();
+  fxAlways(
+    input,
+    [
+      { transform: "none" },
+      { transform: "translateX(-7px)" },
+      { transform: "translateX(6px)" },
+      { transform: "translateX(-3px)" },
+      { transform: "none" },
+    ],
+    { duration: 320, easing: "ease-out" },
+  );
+}
+var toastTimer = 0;
+function toast(m) {
+  var el = document.getElementById("toast");
+  el.textContent = m;
+  if (/^Error/.test(String(m))) el.classList.add("err");
+  else el.classList.remove("err");
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    el.classList.remove("show");
+  }, 3200);
+}
+
+// Works where the clipboard API is refused, such as inside a frame.
+function copyBySelection(text) {
+  var box = document.createElement("textarea"),
+    back = /** @type {HTMLElement|null} */ (document.activeElement);
+  box.value = text;
+  box.style.position = "fixed";
+  box.style.opacity = "0";
+  document.body.appendChild(box);
+  box.select();
+  var ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (e) {}
+  box.remove();
+  if (back && back.focus) back.focus();
+  return ok;
+}
 function copyText(text) {
   var done = function (ok) {
-    var el = document.getElementById ? document.getElementById("toast") : null;
-    if (!el) return;
-    el.textContent = ok ? "Copiado: " + text : "No se pudo copiar";
-    el.classList.remove("err");
-    el.classList.add("copy");
-    el.classList.add("show");
-    clearTimeout(copyToastTimer);
-    copyToastTimer = setTimeout(function () {
-      el.classList.remove("show");
-      el.classList.remove("copy");
-    }, 2200);
+    toast(
+      ok || copyBySelection(text)
+        ? "Copiado: " + text
+        : "Error: no se pudo copiar",
+    );
   };
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {

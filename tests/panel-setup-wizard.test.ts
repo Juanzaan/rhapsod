@@ -12,14 +12,14 @@ interface FakeElement {
   disabled: boolean;
   style: Record<string, string>;
   children: unknown[];
-  classList: { add: (name: string) => void };
+  classList: { add: (name: string) => void; remove: (name: string) => void };
 }
 
 function element(value = ""): FakeElement {
   return {
     children: [],
     className: "",
-    classList: { add: () => undefined },
+    classList: { add: () => undefined, remove: () => undefined },
     disabled: false,
     innerHTML: "",
     style: {},
@@ -46,6 +46,7 @@ function wizard(): Wizard {
     ["w", element()],
     ["tt", element()],
     ["yh", element()],
+    ["toast", element()],
   ]);
   const responses = new Map<string, unknown>();
   const requests: { url: string; body?: string }[] = [];
@@ -61,14 +62,15 @@ function wizard(): Wizard {
         json: () => Promise.resolve(responses.get(url) ?? { ok: true }),
       });
     },
-    fx: () => undefined,
-    initAmbience: () => undefined,
     initLiquid: () => undefined,
     water: {},
     setTimeout: () => 0,
-    toast: () => undefined,
+    clearTimeout: () => undefined,
     window: { location: { href: "" } },
   });
+  // The real shared code: a stubbed toast() once hid that the page had none.
+  runInContext(panelScript("ambience"), context);
+  runInContext("initAmbience = function () {};", context);
   runInContext(panelScript("setup"), context);
   return {
     requests,
@@ -112,6 +114,16 @@ describe("setup wizard", () => {
 
     w.run('vals.RHAPSOD_ADMIN_UIDS = "abc="');
     expect(String(w.run("rO()"))).toContain("<details open>");
+  });
+
+  it("says what is missing when the cookies box is empty", () => {
+    const w = wizard();
+    w.show({ ick2: "" });
+    w.run("saveCookies()");
+    expect(w.run("document.getElementById('toast').textContent")).toContain(
+      "cookies.txt",
+    );
+    expect(w.requests).toEqual([]);
   });
 
   it("moves on after a successful connection test", async () => {

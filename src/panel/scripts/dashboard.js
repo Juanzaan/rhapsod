@@ -3,6 +3,7 @@ var PP = "idle",
   POS = 0,
   DUR = 0,
   LIVE = false,
+  QN = 0,
   volDrag = false,
   lastTracks = -1,
   lastQ = "",
@@ -40,22 +41,63 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function cmd(c) {
-  fetch("/api/command", {
-    method: "POST",
-    headers: Object.assign({}, H, { "content-type": "application/json" }),
-    body: JSON.stringify({ command: c }),
-  })
-    .then(function (r) {
-      return r.json();
+// Twice: the command is done when it answers, but a new song takes a moment
+// longer to show up in the state.
+function refreshSoon() {
+  refresh();
+  setTimeout(refresh, 700);
+}
+
+function cmd(c, button) {
+  if (isBusy(button)) return;
+  working(button, run(c))
+    .then(function (message) {
+      toast(message);
+      refreshSoon();
     })
-    .then(function (d) {
-      toast(d.ok ? d.response || "OK" : "Error: " + (d.error || "desconocido"));
-      if (d.ok) setTimeout(refresh, 500);
-    })
-    .catch(function () {
-      toast("Error de conexión");
+    .catch(function (error) {
+      toast("Error: " + error.message);
+      // Undoes whatever the page showed ahead of the answer.
+      refresh();
     });
+}
+
+function choose(name, value, button) {
+  syncSeg(
+    name === "loop" ? "loopSeg" : "autoSeg",
+    name === "loop" ? "data-l" : "data-a",
+    value,
+  );
+  cmd(name + " " + value, button);
+}
+
+function stopAll(button) {
+  // Stopping also empties the queue, so it only asks when there is one.
+  if (QN > 0 && !confirmed(button, "¿Detener?", "También se vacía la cola."))
+    return;
+  cmd("stop", button);
+}
+
+function clearQueue(button) {
+  if (
+    confirmed(
+      button,
+      "¿Vaciar?",
+      QN === 1 ? "Se quita 1 pista." : "Se quitan " + QN + " pistas.",
+    )
+  )
+    cmd("clear", button);
+}
+
+var beforeMute = 50;
+function toggleMute(button) {
+  var vol = /** @type {HTMLInputElement} */ (document.getElementById("vol"));
+  var now = Number(vol.value);
+  if (now > 0) beforeMute = now;
+  var next = now > 0 ? 0 : beforeMute;
+  vol.value = String(next);
+  paintVolume(next);
+  cmd("volume " + next, button);
 }
 
 function run(c) {
@@ -64,6 +106,9 @@ function run(c) {
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify({ command: c }),
   })
+    .catch(function () {
+      throw new Error("sin conexión con el bot");
+    })
     .then(function (r) {
       return r.json();
     })
@@ -96,17 +141,19 @@ function play() {
   clearTimeout(prepareTimer);
   var el = /** @type {HTMLInputElement} */ (document.getElementById("pi"));
   var q = el.value.trim();
-  if (!q) return;
+  if (!q) {
+    askFor(el);
+    return;
+  }
   var button = /** @type {HTMLButtonElement} */ (
     document.getElementById("addTrack")
   );
-  if (button.disabled) return;
-  button.disabled = true;
+  if (isBusy(button)) return;
   button.textContent = "Agregando…";
   var nx = /** @type {HTMLInputElement|null} */ (
     document.getElementById("nxChk")
   );
-  run((nx && nx.checked ? "playnext " : "play ") + q)
+  working(button, run((nx && nx.checked ? "playnext " : "play ") + q))
     .then(function (message) {
       if (el.value.trim() === q) el.value = "";
       toast(message);
@@ -116,7 +163,6 @@ function play() {
       toast("Error: " + error.message);
     })
     .finally(function () {
-      button.disabled = false;
       button.textContent = "Agregar a la cola";
     });
 }
@@ -129,26 +175,40 @@ function tuneRadio() {
   var button = /** @type {HTMLButtonElement} */ (
     document.getElementById("radioTune")
   );
-  if (!query || button.disabled) return;
-  button.disabled = true;
-  run("radio " + query)
+  if (!query) {
+    askFor(el);
+    return;
+  }
+  if (isBusy(button)) return;
+  working(button, run("radio " + query))
     .then(function (message) {
       toast(message);
       refresh();
     })
     .catch(function (error) {
       toast("Error: " + error.message);
-    })
-    .finally(function () {
-      button.disabled = false;
     });
 }
 
+// The page flips at once instead of waiting for the bot; a failed command
+// refreshes and puts it back.
 function togglePlay() {
-  cmd(PP === "playing" || PP === "buffering" ? "pause" : "resume");
+  if (PP === "idle") {
+    var input = document.getElementById("pi");
+    input.scrollIntoView({ block: "center" });
+    askFor(input);
+    return;
+  }
+  var pausing = PP === "playing" || PP === "buffering";
+  POS = anchorPos = livePos();
+  anchorAt = Date.now();
+  PP = pausing ? "paused" : "playing";
+  setLamp(PP);
+  cmd(pausing ? "pause" : "resume", document.getElementById("ppBtn"));
 }
 
 function rmQ(n, button) {
+  if (isBusy(button)) return;
   var row = button && button.closest ? button.closest(".qi") : null;
   var exit = row
     ? fx(
@@ -162,7 +222,7 @@ function rmQ(n, button) {
     : null;
   // A refused removal (someone else's track) must bring the row back,
   // and a successful one redraws the list so no faded row lingers.
-  run("remove " + n)
+  working(button, run("remove " + n))
     .then(function (message) {
       toast(message);
       lastQ = "";
@@ -174,8 +234,9 @@ function rmQ(n, button) {
     });
 }
 
-function upQ(n) {
-  run("move " + n + " 1")
+function upQ(n, button) {
+  if (isBusy(button)) return;
+  working(button, run("move " + n + " 1"))
     .then(function (message) {
       toast(message);
       refresh();
@@ -190,10 +251,16 @@ function paintVolume(value) {
   var vol = document.getElementById("vol");
   if (vol.style && vol.style.setProperty)
     vol.style.setProperty("--v", String(value));
+  var mute = document.getElementById("mute"),
+    off = Number(value) === 0;
+  mute.setAttribute("aria-pressed", String(off));
+  mute.title = off ? "Volver a activar el sonido" : "Silenciar";
 }
 
 function moveBot(cid) {
-  fetch("/api/move", {
+  var row = channelButton("srvTree", cid);
+  if (isBusy(row)) return;
+  var move = fetch("/api/move", {
     method: "POST",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify({ cid: cid }),
@@ -210,6 +277,7 @@ function moveBot(cid) {
     .catch(function () {
       toast("Error de conexión");
     });
+  working(row, move);
 }
 
 function renderServerCard(view) {
@@ -255,10 +323,14 @@ function showHere() {
 
 function sendChat() {
   var el = /** @type {HTMLInputElement} */ (document.getElementById("chatIn"));
+  var button = document.getElementById("chatSend");
   var q = el.value.trim();
-  if (!q) return;
-  el.value = "";
-  fetch("/api/chat", {
+  if (!q) {
+    askFor(el);
+    return;
+  }
+  if (isBusy(button)) return;
+  var sending = fetch("/api/chat", {
     method: "POST",
     headers: Object.assign({}, H, { "content-type": "application/json" }),
     body: JSON.stringify({ text: q }),
@@ -267,12 +339,18 @@ function sendChat() {
       return r.json();
     })
     .then(function (d) {
-      if (!d.ok) toast("Error: " + (d.error || "desconocido"));
-      else setTimeout(refresh, 500);
+      if (!d.ok) {
+        toast("Error: " + (d.error || "desconocido"));
+        return;
+      }
+      // Kept until it is sent, so a failed message is not lost.
+      if (el.value.trim() === q) el.value = "";
+      refreshSoon();
     })
     .catch(function () {
       toast("Error de conexión");
     });
+  working(button, sending);
 }
 
 function renderChat(msgs) {
@@ -331,7 +409,8 @@ function seekEv(e) {
   cmd("seek " + sec);
 }
 
-function showOut(c) {
+function showOut(c, button) {
+  if (isBusy(button)) return;
   var card = document.getElementById("dwCard");
   var pre = document.getElementById("dw");
   var wasOpen = card.style.display === "block";
@@ -347,7 +426,7 @@ function showOut(c) {
       ],
       { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" },
     );
-  run(c)
+  working(button, run(c))
     .then(function (t) {
       pre.textContent = t;
     })
@@ -358,19 +437,6 @@ function showOut(c) {
 
 function closeOut() {
   document.getElementById("dwCard").style.display = "none";
-}
-
-var toastTimer = 0;
-function toast(m) {
-  var el = document.getElementById("toast");
-  el.textContent = m;
-  if (/^Error/.test(String(m))) el.classList.add("err");
-  else el.classList.remove("err");
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () {
-    el.classList.remove("show");
-  }, 3200);
 }
 
 function livePos() {
@@ -434,7 +500,19 @@ function setLamp(state) {
   document.getElementById("nsState").textContent =
     STATE_LABEL[state] || "En espera";
   document.getElementById("ppLabel").textContent =
-    state === "playing" || state === "buffering" ? "Pausar" : "Reanudar";
+    state === "playing" || state === "buffering"
+      ? "Pausar"
+      : state === "paused"
+        ? "Reanudar"
+        : "Elegir música";
+  var idle = state === "idle";
+  document.getElementById("playerCard").setAttribute("data-idle", String(idle));
+  setEnabled("skipBtn", !idle);
+  setEnabled("stopBtn", !idle || QN > 0);
+}
+
+function setEnabled(id, on) {
+  /** @type {HTMLButtonElement} */ (document.getElementById(id)).disabled = !on;
 }
 
 function syncSeg(id, attr, val) {
@@ -448,13 +526,14 @@ function syncSeg(id, attr, val) {
   }
 }
 
-function checkYt(manual) {
+function checkYt(manual, button) {
+  if (isBusy(button)) return;
   var el = document.getElementById("ytRes");
   if (manual) {
     el.textContent = "...";
     el.className = "sv";
   }
-  fetch("/api/youtube-health", { headers: H })
+  var check = fetch("/api/youtube-health", { headers: H })
     .then(function (r) {
       return r.json();
     })
@@ -470,6 +549,7 @@ function checkYt(manual) {
     .catch(function () {
       el.textContent = "?";
     });
+  working(button, check);
 }
 
 function refresh() {
@@ -489,6 +569,7 @@ function refresh() {
         typeof d.durationMs === "number" && d.durationMs > 0 ? d.durationMs : 0;
       anchorPos = POS;
       anchorAt = Date.now();
+      QN = d.queueLength || 0;
       setLamp(PP);
       var titleNow = d.currentTitle || "";
       LIVE = titleNow !== "" && DUR <= 0;
@@ -629,7 +710,7 @@ function renderQueue(queue) {
           n +
           '" onclick="upQ(' +
           n +
-          ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>'
+          ',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>'
         : "") +
       '<button type="button" class="ic qx" title="Quitar" aria-label="Quitar pista ' +
       n +
@@ -819,7 +900,7 @@ function renderErrors(e) {
   // With one category the chip only repeats the total.
   for (var i = 0; names.length > 1 && i < names.length; i++) {
     var n = names[i];
-    kh += '<span class="ch">' + esc(n) + " " + cats[n] + "</span>";
+    kh += '<span class="chip">' + esc(n) + " " + cats[n] + "</span>";
   }
   k.innerHTML = kh;
   var list = document.getElementById("el");

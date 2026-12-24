@@ -20,6 +20,8 @@ Each person gets their own color, derived from their TeamSpeak name. Their songs
 
 Search by title, artist or supported link. Select the next-track checkbox to insert ahead of the pending queue. A failed request keeps the search text so it can be retried. Previous, pause/resume, skip, stop and volume operate on the shared bot session.
 
+Every button shows that it is working until the bot answers, and a second click meanwhile does nothing. Stop also empties the queue, so with songs waiting it asks first: the button turns red and a second click within four seconds confirms. Clear queue asks the same way. With nothing playing, skip is off and the main button takes you to the search box. The speaker button mutes the bot and brings back the previous volume. In the configuration page, Descartar undoes every edit that has not been saved.
+
 Hover the progress bar to see the time under the cursor, then click to seek. When focused, arrow keys move five seconds; Home and End move to the beginning and end. Live streams without a known duration cannot be sought. The bars on the pause button move while the bot plays; they are decorative, not an audio spectrum.
 
 The sound section provides loop, autoplay and radio search. Playlist and statistics buttons use the panel's bot command context; they do not impersonate a TeamSpeak user's personal library. Lyrics, history and those lists open in the output section.

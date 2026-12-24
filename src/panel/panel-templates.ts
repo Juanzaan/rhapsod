@@ -171,6 +171,7 @@ export function renderDashboard(status: PanelStatus): string {
   const queueLen = status.queueLength;
   const playerState = status.playerState || "idle";
   const active = playerState === "playing" || playerState === "buffering";
+  const idle = !active && playerState !== "paused";
   const volume = status.volume ?? 50;
   const color = playing ? personColor(status.currentRequester) : IDLE_COLOR;
   const youtube =
@@ -189,17 +190,17 @@ export function renderDashboard(status: PanelStatus): string {
     body: `<main>
   <div id="stage"><div id="hero"><canvas id="tank" aria-hidden="true"></canvas><div class="hero-in">
     ${headerHtml("/", `<a class="notices-link" id="noticesLink" href="#noticesCard" hidden></a><span id="chNow"></span>${statusHtml(status.connected)}`)}
-    <section class="player-card" id="playerCard" aria-label="Suena ahora" data-playing="${playerState === "playing"}">
+    <section class="player-card" id="playerCard" aria-label="Suena ahora" data-playing="${playerState === "playing"}" data-idle="${idle}">
       <div class="deck">
         <div class="tp">
-          <button class="tb" type="button" onclick="cmd('previous')" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z"/></svg></button>
-          <button class="tb main" id="ppBtn" type="button" onclick="togglePlay()"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ppLabel">${active ? "Pausar" : "Reanudar"}</span></button>
-          <button class="tb" type="button" onclick="cmd('skip')" title="Saltar" aria-label="Saltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7L4 19z"/></svg></button>
-          <button class="tb" type="button" onclick="cmd('stop')" title="Detener" aria-label="Detener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+          <button class="tb" type="button" onclick="cmd('previous',this)" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M20 5L9 12l11 7z"/></svg></button>
+          <button class="tb main" id="ppBtn" type="button" onclick="togglePlay()"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ppLabel">${active ? "Pausar" : idle ? "Elegir música" : "Reanudar"}</span></button>
+          <button class="tb" type="button" id="skipBtn" onclick="cmd('skip',this)"${idle ? " disabled" : ""} title="Saltar" aria-label="Saltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M4 5l11 7L4 19z"/></svg></button>
+          <button class="tb" type="button" id="stopBtn" onclick="stopAll(this)"${idle && queueLen === 0 ? " disabled" : ""} title="Detener y vaciar" aria-label="Detener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
         </div>
         <span id="nsState" role="status">${STATE_LABEL[playerState] ?? "En espera"}</span>
-        <div class="words"><button class="ch" type="button" onclick="showOut('lyrics')">Letra</button><button class="ch" type="button" onclick="showOut('history')">Historial</button></div>
-        <div class="vg"><label for="vol">Volumen</label><input type="range" min="0" max="100" value="${volume}" id="vol"><span class="vv" id="volv">${volume}%</span></div>
+        <div class="words"><button class="ch" type="button" onclick="showOut('lyrics',this)">Letra</button><button class="ch" type="button" onclick="showOut('history',this)">Historial</button></div>
+        <div class="vg"><button class="ic" id="mute" type="button" onclick="toggleMute(this)" aria-pressed="${volume === 0}" aria-label="Silenciar" title="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="waves" d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/><path class="cross" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><label for="vol">Volumen</label><input type="range" min="0" max="100" value="${volume}" id="vol" style="--v:${volume}"><span class="vv" id="volv">${volume}%</span></div>
       </div>
       ${titleHtml(title)}
       <div class="sub"><span id="trackDetail">${playing ? esc(status.currentArtist ?? "") : IDLE_DETAIL}</span><span id="trackBy">${trackBy(status)}</span></div>
@@ -220,7 +221,7 @@ export function renderDashboard(status: PanelStatus): string {
       <input class="in" id="pi" aria-label="Sumar una canción" placeholder="Sumar artista, canción o enlace" oninput="prepareSong()" onkeydown="if(event.key==='Enter')play()">
       <label class="nx"><input type="checkbox" id="nxChk"> Que sea la próxima</label>
       <button class="go" id="addTrack" type="button" onclick="play()">Agregar a la cola</button>
-      <div class="queue-footer" id="qf"${queueLen === 0 ? " hidden" : ""}><button class="ch" type="button" onclick="cmd('shuffle')">Mezclar cola</button><button class="ch" type="button" onclick="cmd('clear')">Vaciar cola</button></div>
+      <div class="queue-footer" id="qf"${queueLen === 0 ? " hidden" : ""}><button class="ch" type="button" onclick="cmd('shuffle',this)">Mezclar cola</button><button class="ch" type="button" onclick="clearQueue(this)">Vaciar cola</button></div>
     </div>
   </section>
   <canvas id="wave" aria-hidden="true"></canvas></div>
@@ -243,24 +244,24 @@ export function renderDashboard(status: PanelStatus): string {
       <div class="ct"><h2>Chat del canal</h2></div>
       <ul class="lines" id="chat"></ul>
       <div class="em" id="chatEmpty">Sin mensajes todavía</div>
-      <div class="ir"><input class="in" id="chatIn" aria-label="Mensaje al canal" placeholder="Escribir como el bot" onkeydown="if(event.key==='Enter')sendChat()"><button class="ghost" type="button" onclick="sendChat()">Enviar</button></div>
+      <div class="ir"><input class="in" id="chatIn" aria-label="Mensaje al canal" placeholder="Escribir como el bot" onkeydown="if(event.key==='Enter')sendChat()"><button class="ghost" id="chatSend" type="button" onclick="sendChat()">Enviar</button></div>
     </section>
     <section class="sound-card">
       <div class="ct"><h2>Sonido</h2></div>
       <div class="sound">
         <span id="loopName">Repetir</span>
-        <div class="sg" id="loopSeg" role="group" aria-labelledby="loopName"><button type="button" data-l="off" onclick="cmd('loop off')">No</button><button type="button" data-l="track" onclick="cmd('loop track')">Pista</button><button type="button" data-l="queue" onclick="cmd('loop queue')">Cola</button></div>
+        <div class="sg" id="loopSeg" role="group" aria-labelledby="loopName"><button type="button" data-l="off" onclick="choose('loop','off',this)">No</button><button type="button" data-l="track" onclick="choose('loop','track',this)">Pista</button><button type="button" data-l="queue" onclick="choose('loop','queue',this)">Cola</button></div>
         <span id="autoName" title="Que la música siga cuando termine la cola">Autoplay</span>
-        <div class="sg" id="autoSeg" role="group" aria-labelledby="autoName"><button type="button" data-a="on" aria-pressed="${autoOn}" class="${autoOn ? "on" : ""}" onclick="cmd('autoplay on')">Encendido</button><button type="button" data-a="off" aria-pressed="${!autoOn}" class="${autoOn ? "" : "on"}" onclick="cmd('autoplay off')">Apagado</button></div>
+        <div class="sg" id="autoSeg" role="group" aria-labelledby="autoName"><button type="button" data-a="on" aria-pressed="${autoOn}" class="${autoOn ? "on" : ""}" onclick="choose('autoplay','on',this)">Encendido</button><button type="button" data-a="off" aria-pressed="${!autoOn}" class="${autoOn ? "" : "on"}" onclick="choose('autoplay','off',this)">Apagado</button></div>
         <label for="radioQuery">Radio</label>
         <div class="ir"><input class="in" id="radioQuery" placeholder="Ej.: jazz" onkeydown="if(event.key==='Enter')tuneRadio()"><button class="ghost" id="radioTune" type="button" onclick="tuneRadio()">Sintonizar</button></div>
       </div>
-      <div class="lib"><button class="ch" type="button" onclick="showOut('tops')">Más escuchados</button><button class="ch" type="button" onclick="showOut('playlist list')">Playlists</button><button class="ch" type="button" onclick="showOut('stats')">Estadísticas</button><button class="ch" type="button" onclick="cmd('test-tone')">Tono de prueba</button></div>
+      <div class="lib"><button class="ch" type="button" onclick="showOut('tops',this)">Más escuchados</button><button class="ch" type="button" onclick="showOut('playlist list',this)">Playlists</button><button class="ch" type="button" onclick="showOut('stats',this)">Estadísticas</button><button class="ch" type="button" onclick="cmd('test-tone',this)">Tono de prueba</button></div>
     </section>
     <section class="system-card">
       <div class="ct"><h2>Sistema</h2><span id="uptime">${fmtUptime(status.uptimeMs)}</span></div>
       <dl class="facts"><dt>Reproducidas</dt><dd id="stTracks" data-v="0">${status.tracksPlayed ?? 0}</dd><dt>Versión</dt><dd id="stVer">${esc(status.version)}</dd><dt>YouTube</dt><dd id="ytRes">${youtube}</dd></dl>
-      <button class="ch" type="button" onclick="checkYt(true)">Probar YouTube</button>
+      <button class="ch" type="button" onclick="checkYt(true,this)">Probar YouTube</button>
     </section>
     <section class="errors-card">
       <div class="ct"><h2>Errores</h2><span class="rv" id="ec"></span></div>
@@ -309,7 +310,7 @@ export function renderServerPage(): string {
       <label class="field-label" for="channelSearch">Buscar un canal o usuario</label><div class="toolbar"><input class="sr" id="channelSearch" placeholder="Nombre del canal o usuario" oninput="filterChannels()"><button class="btn secondary" type="button" onclick="expandChannels(true)">Expandir</button><button class="btn secondary" type="button" onclick="expandChannels(false)">Contraer</button></div>
       <p class="tree-hint" id="treeHint">Hacé clic en un canal para mover el bot ahí.</p>
       <div id="tree"><div class="em">Conectando…</div></div>
-    </section><aside class="server-side"><h2>Qué se ve</h2><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><p>Si falta alguien, puede que el bot no tenga permiso para ver ese canal.</p><p>Los canales nuevos o renombrados aparecen en menos de un minuto.</p><button class="btn secondary" type="button" onclick="poll()">Actualizar vista</button></aside></div></main>
+    </section><aside class="server-side"><h2>Qué se ve</h2><p class="visibility-note" id="visibilityNote">Buscando los canales del servidor…</p><p>Si falta alguien, puede que el bot no tenga permiso para ver ese canal.</p><p>Los canales nuevos o renombrados aparecen en menos de un minuto.</p><button class="btn secondary" type="button" onclick="refreshView(this)">Actualizar vista</button></aside></div></main>
   ${FOOTER_HTML}`,
   });
 }
