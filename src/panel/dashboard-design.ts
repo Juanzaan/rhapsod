@@ -208,7 +208,7 @@ export const PAGE_CSS = `
 .save-bar span{flex:1 1 240px}
 .finder{max-width:760px;margin-bottom:44px}
 .cis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:6px}
-.ci{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:112px;padding:18px;border:0;border-radius:var(--r);background:var(--paper);text-align:left;cursor:copy}
+.ci{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:112px;padding:18px;text-align:left;cursor:copy}
 .cn{font-size:24px;font-weight:800;font-stretch:75%;line-height:1.15;overflow-wrap:anywhere}
 .ca,.cg{color:var(--quiet)}.ci:hover .ca,.ci:hover .cg{color:inherit}.cd2{margin-top:auto;padding-top:8px}
 mark{background:var(--song);color:#14203A;border-radius:6px}.ci:hover mark{background:#fff}
